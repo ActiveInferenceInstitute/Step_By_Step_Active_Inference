@@ -19,7 +19,7 @@ export TEMPLATE_ROOT="/absolute/path/to/prepared/template"
 scripts/local_ci.sh --witnesses /absolute/path/to/spm-witnesses --render
 ```
 
-`--witnesses` reruns both reference comparators and requires reports identical to the copies in `catalog/`. See the [numerical parity notes](numerical-parity.md) for what they compare. `--render` builds the stable and literal editions, verifies each manifest against the commit, and packages the stable edition.
+`--witnesses` reruns both reference comparators and requires reports identical to the copies in `catalog/`. See the [numerical parity notes](../reproducibility/numerical-parity.md) for what they compare. `--render` builds the stable and literal editions, verifies each manifest against the commit, and packages the stable edition.
 
 ## Receipts
 
@@ -33,7 +33,7 @@ A run that fails prints the failing step, writes no receipt, and keeps its build
 
 ## Install the rendering tools
 
-The scientific checks need only [uv](https://docs.astral.sh/uv/). Rendering also needs XeLaTeX, the TeX Gyre OpenType and math fonts, BibTeX, Poppler, Pandoc 3.14 and pandoc-crossref 0.3.26, and the pinned renderer described in the README.
+The scientific checks need only [uv](https://docs.astral.sh/uv/). Rendering also needs XeLaTeX, the TeX Gyre OpenType and math fonts, BibTeX, Poppler, Pandoc 3.14 and pandoc-crossref 0.3.26, and the pinned renderer described in the [README](../../README.md#build-the-manuscript).
 
 On macOS with Homebrew:
 

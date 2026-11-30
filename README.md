@@ -4,11 +4,11 @@ A runnable companion to Smith, Friston, and Whyte’s 2022 active inference tuto
 
 ## Read the course
 
-Download and extract `step-by-step-gnn.zip` from the [releases](https://github.com/ActiveInferenceInstitute/Step_By_Step_Active_Inference/releases). Open `pdf/step-by-step-active-inference.pdf` for offline reading or `web/index.html` for linked navigation. Keep the extracted directories together so the HTML can find the figures, models, tables, and traces.
+When a verified course archive is available, download and extract `step-by-step-gnn.zip` from the [releases](https://github.com/ActiveInferenceInstitute/Step_By_Step_Active_Inference/releases). Open `pdf/step-by-step-active-inference.pdf` for offline reading or `web/index.html` for linked navigation. Keep the extracted directories together so the HTML can find the figures, models, tables, and traces.
 
 The reading guide follows the source tutorial in order. Each of the six GNN labs asks you to predict what a model change will do, edit one assumption, then compare the trace with the baseline. Appendix G collects the commands. The [lesson registry](catalog/lessons.json) maps each module to its source pages and runnable scenarios.
 
-The chapters in `manuscript/` are written for the built bundle. Their links to `traces/`, `figures/`, `summaries/`, `compiled-models/`, `tables/`, `data/`, and `scenarios/` resolve only in a built or extracted bundle. In the checkout, the bundle’s `coverage.json`, `lessons.json`, and `spm-*.json` files are in `catalog/`, and its `numerical-parity.md` is in `docs/`.
+The [authored manuscript](docs/manuscript/README.md) lives in `docs/manuscript/`. A build copies the chapters into the bundle’s `manuscript/` directory. Links from the chapters to figures, traces, and other generated files resolve in the built or extracted bundle. In the checkout, `catalog/` holds the coverage, lesson, and reference registries, and the [numerical parity notes](docs/reproducibility/numerical-parity.md) describe their evidence.
 
 ## Run your first model
 
@@ -77,7 +77,7 @@ The checks come in two layers. `gnn validate --strict` checks that the required 
 | Seed, model override, or inference profile | `scenarios/<id>.json` records the seed, model hashes, and applicable replay or inference settings. Its `random_source` is `archived-reference-draws` when the run replays draws captured from the reference run, `seeded-generator` when the seed drives a fresh history, and `none` for a calculation that ignores the seed. |
 | A belief update or an observed action | `traces/<id>.jsonl` is the detailed record. Begin in `summaries/<id>.csv` to choose a trial or participant. |
 | Figure image or auditory projection | The manuscript’s download index links every SVG. A full build writes `figures/` with PNG copies and `tables/`. An auditory run writes `auditory-projections/` with synchronized samples for the waveform displays. |
-| Build and verification evidence | `artifacts.json` records the source revision, runtime, and file hashes. `render.json` records the PDF and HTML cross-reference checks. See the [numerical parity notes](docs/numerical-parity.md) for the SPM evidence. |
+| Build and verification evidence | `artifacts.json` records the source revision, runtime, and file hashes. `render.json` records the PDF and HTML cross-reference checks. See the [numerical parity notes](docs/reproducibility/numerical-parity.md) for the SPM evidence. |
 
 ## Fit choices from a task history
 
@@ -113,11 +113,11 @@ uv run --locked step-by-step run --scenario figure17 --seed 7 \
   --bma-mode literal --output output/figure17-literal
 ```
 
-The default `stable` mode uses a factorized log-determinant calculation for model evidence. The `literal` mode uses the archived SPM relative evidence to weight the retained models. Both modes compute the individual fits, group reduction, and coefficient samples in GNN. At seed 7, draws 84 and 759 show how the same uniform can cross different selection boundaries. Counting from zero, they are entries 83 and 758 of `group.averaged.model_indices` in `data/figure17-run.json`, and adding one to a stored value gives the candidate number. Find each run’s averaging mode and evidence source in `scenarios/figure17.json`. The [reference notes](docs/numerical-parity.md#figure-17-averaging-modes) give the matched selections, tolerances, and raw-data recheck.
+The default `stable` mode uses a factorized log-determinant calculation for model evidence. The `literal` mode uses the archived SPM relative evidence to weight the retained models. Both modes compute the individual fits, group reduction, and coefficient samples in GNN. At seed 7, draws 84 and 759 show how the same uniform can cross different selection boundaries. Counting from zero, they are entries 83 and 758 of `group.averaged.model_indices` in `data/figure17-run.json`, and adding one to a stored value gives the candidate number. Find each run’s averaging mode and evidence source in `scenarios/figure17.json`. The [reference notes](docs/reproducibility/numerical-parity.md#figure-17-averaging-modes) give the matched selections, tolerances, and raw-data recheck.
 
 ## Build the manuscript
 
-A scientific build runs the scenarios and regenerates the figures, tables, and traces. For the PDF and HTML, install XeLaTeX, TeX Gyre OpenType and math fonts, BibTeX, Poppler, and compatible Pandoc and pandoc-crossref binaries. The tested versions are Pandoc 3.14 and pandoc-crossref 0.3.26. The [local CI guide](docs/local-ci.md#install-the-rendering-tools) gives installation commands for macOS and Linux.
+A scientific build runs the scenarios and regenerates the figures, tables, and traces. For the PDF and HTML, install XeLaTeX, TeX Gyre OpenType and math fonts, BibTeX, Poppler, and compatible Pandoc and pandoc-crossref binaries. The tested versions are Pandoc 3.14 and pandoc-crossref 0.3.26. The [local CI guide](docs/development/local-ci.md#install-the-rendering-tools) gives installation commands for macOS and Linux.
 
 ```sh
 uv run --locked step-by-step build --scientific-only --output output/science
@@ -139,7 +139,7 @@ Add `--bma-mode literal` and choose a fresh output directory to render the liter
 
 ## Verify and share a release
 
-The project uses local CI only; there is no hosted workflow. Commit your changes, then run the [local CI script](docs/local-ci.md) from the checkout. Without options it runs lint, the format check, the tests, validation, strict model checks, and two independent scientific builds compared as whole trees.
+The project uses local CI only; there is no hosted workflow. Commit your changes, then run the [local CI script](docs/development/local-ci.md) from the checkout. Without options it runs lint, the format check, the tests, validation, strict model checks, and two independent scientific builds compared as whole trees.
 
 ```sh
 scripts/local_ci.sh
@@ -149,9 +149,9 @@ A passing run ends with `Local CI passed for <commit>. Receipt: <path>`. With a 
 
 ### Scope of the parity claim
 
-The numerical claim is agreement with the authors’ companion scripts and SPM12 r7771 running in GNU Octave 8.4.0 on one platform, on matched inputs at seeds 20220204 and 7. The article’s own driver shuffles its seed, so its printed random histories cannot be regenerated; Figure 17 uses newly generated seeded histories. The six synthetic participants illustrate the fitting workflow and support no empirical conclusion. The [numerical parity notes](docs/numerical-parity.md) give the quantities and tolerances.
+The numerical claim is agreement with the authors’ companion scripts and SPM12 r7771 running in GNU Octave 8.4.0 on one platform, on matched inputs at seeds 20220204 and 7. The article’s own driver shuffles its seed, so its printed random histories cannot be regenerated; Figure 17 uses newly generated seeded histories. The six synthetic participants illustrate the fitting workflow and support no empirical conclusion. The [numerical parity notes](docs/reproducibility/numerical-parity.md) give the quantities and tolerances.
 
-For a release, set `witnesses` to the reviewed archive’s `spm-witnesses/` directory and prepare the renderer as above. The release run also repeats the [reference comparisons](docs/numerical-parity.md#check-the-archived-witnesses), renders both editions, and packages the stable edition next to the run’s receipt.
+For a release, set `witnesses` to the reviewed archive’s `spm-witnesses/` directory and prepare the renderer as above. The release run also repeats the [reference comparisons](docs/reproducibility/numerical-parity.md#check-the-archived-witnesses), renders both editions, and packages the stable edition next to the run’s receipt.
 
 ```sh
 witnesses="/absolute/path/to/step-by-step-gnn/spm-witnesses"
@@ -170,7 +170,7 @@ holds the citation for this companion.
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24664985.svg)](https://doi.org/10.5281/zenodo.24664985)
 
-Cite the edition you used. Version 1.0.0 is [doi:10.5281/zenodo.24664985](https://doi.org/10.5281/zenodo.24664985); [`CITATION.cff`](CITATION.cff) carries the same record, and each PDF and HTML edition prints its own DOI on the cover. The Zenodo record archives that version's PDF and complete bundle, and the same files are attached to the matching [release](https://github.com/ActiveInferenceInstitute/Step_By_Step_Active_Inference/releases).
+Cite the edition you used. Version 1.0.0 is [doi:10.5281/zenodo.24664985](https://doi.org/10.5281/zenodo.24664985). [`CITATION.cff`](CITATION.cff) carries the same record, and each PDF and HTML edition prints its own DOI on the cover. Use the DOI and the matching [release](https://github.com/ActiveInferenceInstitute/Step_By_Step_Active_Inference/releases) to check availability of the PDF and complete bundle.
 
 ## License
 
@@ -179,7 +179,7 @@ The software and the course content carry different licenses, divided by directo
 | Material | License |
 |:--|:--|
 | Code in `src/`, `scripts/`, and `tests/`, and the packaging files | [GNU General Public License, version 2 or later](LICENSE) (`GPL-2.0-or-later`) |
-| Course content in `manuscript/`, `models/`, `catalog/`, and `docs/`, this README, and the built PDF, HTML, figures, tables, traces, and summaries | [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](LICENSE-CONTENT) (`CC-BY-NC-SA-4.0`) |
+| Course content in `models/`, `catalog/`, and `docs/`, this README, and the built PDF, HTML, figures, tables, traces, and summaries | [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](LICENSE-CONTENT) (`CC-BY-NC-SA-4.0`) |
 
 Copyright 2026 Daniel Ari Friedman. The group-analysis code reproduces routines from SPM12, which is distributed under the GNU General Public License, version 2 or later. The source tutorial is published under CC BY-NC-ND 4.0 and remains its authors’ work; this license covers the companion’s own text, models, and figures, not the article or the authors’ scripts. The files in `spm-witnesses/` are numerical outputs of the authors’ scripts and SPM12, archived for verification.
 
