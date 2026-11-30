@@ -5,7 +5,15 @@ from pathlib import Path
 
 import pytest
 
-RENDERER = runpy.run_path(str(Path(__file__).resolve().parents[1] / "scripts/render_manuscript.py"))
+from step_by_step.curriculum import MANUSCRIPT_SOURCE
+
+ROOT = Path(__file__).resolve().parents[1]
+RENDERER = runpy.run_path(str(ROOT / "scripts/render_manuscript.py"))
+
+
+def test_course_and_native_renderer_use_the_canonical_manuscript():
+    assert RENDERER["MANUSCRIPT"] == ROOT / MANUSCRIPT_SOURCE == ROOT / "docs/manuscript"
+    assert not (ROOT / "manuscript").exists()
 
 
 def test_one_registry_supplies_prose_formula_and_glossary():

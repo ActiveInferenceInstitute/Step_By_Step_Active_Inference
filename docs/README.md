@@ -1,9 +1,9 @@
-# Step By Step GNN documentation
+# Step-by-Step Active Inference documentation
 
-| Guide | What it covers |
+| Start here | What you’ll find |
 | --- | --- |
-| [Contributing](contributing.md) | Repository layout, adding scenarios, and preparing a release. |
-| [Local CI](local-ci.md) | Running the gate, installing the rendering tools, and reading the commit-bound build and release receipts. |
-| [Numerical parity](numerical-parity.md) | Rechecking native results against archived GNU Octave runs of the publication-era MATLAB and SPM code, and regenerating those runs. |
-
-For installation and a first build, see the [project README](../README.md).
+| [Project README](../README.md) | Read the course, run the first GNN model, or build the full bundle. |
+| [Manuscript](manuscript/README.md) | The authored course, its reading order, and the Template build entry point. |
+| [Contributing](development/contributing.md) | Add scenarios, change the course, and prepare a release. |
+| [Local CI](development/local-ci.md) | Install the renderer, run the exact-commit gate, and read its receipts. |
+| [Numerical parity](reproducibility/numerical-parity.md) | Recheck native results against the archived Octave and SPM runs or regenerate the reference witnesses. |
