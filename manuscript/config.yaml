@@ -1,0 +1,34 @@
+paper:
+  title: "Step-by-Step Active Inference"
+  subtitle: "A modular course in Generalized Notation Notation"
+  version: "1.0.0"
+  reference_tutorial_doi: "10.1016/j.jmp.2021.102632"
+  cover:
+    image: "figures/graphical-abstract.png"
+    alt: "Four graphical models build from static perception to policy selection. Native GNN examples show the evidence update, state smoothing, a policy prior, and the effect of a hint on policy belief and precision."
+    caption: "Four models reconstructed from Figure 5 of Smith, Friston, and Whyte (2022). Start at A, where one observation raises the first-state probability from {{FIGURE5_STATIC_PRIOR}} to {{FIGURE5_STATIC_POSTERIOR}}. Then read C for smoothing in time, B for policy-dependent transitions, and D for the change in policy belief and precision after a hint."
+authors:
+  - name: "Daniel Ari Friedman"
+    affiliation: "Active Inference Institute"
+    orcid: "0000-0001-6232-9096"
+publication:
+  doi: "10.5281/zenodo.24664985"
+  repository: "https://github.com/ActiveInferenceInstitute/Step_By_Step_Active_Inference"
+  content_license: "CC BY-NC-SA 4.0"
+  code_license: "GPL-2.0-or-later"
+metadata:
+  language: en
+  geometry: "margin=0.60in"
+  fontsize: "11pt"
+render:
+  formats:
+    pdf: true
+    html: true
+    slides: false
+    docx: false
+    epub: false
+rendering:
+  include_date: false
+  section_breaks: false
+  figure_height_fraction: 0.80
+  cover_height_fraction: 0.61

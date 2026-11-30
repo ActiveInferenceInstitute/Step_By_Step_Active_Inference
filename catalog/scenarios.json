@@ -1,0 +1,152 @@
+{
+  "perception": {
+    "title": "Shaded-disc Bayes",
+    "validation": "analytic",
+    "seed": 20220204
+  },
+  "perception-figure3": {
+    "title": "Exact and approximate Bayesian update",
+    "validation": "analytic",
+    "seed": 20220204
+  },
+  "hmm": {
+    "title": "Extended two-time message passing",
+    "validation": "controlled-input",
+    "seed": 20220204
+  },
+  "precision": {
+    "title": "Opposite precision responses under fixed policy scores",
+    "validation": "controlled-input",
+    "seed": 20220204
+  },
+  "habitual": {
+    "title": "Non-uniform policy prior",
+    "validation": "controlled-input",
+    "seed": 20220204
+  },
+  "explore-averse": {
+    "title": "Hint, select left, and observe a win",
+    "validation": "controlled-input",
+    "seed": 20220204
+  },
+  "explore-seeking": {
+    "title": "Select right immediately, observe a loss, and return to start",
+    "validation": "controlled-input",
+    "seed": 20220204
+  },
+  "learning-rs3": {
+    "title": "Stable context, lower reward preference",
+    "validation": "seeded-replication",
+    "seed": 20220204
+  },
+  "learning": {
+    "title": "Stable context, higher reward preference",
+    "validation": "seeded-replication",
+    "seed": 20220204
+  },
+  "reversal-rs3": {
+    "title": "Context reversal after trial four, lower reward preference",
+    "validation": "seeded-replication",
+    "seed": 20220204
+  },
+  "reversal": {
+    "title": "Context reversal after trial four, higher reward preference",
+    "validation": "seeded-replication",
+    "seed": 20220204
+  },
+  "auditory-standard": {
+    "title": "Auditory context with a local deviant",
+    "validation": "controlled-input",
+    "seed": 20220204
+  },
+  "auditory-deviant": {
+    "title": "Auditory context with a global deviant",
+    "validation": "controlled-input",
+    "seed": 20220204
+  },
+  "auditory-control": {
+    "title": "Auditory control condition",
+    "validation": "controlled-input",
+    "seed": 20220204
+  },
+  "appendix-static-example": {
+    "title": "Appendix B worked static perception",
+    "validation": "analytic",
+    "seed": 20220204
+  },
+  "appendix-static-exercise": {
+    "title": "Appendix B static perception exercise",
+    "validation": "analytic",
+    "seed": 20220204
+  },
+  "appendix-hmm-example": {
+    "title": "Appendix B worked two-epoch state inversion",
+    "validation": "controlled-input",
+    "seed": 20220204
+  },
+  "appendix-hmm-exercise": {
+    "title": "Appendix B two-epoch exercise",
+    "validation": "controlled-input",
+    "seed": 20220204
+  },
+  "fitting": {
+    "title": "Fit and compare behavioral models in matched synthetic datasets",
+    "validation": "seeded-replication",
+    "seed": 20220204
+  },
+  "novelty": {
+    "title": "Parameter information decreases with concentration mass",
+    "validation": "analytic",
+    "seed": 20220204
+  },
+  "prediction-error": {
+    "title": "State prediction error under two backward message conventions",
+    "validation": "controlled-input",
+    "seed": 20220204
+  },
+  "policy-precision-hint": {
+    "title": "Published five-policy precision calculation after the hint",
+    "validation": "analytic",
+    "seed": 20220204
+  },
+  "policy-costs": {
+    "title": "Published two-policy risk and ambiguity calculations",
+    "validation": "analytic",
+    "seed": 20220204
+  },
+  "message-passing-script": {
+    "title": "Publication companion's simultaneous and sequential message passing",
+    "validation": "spm-reference",
+    "seed": 20220204
+  },
+  "appendix-static-script": {
+    "title": "Appendix B static perception using the script's log offset",
+    "validation": "spm-reference",
+    "seed": 20220204
+  },
+  "appendix-rain": {
+    "title": "Rain and cloud probabilities in Appendix A",
+    "validation": "analytic",
+    "seed": 20220204
+  },
+  "auditory-standard-intended": {
+    "title": "Auditory standard with the paper-intended softened likelihood and linked prior",
+    "validation": "controlled-input",
+    "seed": 20220204
+  },
+  "auditory-deviant-intended": {
+    "title": "Auditory deviant with the paper-intended softened likelihood and linked prior",
+    "validation": "controlled-input",
+    "seed": 20220204
+  },
+  "figure17": {
+    "title": "Publication-era individual recovery, model comparison and group reduction",
+    "validation": "spm-reference",
+    "seed": 20220204
+  },
+  "perception-figure5": {
+    "title": "Published static perception example from Figure 5",
+    "validation": "analytic",
+    "seed": 20220204
+  }
+}
