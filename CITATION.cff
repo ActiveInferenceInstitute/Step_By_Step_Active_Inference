@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this companion, please cite it and the tutorial it follows."
+title: "Step-by-Step Active Inference: A modular course in Generalized Notation Notation"
+type: software
+version: "1.0.0"
+doi: "10.5281/zenodo.24664985"
+date-released: "2026-11-29"
+license:
+  - GPL-2.0-or-later
+  - CC-BY-NC-SA-4.0
+authors:
+  - family-names: Friedman
+    given-names: Daniel Ari
+    affiliation: Active Inference Institute
+    orcid: "https://orcid.org/0000-0001-6232-9096"
+repository-code: "https://github.com/ActiveInferenceInstitute/Step_By_Step_Active_Inference"
+references:
+  - type: article
+    title: "A step-by-step tutorial on active inference and its application to empirical data"
+    authors:
+      - family-names: Smith
+        given-names: Ryan
+      - family-names: Friston
+        given-names: Karl J.
+      - family-names: Whyte
+        given-names: Christopher J.
+    journal: "Journal of Mathematical Psychology"
+    volume: 107
+    start: 102632
+    year: 2022
+    doi: "10.1016/j.jmp.2021.102632"

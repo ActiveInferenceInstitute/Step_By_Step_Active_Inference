@@ -1,0 +1,1558 @@
+[
+  {
+    "id": "figure-01",
+    "kind": "figure",
+    "page": 4,
+    "validation": "analytic",
+    "scenarios": [
+      "perception"
+    ],
+    "panels": [
+      {
+        "id": "01.1",
+        "subject": "Shading observation"
+      },
+      {
+        "id": "01.2",
+        "subject": "Prior, likelihood, evidence, and posterior"
+      }
+    ],
+    "artifacts": [
+      "figures/figure-01.png",
+      "figures/figure-01.svg"
+    ]
+  },
+  {
+    "id": "figure-02",
+    "kind": "figure",
+    "page": 5,
+    "validation": "original-diagram",
+    "scenarios": [],
+    "panels": [
+      {
+        "id": "02.1",
+        "subject": "World and agent linked by perception and action"
+      }
+    ],
+    "artifacts": [
+      "figures/figure-02.png",
+      "figures/figure-02.svg"
+    ]
+  },
+  {
+    "id": "figure-03",
+    "kind": "figure",
+    "page": 5,
+    "validation": "analytic",
+    "scenarios": [
+      "perception-figure3"
+    ],
+    "panels": [
+      {
+        "id": "03.1",
+        "subject": "Exact inference"
+      },
+      {
+        "id": "03.2",
+        "subject": "Variational free-energy minimum and iterates"
+      }
+    ],
+    "artifacts": [
+      "figures/figure-03.png",
+      "figures/figure-03.svg"
+    ]
+  },
+  {
+    "id": "figure-04",
+    "kind": "figure",
+    "page": 12,
+    "validation": "original-diagram",
+    "scenarios": [],
+    "panels": [
+      {
+        "id": "04.1",
+        "subject": "Hint and immediate choice paths"
+      }
+    ],
+    "artifacts": [
+      "figures/figure-04.png",
+      "figures/figure-04.svg"
+    ]
+  },
+  {
+    "id": "figure-05",
+    "kind": "figure",
+    "page": 14,
+    "validation": "original-diagram",
+    "scenarios": [
+      "perception-figure5",
+      "hmm",
+      "explore-averse",
+      "habitual"
+    ],
+    "panels": [
+      {
+        "id": "05.1",
+        "subject": "Static perception"
+      },
+      {
+        "id": "05.2",
+        "subject": "Policy-conditioned dynamics"
+      },
+      {
+        "id": "05.3",
+        "subject": "Dynamic perception"
+      },
+      {
+        "id": "05.4",
+        "subject": "Habits and flexible precision"
+      }
+    ],
+    "artifacts": [
+      "figures/figure-05.png",
+      "figures/figure-05.svg"
+    ]
+  },
+  {
+    "id": "figure-06",
+    "kind": "figure",
+    "page": 16,
+    "validation": "original-diagram",
+    "scenarios": [
+      "hmm"
+    ],
+    "panels": [
+      {
+        "id": "06.1",
+        "subject": "Factorization"
+      },
+      {
+        "id": "06.2",
+        "subject": "State update"
+      },
+      {
+        "id": "06.3",
+        "subject": "State message graph"
+      }
+    ],
+    "artifacts": [
+      "figures/figure-06.png",
+      "figures/figure-06.svg"
+    ]
+  },
+  {
+    "id": "figure-07",
+    "kind": "figure",
+    "page": 17,
+    "validation": "original-diagram",
+    "scenarios": [
+      "precision"
+    ],
+    "panels": [
+      {
+        "id": "07.1",
+        "subject": "Factorization"
+      },
+      {
+        "id": "07.2",
+        "subject": "Policy update"
+      },
+      {
+        "id": "07.3",
+        "subject": "Observed and predicted policy costs"
+      }
+    ],
+    "artifacts": [
+      "figures/figure-07.png",
+      "figures/figure-07.svg"
+    ]
+  },
+  {
+    "id": "figure-08",
+    "kind": "figure",
+    "page": 29,
+    "validation": "controlled-input",
+    "scenarios": [
+      "explore-averse",
+      "explore-seeking",
+      "policy-precision-hint"
+    ],
+    "panels": [
+      {
+        "id": "08.1",
+        "subject": "Risk-averse beliefs, actions, and outcomes"
+      },
+      {
+        "id": "08.2",
+        "subject": "Risk-seeking beliefs, actions, and outcomes"
+      },
+      {
+        "id": "08.3",
+        "subject": "Firing, local fields, frequency response, and dopamine proxies"
+      }
+    ],
+    "artifacts": [
+      "figures/figure-08.png",
+      "figures/figure-08.svg"
+    ]
+  },
+  {
+    "id": "figure-09",
+    "kind": "figure",
+    "page": 32,
+    "validation": "controlled-input",
+    "scenarios": [
+      "precision"
+    ],
+    "panels": [
+      {
+        "id": "09.1",
+        "subject": "Positive geometry"
+      },
+      {
+        "id": "09.2",
+        "subject": "Negative geometry"
+      },
+      {
+        "id": "09.3",
+        "subject": "Two 16-step update trajectories"
+      },
+      {
+        "id": "09.4",
+        "subject": "Precision updates by time"
+      }
+    ],
+    "artifacts": [
+      "figures/figure-09.png",
+      "figures/figure-09.svg"
+    ]
+  },
+  {
+    "id": "figure-10",
+    "kind": "figure",
+    "page": 36,
+    "validation": "seeded-replication",
+    "scenarios": [
+      "learning-rs3",
+      "learning"
+    ],
+    "panels": [
+      {
+        "id": "10.1",
+        "subject": "Lower reward preference"
+      },
+      {
+        "id": "10.2",
+        "subject": "Higher reward preference"
+      }
+    ],
+    "artifacts": [
+      "figures/figure-10.png",
+      "figures/figure-10.svg"
+    ]
+  },
+  {
+    "id": "figure-11",
+    "kind": "figure",
+    "page": 37,
+    "validation": "seeded-replication",
+    "scenarios": [
+      "reversal-rs3",
+      "reversal"
+    ],
+    "panels": [
+      {
+        "id": "11.1",
+        "subject": "Lower reward preference"
+      },
+      {
+        "id": "11.2",
+        "subject": "Higher reward preference"
+      }
+    ],
+    "artifacts": [
+      "figures/figure-11.png",
+      "figures/figure-11.svg"
+    ]
+  },
+  {
+    "id": "figure-12",
+    "kind": "figure",
+    "page": 38,
+    "validation": "original-diagram",
+    "scenarios": [
+      "explore-averse"
+    ],
+    "panels": [
+      {
+        "id": "12.1",
+        "subject": "Update equations"
+      },
+      {
+        "id": "12.2",
+        "subject": "Neural process illustration"
+      }
+    ],
+    "artifacts": [
+      "figures/figure-12.png",
+      "figures/figure-12.svg"
+    ]
+  },
+  {
+    "id": "figure-13",
+    "kind": "figure",
+    "page": 41,
+    "validation": "original-diagram",
+    "scenarios": [
+      "auditory-standard",
+      "auditory-deviant"
+    ],
+    "panels": [
+      {
+        "id": "13.1",
+        "subject": "Two-level Bayesian network"
+      },
+      {
+        "id": "13.2",
+        "subject": "Hierarchical neural illustration"
+      },
+      {
+        "id": "13.3",
+        "subject": "Tone-sequence paradigm"
+      }
+    ],
+    "artifacts": [
+      "figures/figure-13.png",
+      "figures/figure-13.svg"
+    ]
+  },
+  {
+    "id": "figure-14",
+    "kind": "figure",
+    "page": 42,
+    "validation": "controlled-input",
+    "scenarios": [
+      "auditory-standard",
+      "auditory-deviant"
+    ],
+    "panels": [
+      {
+        "id": "14.1",
+        "subject": "Local sequence, trials 1 and 10"
+      },
+      {
+        "id": "14.2",
+        "subject": "Global sequence, trials 1 and 10"
+      },
+      {
+        "id": "14.3",
+        "subject": "States, actions, policies, feedback, and precision"
+      }
+    ],
+    "artifacts": [
+      "figures/figure-14.png",
+      "figures/figure-14.svg"
+    ]
+  },
+  {
+    "id": "figure-15",
+    "kind": "figure",
+    "page": 43,
+    "validation": "controlled-input",
+    "scenarios": [
+      "auditory-standard",
+      "auditory-deviant"
+    ],
+    "panels": [
+      {
+        "id": "15.1",
+        "subject": "Local sequence ERP and firing proxies"
+      },
+      {
+        "id": "15.2",
+        "subject": "Global sequence ERP and firing proxies"
+      }
+    ],
+    "artifacts": [
+      "figures/figure-15.png",
+      "figures/figure-15.svg"
+    ]
+  },
+  {
+    "id": "figure-16",
+    "kind": "figure",
+    "page": 44,
+    "validation": "controlled-input",
+    "scenarios": [
+      "auditory-standard",
+      "auditory-deviant",
+      "auditory-control"
+    ],
+    "panels": [
+      {
+        "id": "16.1",
+        "subject": "Level-specific ERP waveforms"
+      },
+      {
+        "id": "16.2",
+        "subject": "Local and global difference waveforms"
+      }
+    ],
+    "artifacts": [
+      "figures/figure-16.png",
+      "figures/figure-16.svg"
+    ]
+  },
+  {
+    "id": "figure-17",
+    "kind": "figure",
+    "page": 48,
+    "validation": "spm-reference",
+    "scenarios": [
+      "figure17"
+    ],
+    "panels": [
+      {
+        "id": "17.1",
+        "subject": "Parameter trajectory, objective, and posterior deviations"
+      },
+      {
+        "id": "17.2",
+        "subject": "Prior/posterior means and generating values"
+      },
+      {
+        "id": "17.3",
+        "subject": "Posterior covariance"
+      },
+      {
+        "id": "17.4",
+        "subject": "Recovery"
+      },
+      {
+        "id": "17.5",
+        "subject": "Full and model-averaged group effects"
+      }
+    ],
+    "artifacts": [
+      "figures/figure-17.png",
+      "figures/figure-17.svg",
+      "data/figure17-run.json",
+      "spm-figure17.json"
+    ]
+  },
+  {
+    "id": "figure-a1",
+    "kind": "figure",
+    "page": 53,
+    "validation": "original-diagram",
+    "scenarios": [
+      "appendix-rain"
+    ],
+    "panels": [
+      {
+        "id": "a1.1",
+        "subject": "Joint event"
+      },
+      {
+        "id": "a1.2",
+        "subject": "Conditioned subset"
+      }
+    ],
+    "artifacts": [
+      "figures/figure-a1.png",
+      "figures/figure-a1.svg"
+    ]
+  },
+  {
+    "id": "table-01",
+    "kind": "table",
+    "page": 15,
+    "subject": "Model variables and task-specific meaning",
+    "scenarios": [
+      "explore-averse"
+    ],
+    "validation": "derivation",
+    "artifacts": [
+      "tables/table-01.csv"
+    ]
+  },
+  {
+    "id": "table-02",
+    "kind": "table",
+    "page": 18,
+    "subject": "Model update rules and their use",
+    "scenarios": [
+      "hmm",
+      "precision",
+      "policy-precision-hint"
+    ],
+    "validation": "derivation",
+    "artifacts": [
+      "tables/table-02.csv"
+    ]
+  },
+  {
+    "id": "table-03",
+    "kind": "table",
+    "page": 30,
+    "subject": "Simulation output crosswalk including different sign conventions",
+    "scenarios": [
+      "explore-averse"
+    ],
+    "validation": "derivation",
+    "artifacts": [
+      "tables/table-03.csv"
+    ]
+  },
+  {
+    "id": "table-a1",
+    "kind": "table",
+    "page": 54,
+    "subject": "Prior and conditional probability",
+    "scenarios": [
+      "appendix-rain"
+    ],
+    "validation": "analytic",
+    "artifacts": [
+      "tables/table-a1.csv"
+    ]
+  },
+  {
+    "id": "table-a2",
+    "kind": "table",
+    "page": 54,
+    "subject": "Joint and marginal probability",
+    "scenarios": [
+      "appendix-rain"
+    ],
+    "validation": "analytic",
+    "artifacts": [
+      "tables/table-a2.csv"
+    ]
+  },
+  {
+    "id": "table-a3",
+    "kind": "table",
+    "page": 54,
+    "subject": "Posterior given each outcome",
+    "scenarios": [
+      "appendix-rain"
+    ],
+    "validation": "analytic",
+    "artifacts": [
+      "tables/table-a3.csv"
+    ]
+  },
+  {
+    "id": "equation-1",
+    "kind": "equation",
+    "page": 3,
+    "subject": "Bayesian inference, variational and expected free energy",
+    "validation": "derivation",
+    "scenarios": [
+      "perception",
+      "perception-figure3",
+      "explore-averse"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "equation-2",
+    "kind": "equation",
+    "page": 4,
+    "subject": "Bayesian inference, variational and expected free energy",
+    "validation": "derivation",
+    "scenarios": [
+      "perception",
+      "perception-figure3",
+      "explore-averse"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "equation-3",
+    "kind": "equation",
+    "page": 6,
+    "subject": "Bayesian inference, variational and expected free energy",
+    "validation": "derivation",
+    "scenarios": [
+      "perception",
+      "perception-figure3",
+      "explore-averse"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "equation-4",
+    "kind": "equation",
+    "page": 7,
+    "subject": "Bayesian inference, variational and expected free energy",
+    "validation": "derivation",
+    "scenarios": [
+      "perception",
+      "perception-figure3",
+      "explore-averse"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "equation-5",
+    "kind": "equation",
+    "page": 7,
+    "subject": "Bayesian inference, variational and expected free energy",
+    "validation": "derivation",
+    "scenarios": [
+      "perception",
+      "perception-figure3",
+      "explore-averse"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "equation-6",
+    "kind": "equation",
+    "page": 8,
+    "subject": "Bayesian inference, variational and expected free energy",
+    "validation": "derivation",
+    "scenarios": [
+      "perception",
+      "perception-figure3",
+      "explore-averse"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "equation-7",
+    "kind": "equation",
+    "page": 8,
+    "subject": "Bayesian inference, variational and expected free energy",
+    "validation": "derivation",
+    "scenarios": [
+      "perception",
+      "perception-figure3",
+      "explore-averse"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "equation-8",
+    "kind": "equation",
+    "page": 9,
+    "subject": "Bayesian inference, variational and expected free energy",
+    "validation": "derivation",
+    "scenarios": [
+      "perception",
+      "perception-figure3",
+      "explore-averse"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "equation-9",
+    "kind": "equation",
+    "page": 9,
+    "subject": "Bayesian inference, variational and expected free energy",
+    "validation": "derivation",
+    "scenarios": [
+      "perception",
+      "perception-figure3",
+      "explore-averse"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "equation-10",
+    "kind": "equation",
+    "page": 9,
+    "subject": "Bayesian inference, variational and expected free energy",
+    "validation": "derivation",
+    "scenarios": [
+      "perception",
+      "perception-figure3",
+      "explore-averse"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "equation-11",
+    "kind": "equation",
+    "page": 9,
+    "subject": "Bayesian inference, variational and expected free energy",
+    "validation": "derivation",
+    "scenarios": [
+      "perception",
+      "perception-figure3",
+      "explore-averse"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "equation-12",
+    "kind": "equation",
+    "page": 10,
+    "subject": "Bayesian inference, variational and expected free energy",
+    "validation": "derivation",
+    "scenarios": [
+      "perception",
+      "perception-figure3",
+      "explore-averse"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "equation-13",
+    "kind": "equation",
+    "page": 10,
+    "subject": "Bayesian inference, variational and expected free energy",
+    "validation": "derivation",
+    "scenarios": [
+      "perception",
+      "perception-figure3",
+      "explore-averse"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "equation-14",
+    "kind": "equation",
+    "page": 15,
+    "subject": "Factorization, message passing and prediction errors",
+    "validation": "derivation",
+    "scenarios": [
+      "hmm",
+      "precision",
+      "explore-averse"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "equation-15",
+    "kind": "equation",
+    "page": 19,
+    "subject": "Factorization, message passing and prediction errors",
+    "validation": "derivation",
+    "scenarios": [
+      "hmm",
+      "precision",
+      "explore-averse"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "equation-16",
+    "kind": "equation",
+    "page": 21,
+    "subject": "Factorization, message passing and prediction errors",
+    "validation": "derivation",
+    "scenarios": [
+      "hmm",
+      "precision",
+      "explore-averse"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "equation-17",
+    "kind": "equation",
+    "page": 21,
+    "subject": "Factorization, message passing and prediction errors",
+    "validation": "derivation",
+    "scenarios": [
+      "hmm",
+      "precision",
+      "explore-averse"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "equation-18",
+    "kind": "equation",
+    "page": 21,
+    "subject": "Factorization, message passing and prediction errors",
+    "validation": "derivation",
+    "scenarios": [
+      "hmm",
+      "precision",
+      "explore-averse"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "equation-19",
+    "kind": "equation",
+    "page": 21,
+    "subject": "Factorization, message passing and prediction errors",
+    "validation": "derivation",
+    "scenarios": [
+      "hmm",
+      "precision",
+      "explore-averse"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "equation-20",
+    "kind": "equation",
+    "page": 21,
+    "subject": "Factorization, message passing and prediction errors",
+    "validation": "derivation",
+    "scenarios": [
+      "hmm",
+      "precision",
+      "explore-averse"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "equation-21",
+    "kind": "equation",
+    "page": 21,
+    "subject": "Factorization, message passing and prediction errors",
+    "validation": "derivation",
+    "scenarios": [
+      "hmm",
+      "precision",
+      "explore-averse"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "equation-22",
+    "kind": "equation",
+    "page": 21,
+    "subject": "Factorization, message passing and prediction errors",
+    "validation": "derivation",
+    "scenarios": [
+      "hmm",
+      "precision",
+      "explore-averse"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "equation-23",
+    "kind": "equation",
+    "page": 21,
+    "subject": "Factorization, message passing and prediction errors",
+    "validation": "derivation",
+    "scenarios": [
+      "hmm",
+      "precision",
+      "explore-averse"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "equation-24",
+    "kind": "equation",
+    "page": 22,
+    "subject": "Factorization, message passing and prediction errors",
+    "validation": "derivation",
+    "scenarios": [
+      "hmm",
+      "precision",
+      "explore-averse"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "equation-25",
+    "kind": "equation",
+    "page": 22,
+    "subject": "Factorization, message passing and prediction errors",
+    "validation": "derivation",
+    "scenarios": [
+      "hmm",
+      "precision",
+      "explore-averse"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "equation-26",
+    "kind": "equation",
+    "page": 22,
+    "subject": "Factorization, message passing and prediction errors",
+    "validation": "derivation",
+    "scenarios": [
+      "hmm",
+      "precision",
+      "explore-averse"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "equation-27",
+    "kind": "equation",
+    "page": 23,
+    "subject": "Factorization, message passing and prediction errors",
+    "validation": "analytic",
+    "scenarios": [
+      "policy-costs",
+      "hmm",
+      "precision",
+      "explore-averse"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "equation-28",
+    "kind": "equation",
+    "page": 28,
+    "subject": "Factorization, message passing and prediction errors",
+    "validation": "derivation",
+    "scenarios": [
+      "hmm",
+      "precision",
+      "explore-averse",
+      "policy-precision-hint"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "equation-29",
+    "kind": "equation",
+    "page": 33,
+    "subject": "Dirichlet learning, forgetting and novelty",
+    "validation": "derivation",
+    "scenarios": [
+      "learning",
+      "reversal"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "equation-30",
+    "kind": "equation",
+    "page": 33,
+    "subject": "Dirichlet learning, forgetting and novelty",
+    "validation": "derivation",
+    "scenarios": [
+      "learning",
+      "reversal"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "equation-31",
+    "kind": "equation",
+    "page": 33,
+    "subject": "Dirichlet learning, forgetting and novelty",
+    "validation": "derivation",
+    "scenarios": [
+      "learning",
+      "reversal"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "equation-32",
+    "kind": "equation",
+    "page": 33,
+    "subject": "Dirichlet learning, forgetting and novelty",
+    "validation": "derivation",
+    "scenarios": [
+      "learning",
+      "reversal"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "equation-33",
+    "kind": "equation",
+    "page": 33,
+    "subject": "Dirichlet learning, forgetting and novelty",
+    "validation": "derivation",
+    "scenarios": [
+      "learning",
+      "reversal"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "equation-34",
+    "kind": "equation",
+    "page": 33,
+    "subject": "Dirichlet learning, forgetting and novelty",
+    "validation": "derivation",
+    "scenarios": [
+      "learning",
+      "reversal"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "equation-35",
+    "kind": "equation",
+    "page": 34,
+    "subject": "Dirichlet learning, forgetting and novelty",
+    "validation": "derivation",
+    "scenarios": [
+      "learning",
+      "reversal"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "equation-36",
+    "kind": "equation",
+    "page": 34,
+    "subject": "Dirichlet learning, forgetting and novelty",
+    "validation": "derivation",
+    "scenarios": [
+      "learning",
+      "reversal"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "equation-37",
+    "kind": "equation",
+    "page": 34,
+    "subject": "Dirichlet learning, forgetting and novelty",
+    "validation": "derivation",
+    "scenarios": [
+      "learning",
+      "reversal"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "equation-38",
+    "kind": "equation",
+    "page": 34,
+    "subject": "Dirichlet learning, forgetting and novelty",
+    "validation": "derivation",
+    "scenarios": [
+      "learning",
+      "reversal"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "equation-39",
+    "kind": "equation",
+    "page": 34,
+    "subject": "Dirichlet learning, forgetting and novelty",
+    "validation": "derivation",
+    "scenarios": [
+      "learning",
+      "reversal",
+      "novelty"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "equation-40",
+    "kind": "equation",
+    "page": 34,
+    "subject": "Dirichlet learning, forgetting and novelty",
+    "validation": "derivation",
+    "scenarios": [
+      "learning",
+      "reversal",
+      "novelty"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "equation-A.1",
+    "kind": "equation",
+    "page": 53,
+    "subject": "Probability identities",
+    "validation": "derivation",
+    "scenarios": [
+      "appendix-static-example"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "equation-A.2",
+    "kind": "equation",
+    "page": 53,
+    "subject": "Probability identities",
+    "validation": "derivation",
+    "scenarios": [
+      "appendix-static-example"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "equation-A.3",
+    "kind": "equation",
+    "page": 53,
+    "subject": "Probability identities",
+    "validation": "derivation",
+    "scenarios": [
+      "appendix-static-example"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "equation-A.4",
+    "kind": "equation",
+    "page": 53,
+    "subject": "Probability identities",
+    "validation": "derivation",
+    "scenarios": [
+      "appendix-static-example"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "equation-A.5",
+    "kind": "equation",
+    "page": 54,
+    "subject": "Variational and expected free energy algebra",
+    "validation": "derivation",
+    "scenarios": [
+      "perception-figure3"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "equation-A.6",
+    "kind": "equation",
+    "page": 54,
+    "subject": "Variational and expected free energy algebra",
+    "validation": "derivation",
+    "scenarios": [
+      "perception-figure3"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "equation-A.7",
+    "kind": "equation",
+    "page": 54,
+    "subject": "Variational and expected free energy algebra",
+    "validation": "derivation",
+    "scenarios": [
+      "perception-figure3"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "equation-A.8",
+    "kind": "equation",
+    "page": 54,
+    "subject": "Variational and expected free energy algebra",
+    "validation": "derivation",
+    "scenarios": [
+      "perception-figure3"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "equation-A.9",
+    "kind": "equation",
+    "page": 54,
+    "subject": "Variational and expected free energy algebra",
+    "validation": "derivation",
+    "scenarios": [
+      "perception-figure3"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "equation-A.10",
+    "kind": "equation",
+    "page": 55,
+    "subject": "Variational and expected free energy algebra",
+    "validation": "derivation",
+    "scenarios": [
+      "perception-figure3"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "equation-A.11",
+    "kind": "equation",
+    "page": 55,
+    "subject": "Variational and expected free energy algebra",
+    "validation": "derivation",
+    "scenarios": [
+      "perception-figure3"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "equation-A.12",
+    "kind": "equation",
+    "page": 55,
+    "subject": "Variational and expected free energy algebra",
+    "validation": "derivation",
+    "scenarios": [
+      "perception-figure3"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "equation-A.13",
+    "kind": "equation",
+    "page": 56,
+    "subject": "Variational and expected free energy algebra",
+    "validation": "derivation",
+    "scenarios": [
+      "perception-figure3"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "equation-A.14",
+    "kind": "equation",
+    "page": 56,
+    "subject": "Variational and expected free energy algebra",
+    "validation": "derivation",
+    "scenarios": [
+      "perception-figure3"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "equation-A.15",
+    "kind": "equation",
+    "page": 56,
+    "subject": "Variational and expected free energy algebra",
+    "validation": "derivation",
+    "scenarios": [
+      "perception-figure3"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "equation-A.16",
+    "kind": "equation",
+    "page": 57,
+    "subject": "Variational and expected free energy algebra",
+    "validation": "derivation",
+    "scenarios": [
+      "perception-figure3"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "equation-A.17",
+    "kind": "equation",
+    "page": 57,
+    "subject": "Variational and expected free energy algebra",
+    "validation": "derivation",
+    "scenarios": [
+      "perception-figure3"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "equation-A.18",
+    "kind": "equation",
+    "page": 57,
+    "subject": "Variational and expected free energy algebra",
+    "validation": "derivation",
+    "scenarios": [
+      "perception-figure3"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "equation-A.19",
+    "kind": "equation",
+    "page": 57,
+    "subject": "Variational and expected free energy algebra",
+    "validation": "derivation",
+    "scenarios": [
+      "perception-figure3"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "equation-A.20",
+    "kind": "equation",
+    "page": 57,
+    "subject": "Variational and expected free energy algebra",
+    "validation": "derivation",
+    "scenarios": [
+      "perception-figure3"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "equation-L1",
+    "kind": "equation",
+    "page": 55,
+    "subject": "Logarithm and algebra identities",
+    "validation": "derivation",
+    "scenarios": [
+      "perception-figure3"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "equation-L2",
+    "kind": "equation",
+    "page": 55,
+    "subject": "Logarithm and algebra identities",
+    "validation": "derivation",
+    "scenarios": [
+      "perception-figure3"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "equation-L3",
+    "kind": "equation",
+    "page": 55,
+    "subject": "Logarithm and algebra identities",
+    "validation": "derivation",
+    "scenarios": [
+      "perception-figure3"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "equation-L4",
+    "kind": "equation",
+    "page": 55,
+    "subject": "Logarithm and algebra identities",
+    "validation": "derivation",
+    "scenarios": [
+      "perception-figure3"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "equation-L5",
+    "kind": "equation",
+    "page": 55,
+    "subject": "Logarithm and algebra identities",
+    "validation": "derivation",
+    "scenarios": [
+      "perception-figure3"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "equation-L6",
+    "kind": "equation",
+    "page": 55,
+    "subject": "Logarithm and algebra identities",
+    "validation": "derivation",
+    "scenarios": [
+      "perception-figure3"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "appendix-static-example",
+    "kind": "exercise",
+    "page": 57,
+    "subject": "Appendix B worked static perception",
+    "validation": "analytic",
+    "scenarios": [
+      "appendix-static-example"
+    ],
+    "artifacts": [
+      "traces/appendix-static-example.jsonl"
+    ]
+  },
+  {
+    "id": "appendix-static-exercise",
+    "kind": "exercise",
+    "page": 57,
+    "subject": "Appendix B static perception exercise",
+    "validation": "analytic",
+    "scenarios": [
+      "appendix-static-exercise"
+    ],
+    "artifacts": [
+      "traces/appendix-static-exercise.jsonl"
+    ]
+  },
+  {
+    "id": "appendix-hmm-example",
+    "kind": "exercise",
+    "page": 58,
+    "subject": "Appendix B worked two-epoch state inversion",
+    "validation": "controlled-input",
+    "scenarios": [
+      "appendix-hmm-example"
+    ],
+    "artifacts": [
+      "traces/appendix-hmm-example.jsonl"
+    ]
+  },
+  {
+    "id": "appendix-hmm-exercise",
+    "kind": "exercise",
+    "page": 58,
+    "subject": "Appendix B two-epoch exercise",
+    "validation": "controlled-input",
+    "scenarios": [
+      "appendix-hmm-exercise"
+    ],
+    "artifacts": [
+      "traces/appendix-hmm-exercise.jsonl"
+    ]
+  },
+  {
+    "id": "supplement-EFE_Precision_Updating",
+    "kind": "supplement",
+    "page": 59,
+    "subject": "EFE_Precision_Updating.m",
+    "validation": "independent-implementation",
+    "scenarios": [
+      "precision",
+      "policy-precision-hint"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "supplement-EFE_learning_novelty_term",
+    "kind": "supplement",
+    "page": 59,
+    "subject": "EFE_learning_novelty_term.m",
+    "validation": "independent-implementation",
+    "scenarios": [
+      "learning",
+      "novelty"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "supplement-Estimate_parameters",
+    "kind": "supplement",
+    "page": 59,
+    "subject": "Estimate_parameters.m",
+    "validation": "independent-implementation",
+    "scenarios": [
+      "fitting"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "supplement-Message_passing_example",
+    "kind": "supplement",
+    "page": 59,
+    "subject": "Message_passing_example.m",
+    "validation": "independent-implementation",
+    "scenarios": [
+      "hmm",
+      "message-passing-script"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "supplement-Pencil_and_paper_exercise_solutions",
+    "kind": "supplement",
+    "page": 59,
+    "subject": "Pencil_and_paper_exercise_solutions.m",
+    "validation": "independent-implementation",
+    "scenarios": [
+      "appendix-static-example",
+      "appendix-static-exercise",
+      "appendix-hmm-example",
+      "appendix-hmm-exercise",
+      "appendix-static-script"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "supplement-Prediction_error_example",
+    "kind": "supplement",
+    "page": 59,
+    "subject": "Prediction_error_example.m",
+    "validation": "independent-implementation",
+    "scenarios": [
+      "hmm",
+      "prediction-error"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "supplement-Simplified_simulation_script",
+    "kind": "supplement",
+    "page": 59,
+    "subject": "Simplified_simulation_script.m",
+    "validation": "independent-implementation",
+    "scenarios": [
+      "explore-averse"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "supplement-Step_by_Step_AI_Guide",
+    "kind": "supplement",
+    "page": 59,
+    "subject": "Step_by_Step_AI_Guide.m",
+    "validation": "independent-implementation",
+    "scenarios": [
+      "explore-averse",
+      "explore-seeking",
+      "learning",
+      "reversal",
+      "fitting"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "supplement-Step_by_Step_Hierarchical_Model",
+    "kind": "supplement",
+    "page": 59,
+    "subject": "Step_by_Step_Hierarchical_Model.m",
+    "validation": "independent-implementation",
+    "scenarios": [
+      "auditory-standard",
+      "auditory-deviant",
+      "auditory-control",
+      "auditory-standard-intended",
+      "auditory-deviant-intended"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "supplement-VFE_calculation_example",
+    "kind": "supplement",
+    "page": 59,
+    "subject": "VFE_calculation_example.m",
+    "validation": "independent-implementation",
+    "scenarios": [
+      "perception-figure3"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "supplement-spm_MDP_VB_ERP_tutorial",
+    "kind": "supplement",
+    "page": 59,
+    "subject": "spm_MDP_VB_ERP_tutorial.m",
+    "validation": "independent-implementation",
+    "scenarios": [
+      "auditory-standard",
+      "auditory-deviant"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "supplement-spm_MDP_VB_X_tutorial",
+    "kind": "supplement",
+    "page": 59,
+    "subject": "spm_MDP_VB_X_tutorial.m",
+    "validation": "independent-implementation",
+    "scenarios": [
+      "explore-averse",
+      "learning"
+    ],
+    "artifacts": []
+  },
+  {
+    "id": "supplement-spm_MDP_VB_game_tutorial",
+    "kind": "supplement",
+    "page": 59,
+    "subject": "spm_MDP_VB_game_tutorial.m",
+    "validation": "independent-implementation",
+    "scenarios": [
+      "explore-averse",
+      "auditory-standard"
+    ],
+    "artifacts": []
+  }
+]

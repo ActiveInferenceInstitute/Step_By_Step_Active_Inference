@@ -1,0 +1,83 @@
+{
+  "foundations": {
+    "title": "Beliefs, evidence, and free energy",
+    "source": "Sections 1.1–1.3, pp. 3–10",
+    "chapter": "10_beliefs_and_free_energy.md",
+    "anchor": "foundations",
+    "objective": "Predict a percept from a prior and a likelihood, then explain why an action can be valuable before a reward is known.",
+    "gnn": "Locate a variable, its connections, the prior D, and likelihood A. Change an observed outcome and verify the resulting posterior.",
+    "scenarios": ["perception", "perception-figure3", "appendix-rain"]
+  },
+  "pomdp": {
+    "title": "Beliefs and policies in a POMDP",
+    "source": "Sections 2.1–2.4, pp. 11–24",
+    "chapter": "20_explore_exploit_model.md",
+    "anchor": "pomdp",
+    "objective": "Connect the generative model to inference over states and policies. Compare filtering, smoothing, and approximate messages.",
+    "gnn": "Read the axes of A and B, identify the stochastic normalization axis, and use Time with an observed sequence.",
+    "scenarios": ["perception-figure5", "hmm", "message-passing-script", "prediction-error", "precision", "habitual", "policy-costs"]
+  },
+  "explore-exploit": {
+    "title": "Build and run the explore–exploit task",
+    "source": "Sections 3.1–3.2, pp. 24–31",
+    "chapter": "30_policy_inference.md",
+    "anchor": "explore-exploit",
+    "objective": "Translate a task into tensors, then follow one decision from state beliefs to policy scores, action probabilities, and a precision update.",
+    "gnn": "Read ordered policies in V and V_controls. Change E on a model copy and compare results on the same observed path.",
+    "scenarios": ["explore-averse", "explore-seeking", "policy-precision-hint"]
+  },
+  "learning": {
+    "title": "Learn across trials",
+    "source": "Sections 4.1–4.3, pp. 31–36",
+    "chapter": "40_learning_and_neural_readouts.md",
+    "anchor": "learning",
+    "objective": "Predict what a count update will change, separate novelty about parameters from information about a current state, and compare stable and reversal conditions.",
+    "gnn": "Change Dirichlet concentration without changing its normalized prior. Compare initial and updated beliefs.",
+    "scenarios": ["learning-rs3", "learning", "reversal-rs3", "reversal", "novelty"]
+  },
+  "neural-process": {
+    "title": "Neural process theory",
+    "source": "Section 5, pp. 36–39",
+    "chapter": "45_neural_process_theory.md",
+    "anchor": "neural-process",
+    "objective": "Relate state prediction errors, belief iterations, and precision to the paper’s candidate neural signals.",
+    "gnn": "Trace a model state to its within-observation updates. Identify which readouts are computed from those updates.",
+    "scenarios": ["explore-averse", "explore-seeking", "prediction-error"]
+  },
+  "hierarchy": {
+    "title": "Build a two-level auditory model",
+    "source": "Sections 6.1–6.3, pp. 39–47",
+    "chapter": "50_hierarchical_perception.md",
+    "anchor": "auditory",
+    "objective": "Follow the two-way exchange between a tone model and a sequence model, then interpret local and global deviance contrasts.",
+    "gnn": "Compile both levels and trace their coupling. Change the upper-level condition schedule and inspect the lower-level response.",
+    "scenarios": ["auditory-standard", "auditory-deviant", "auditory-control", "auditory-standard-intended", "auditory-deviant-intended"]
+  },
+  "fitting": {
+    "title": "Fit and compare behavioral models",
+    "source": "Section 7, pp. 47–52",
+    "chapter": "60_fit_behavior.md",
+    "anchor": "fitting",
+    "objective": "Replay choices on their observed histories, test recovery, compare evidence, and interpret individual and group estimates.",
+    "gnn": "Find the fitting coordinates and priors in the task’s native model. Connect them to a behavioral CSV and fitted output.",
+    "scenarios": ["fitting", "figure17"]
+  },
+  "synthesis": {
+    "title": "From a worked example to a new model",
+    "source": "Section 8, p. 52",
+    "chapter": "65_synthesis.md",
+    "anchor": "synthesis",
+    "objective": "Turn a task question into a controlled model comparison and identify a result that could challenge the proposed explanation.",
+    "gnn": "Preserve a baseline model, specify a single change in a native GNN copy, and report the predictions and inference records.",
+    "scenarios": ["reversal", "perception-figure3"]
+  },
+  "worked-exercises": {
+    "title": "Worked exercises",
+    "source": "Source Appendices A–C, pp. 53–59",
+    "chapter": "80_worked_exercises.md",
+    "anchor": "worked-exercises",
+    "objective": "Calculate a static posterior and work through two epochs of belief updating before comparing intermediate messages to the executable checks.",
+    "gnn": "Match each hand-calculation input to a prior, likelihood, transition, or observation in its native model.",
+    "scenarios": ["appendix-rain", "appendix-static-example", "appendix-static-exercise", "appendix-static-script", "appendix-hmm-example", "appendix-hmm-exercise"]
+  }
+}

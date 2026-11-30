@@ -1,0 +1,42 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "step-by-step-gnn"
+version = "1.0.0"
+description = "A runnable GNN companion to the Smith, Friston, and Whyte tutorial on active inference"
+readme = "README.md"
+license = "GPL-2.0-or-later"
+license-files = ["LICENSE", "LICENSE-CONTENT"]
+requires-python = ">=3.14,<3.15"
+dependencies = [
+    "generalized-notation-notation",
+    "matplotlib>=3.10",
+    "numpy>=2.2",
+    "scipy>=1.16",
+]
+
+[project.scripts]
+step-by-step = "step_by_step.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8.4", "ruff>=0.13"]
+
+[tool.uv.sources]
+generalized-notation-notation = { git = "https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation.git", rev = "c0becd6aa1bf55e5b865c2fb96ae121232f2c6ca" }
+
+[tool.uv]
+required-environments = [
+    "sys_platform == 'darwin' and platform_machine == 'arm64'",
+    "sys_platform == 'linux' and platform_machine == 'x86_64'",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/step_by_step"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
