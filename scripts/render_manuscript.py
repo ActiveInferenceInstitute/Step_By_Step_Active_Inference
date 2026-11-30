@@ -16,7 +16,7 @@ from urllib.parse import quote, unquote, urlsplit
 
 TEMPLATE_REVISION = "ea8d0d47339fdc59b9447a5331569fa91a90426b"
 PROJECT = "step-by-step-active-inference"
-MANUSCRIPT = Path(__file__).resolve().parents[1] / "manuscript"
+MANUSCRIPT = Path(__file__).resolve().parents[1] / "docs" / "manuscript"
 FIGURES = {f"figure-{number:02d}.png" for number in range(1, 18)} | {"figure-a1.png"}
 COVER = "graphical-abstract.png"
 ABSTRACTS = {"abstract-behavior.png", "abstract-auditory.png", "abstract-fitting.png"}
@@ -562,7 +562,7 @@ def render_native(bundle: Path, work: Path) -> None:
     # beside its outputs. Keep all of that inside this one build's workspace.
     source = work / "manuscript"
     output = work / "output"
-    shutil.copytree(MANUSCRIPT, source)
+    shutil.copytree(MANUSCRIPT, source, ignore=shutil.ignore_patterns(".DS_Store", "README.md"))
     (source / "90_downloads.md").write_text(artifact_index(bundle), encoding="utf-8")
     figures = output / "figures"
     shutil.copytree(bundle / "figures", figures)

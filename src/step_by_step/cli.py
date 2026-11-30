@@ -23,7 +23,7 @@ import matplotlib
 import numpy as np
 
 from .appendix import DYNAMIC, STATIC, run_appendix
-from .curriculum import load_curriculum
+from .curriculum import MANUSCRIPT_SOURCE, load_curriculum
 from .gnn_models import MODELS, load_model
 from .model_exports import export_model
 from .package import write_verified_zip
@@ -145,7 +145,6 @@ def _source_files():
     for folder in (
         "catalog",
         "docs",
-        "manuscript",
         "models",
         "scripts",
         "src",
@@ -585,7 +584,7 @@ def _build(
             if not (output / relative).is_file():
                 raise FileNotFoundError(f"{entry['id']} has no built artifact at {relative}")
         chapter = _coverage_chapter(entry["id"], entry["kind"], figure_chapters)
-        if not (ROOT / "manuscript" / chapter).is_file():
+        if not (ROOT / MANUSCRIPT_SOURCE / chapter).is_file():
             raise FileNotFoundError(f"Missing manuscript source for {entry['id']}: {chapter}")
         checked.append(
             {
@@ -614,7 +613,9 @@ def _build(
         shutil.copyfile(ROOT / name, output / name)
     shutil.copytree(MODELS, output / "models", ignore=shutil.ignore_patterns(".DS_Store"))
     shutil.copytree(
-        ROOT / "manuscript", output / "manuscript", ignore=shutil.ignore_patterns(".DS_Store")
+        ROOT / MANUSCRIPT_SOURCE,
+        output / "manuscript",
+        ignore=shutil.ignore_patterns(".DS_Store", "README.md"),
     )
     _manifest(output, rendered=False)
     if not scientific_only:

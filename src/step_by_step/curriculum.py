@@ -3,6 +3,7 @@
 import json
 from pathlib import Path
 
+MANUSCRIPT_SOURCE = Path("docs/manuscript")
 FIELDS = {"title", "source", "chapter", "anchor", "objective", "gnn", "scenarios"}
 
 
@@ -18,7 +19,7 @@ def load_curriculum(root: Path, scenarios: dict) -> dict:
             for key in FIELDS - {"scenarios"}
         ):
             raise ValueError(f"Empty or invalid lesson text for {identifier}")
-        chapter = root / "manuscript" / lesson["chapter"]
+        chapter = root / MANUSCRIPT_SOURCE / lesson["chapter"]
         anchor = f"#{lesson['anchor']}"
         if (
             lesson["anchor"] in anchors

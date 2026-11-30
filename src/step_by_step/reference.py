@@ -76,7 +76,9 @@ def bundle_spm_evidence(output, witnesses=None):
     figure17, _ = _figure17_evidence()
     for asset in (FIGURE17_REPORT, FIGURE17_INPUTS):
         copyfile(ROOT / "catalog" / asset, output / asset)
-    copyfile(ROOT / "docs" / "numerical-parity.md", output / "numerical-parity.md")
+    copyfile(
+        ROOT / "docs" / "reproducibility" / "numerical-parity.md", output / "numerical-parity.md"
+    )
     if witnesses is not None:
         destination = output / "spm-witnesses"
         destination.mkdir()
