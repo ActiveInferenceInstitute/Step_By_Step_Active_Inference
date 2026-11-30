@@ -1,6 +1,6 @@
 function run_spm_reference(author, spm_root, out_dir, suite, seed)
 % Run published SPM code with a controlled seed and save portable witnesses.
-% See docs/numerical-parity.md for the required source revisions and checksums.
+% See docs/reproducibility/numerical-parity.md for the required source revisions and checksums.
 if nargin < 4
     suite = 'all';
 end

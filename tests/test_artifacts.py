@@ -446,7 +446,7 @@ def test_one_revision_names_the_companion_scripts_everywhere():
     assert cited == {COMPANION_REVISION}
     root = MODELS.parent
     assert COMPANION_REVISION in (root / "README.md").read_text()
-    assert COMPANION_REVISION in (root / "docs/numerical-parity.md").read_text()
+    assert COMPANION_REVISION in (root / "docs/reproducibility/numerical-parity.md").read_text()
 
 
 def test_every_reference_runner_stamps_the_spm_revision_the_comparators_require():
@@ -462,7 +462,7 @@ def test_every_reference_runner_stamps_the_spm_revision_the_comparators_require(
     stamping = {name: found for name, found in stamped.items() if found}
     assert len(stamping) == 5  # the optimizer runner copies the revision from the flat witness
     assert set(map(tuple, stamping.values())) == {(SPM_REVISION,)}
-    assert SPM_REVISION in (scripts.parent / "docs/numerical-parity.md").read_text()
+    assert SPM_REVISION in (scripts.parent / "docs/reproducibility/numerical-parity.md").read_text()
 
 
 def test_the_archived_figure17_seeds_agree_across_catalog_and_gate():
