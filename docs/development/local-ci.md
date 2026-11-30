@@ -10,7 +10,9 @@ From the checkout:
 scripts/local_ci.sh
 ```
 
-This syncs the locked environment and runs lint, the format check, the test suite, `step-by-step validate`, strict validation of every native model, and two independent scientific builds compared as whole trees. With a warm package cache it took about 10 minutes on an Apple-silicon Mac, and it ends with `Local CI passed for <commit>. Receipt: <path>`.
+This syncs the locked environment and runs lint, the format check, the test suite, `step-by-step validate`, strict validation of every native model, and two independent scientific builds compared as whole trees. Use this gate for routine changes. The build comparison measures repeatability on the runner executing the gate. With a warm package cache it took about 10 minutes on an Apple-silicon Mac, and it ends with `Local CI passed for <commit>. Receipt: <path>`.
+
+### Reproduce the archived reports
 
 Before a release, add the archived SPM witnesses and the rendered editions:
 
@@ -19,7 +21,24 @@ export TEMPLATE_ROOT="/absolute/path/to/prepared/template"
 scripts/local_ci.sh --witnesses /absolute/path/to/spm-witnesses --render
 ```
 
-`--witnesses` reruns both reference comparators and requires reports identical to the copies in `catalog/`. See the [numerical parity notes](../reproducibility/numerical-parity.md) for what they compare. `--render` builds the stable and literal editions, verifies each manifest against the commit, and packages the stable edition.
+`--witnesses` reruns both reference comparators, then uses `cmp` to check
+both reports, the random tapes, and the Figure 17 inputs against `catalog/`.
+A comparator's `passed` field records acceptance against its discrete checks
+and numerical tolerances. The witness gate also requires all four files to
+match byte for byte.
+[Numerical parity notes](../reproducibility/numerical-parity.md#check-the-archived-witnesses)
+
+The published bundle's `artifacts.json` records CPython 3.14.10 on macOS arm64
+for the archived Python build. A CPython 3.14.10 replay on Linux x86-64 passed
+the first numerical comparator and reproduced `spm-uniforms.json` byte for byte.
+Its `spm-parity.json` differed at 454 numeric values, with a largest absolute
+difference of `1.14e-7` between report values. The report failed `cmp`, which
+stopped the release gate before a qualifying receipt could be written.
+[Published v1.0.0 bundle](https://github.com/ActiveInferenceInstitute/Step_By_Step_Active_Inference/releases/tag/v1.0.0)
+
+`--render` needs the witness checks to pass before building the stable and
+literal editions. It verifies each manifest against the commit and packages
+the stable edition. [Release reproduction issue #2](https://github.com/ActiveInferenceInstitute/Step_By_Step_Active_Inference/issues/2)
 
 ## Receipts
 
@@ -42,9 +61,13 @@ brew install pandoc pandoc-crossref poppler
 brew install --cask mactex-no-gui
 ```
 
-Check that `pandoc --version` reports 3.14 and that pandoc-crossref was built against the same Pandoc.
+Check that `pandoc --version` reports 3.14 and that
+`pandoc-crossref --version` reports a build against Pandoc 3.14.
 
-On Ubuntu 24.04:
+On Ubuntu 24.04, use the Linux archive from the
+[pandoc-crossref v0.3.26b release](https://github.com/lierdakil/pandoc-crossref/releases/tag/v0.3.26b).
+Its executable reports pandoc-crossref v0.3.26 built with Pandoc 3.14. The Linux
+archive under the original v0.3.26 tag was built with Pandoc 3.12.1.
 
 ```sh
 sudo apt-get install -y --no-install-recommends \
@@ -55,13 +78,15 @@ mkdir -p "$tools/pandoc" "$tools/crossref" "$HOME/.local/bin"
 curl --fail --location --output "$tools/pandoc.tar.gz" \
   https://github.com/jgm/pandoc/releases/download/3.14/pandoc-3.14-linux-amd64.tar.gz
 curl --fail --location --output "$tools/pandoc-crossref.tar.xz" \
-  https://github.com/lierdakil/pandoc-crossref/releases/download/v0.3.26/pandoc-crossref-Linux-X64.tar.xz
+  https://github.com/lierdakil/pandoc-crossref/releases/download/v0.3.26b/pandoc-crossref-Linux-X64.tar.xz
 (cd "$tools" && sha256sum --check <<'CHECKSUMS'
 c5f4720cdefb3f7bdc5d07202ef579feef0d1370773c873804dd8fdaa8c4f1b8  pandoc.tar.gz
-83d09646629234dfcd3d267e28184f46b9d468e98508efb3542b014634bfe999  pandoc-crossref.tar.xz
+4ba5c4b2e265a72f6f7eff490d7e4f17dbffd0e24be8fad45121b060f91aa8c9  pandoc-crossref.tar.xz
 CHECKSUMS
 )
 tar -xzf "$tools/pandoc.tar.gz" -C "$tools/pandoc" --strip-components=1
 tar -xJf "$tools/pandoc-crossref.tar.xz" -C "$tools/crossref"
 install -m 755 "$tools/pandoc/bin/pandoc" "$tools/crossref/pandoc-crossref" "$HOME/.local/bin/"
+"$HOME/.local/bin/pandoc" --version
+"$HOME/.local/bin/pandoc-crossref" --version
 ```
