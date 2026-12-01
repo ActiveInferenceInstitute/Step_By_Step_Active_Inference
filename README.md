@@ -179,7 +179,7 @@ The software and the course content carry different licenses, divided by directo
 | Material | License |
 |:--|:--|
 | Code in `src/`, `scripts/`, and `tests/`, and the packaging files | [GNU General Public License, version 2 or later](LICENSE) (`GPL-2.0-or-later`) |
-| Course content in `models/`, `catalog/`, and `docs/`, this README, and the built PDF, HTML, figures, tables, traces, and summaries | [Creative Commons Attribution 4.0 International](LICENSE-CONTENT) (`CC-BY-NC-SA-4.0`) |
+| Course content in `models/`, `catalog/`, and `docs/`, this README, and the built PDF, HTML, figures, tables, traces, and summaries | [Creative Commons Attribution 4.0 International](LICENSE-CONTENT) (`CC-BY-4.0`) |
 
 Copyright 2026 Daniel Ari Friedman. The group-analysis code reproduces routines from SPM12, which is distributed under the GNU General Public License, version 2 or later. The source tutorial is published under CC BY-NC-ND 4.0 and remains its authors’ work; this license covers the companion’s own text, models, and figures, not the article or the authors’ scripts. The files in `spm-witnesses/` are numerical outputs of the authors’ scripts and SPM12, archived for verification.
 
