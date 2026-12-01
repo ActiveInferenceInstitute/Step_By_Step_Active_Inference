@@ -7,7 +7,7 @@ doi: "10.5281/zenodo.24664985"
 date-released: "2026-11-29"
 license:
   - GPL-2.0-or-later
-  - CC-BY-NC-SA-4.0
+  - CC-BY-4.0
 authors:
   - family-names: Friedman
     given-names: Daniel Ari
