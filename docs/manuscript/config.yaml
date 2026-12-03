@@ -14,7 +14,7 @@ authors:
 publication:
   doi: "10.5281/zenodo.24664985"
   repository: "https://github.com/ActiveInferenceInstitute/Step_By_Step_Active_Inference"
-  content_license: "CC BY-NC-SA 4.0"
+  content_license: "CC BY 4.0"
   code_license: "GPL-2.0-or-later"
 metadata:
   language: en
