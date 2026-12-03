@@ -139,14 +139,14 @@ def test_license_files_and_metadata_agree():
     assert "GNU GENERAL PUBLIC LICENSE" in (ROOT / "LICENSE").read_text(encoding="utf-8")
     assert "Version 2, June 1991" in (ROOT / "LICENSE").read_text(encoding="utf-8")
     content = (ROOT / "LICENSE-CONTENT").read_text(encoding="utf-8")
-    assert "Attribution-NonCommercial-ShareAlike 4.0 International" in content
-    for identifier in ("GPL-2.0-or-later", "CC-BY-NC-SA-4.0"):
+    assert content.splitlines()[0] == "Creative Commons Attribution 4.0 International"
+    for identifier in ("GPL-2.0-or-later", "CC-BY-4.0"):
         assert f"  - {identifier}\n" in citation
         assert f"`{identifier}`" in readme
     assert set(LICENSES) <= set(_source_files())
     publication = _publication()
     assert publication["code_license"] == project["license"]
-    assert publication["content_license"].replace(" ", "-") == "CC-BY-NC-SA-4.0"
+    assert publication["content_license"].replace(" ", "-") == "CC-BY-4.0"
     guide = (ROOT / "docs/manuscript/00_reading_guide.md").read_text(encoding="utf-8")
     for token in ("{{CONTENT_LICENSE}}", "{{CODE_LICENSE}}", "{{CITE_AS}}", "CC BY-NC-ND 4.0"):
         assert token in guide
