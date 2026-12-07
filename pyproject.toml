@@ -24,7 +24,7 @@ step-by-step = "step_by_step.cli:main"
 dev = ["pytest>=8.4", "ruff>=0.13"]
 
 [tool.uv.sources]
-generalized-notation-notation = { git = "https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation.git", rev = "1b21e17a2f0b70857d8dfbdd65ee5fe7f015ae91" }
+generalized-notation-notation = { git = "https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation.git", rev = "574a43ed25670d52e1e6c0a8418ab25cb2f47041" }
 
 [tool.uv]
 required-environments = [
