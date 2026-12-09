@@ -60,3 +60,7 @@ Static
 num_hidden_states: 2
 num_obs: 2
 num_timesteps: 1
+
+## Footer
+
+Two-state perception - GNN companion model for the Step-by-Step Active Inference tutorial.

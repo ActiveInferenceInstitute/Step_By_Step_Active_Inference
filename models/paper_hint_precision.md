@@ -72,3 +72,7 @@ num_actions: 5
 num_timesteps: 1
 reference_doi: 10.1016/j.jmp.2021.102632
 reference_pages: 29, 31
+
+## Footer
+
+Policy precision after the hint - GNN companion model for the Step-by-Step Active Inference tutorial.

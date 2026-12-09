@@ -32,6 +32,27 @@ required-environments = [
     "sys_platform == 'linux' and platform_machine == 'x86_64'",
 ]
 
+[tool.gnn]
+spec_files = [
+    "models/appendix_hmm_example.md",
+    "models/appendix_static_example.md",
+    "models/appendix_static_exercise.md",
+    "models/auditory_hierarchy.md",
+    "models/auditory_tone.md",
+    "models/dirichlet_novelty.md",
+    "models/explore_exploit.md",
+    "models/figure17_group.md",
+    "models/message_passing.md",
+    "models/paper_hint_precision.md",
+    "models/paper_policy_costs.md",
+    "models/perception.md",
+    "models/perception_figure3.md",
+    "models/perception_figure5.md",
+    "models/policy_precision.md",
+    "models/rain_probability.md",
+    "models/three_epoch_prediction.md",
+]
+
 [tool.hatch.build.targets.wheel]
 packages = ["src/step_by_step"]
 

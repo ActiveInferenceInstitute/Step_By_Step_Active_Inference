@@ -71,3 +71,7 @@ ModelTimeHorizon=3
 num_hidden_states: 2
 num_obs: 2
 num_timesteps: 3
+
+## Footer
+
+Neighbor messages and middle-epoch prediction error - GNN companion model for the Step-by-Step Active Inference tutorial.

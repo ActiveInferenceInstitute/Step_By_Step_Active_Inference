@@ -85,3 +85,7 @@ chi: 0.015625
 iterations: 16
 log_epsilon: 1e-16
 source_commit: 20a3c06456dec925a6b2f4bcdf3b1639ed5cfafb
+
+## Footer
+
+Auditory tone perception - GNN companion model for the Step-by-Step Active Inference tutorial.
