@@ -206,3 +206,7 @@ script_upper_concentrations_field: a2
 solver_upper_concentrations_field: a
 source_commit: 20a3c06456dec925a6b2f4bcdf3b1639ed5cfafb
 B_tensor_order: next_previous_action
+
+## Footer
+
+Auditory sequence and report - GNN companion model for the Step-by-Step Active Inference tutorial.

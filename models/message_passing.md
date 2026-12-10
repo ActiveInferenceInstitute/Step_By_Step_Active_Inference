@@ -78,3 +78,7 @@ num_hidden_states: 2
 num_obs: 2
 num_timesteps: 2
 hand_calc_log_epsilon: 0.01
+
+## Footer
+
+Two-epoch message passing - GNN companion model for the Step-by-Step Active Inference tutorial.

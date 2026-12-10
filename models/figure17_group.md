@@ -74,3 +74,7 @@ num_hidden_states: 3
 num_obs: 3
 num_timesteps: 1
 bma_samples: 1000
+
+## Footer
+
+Figure 17 group model - GNN companion model for the Step-by-Step Active Inference tutorial.
