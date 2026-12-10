@@ -76,3 +76,7 @@ beta: 1
 psi: 2
 iterations: 16
 source_commit: 20a3c06456dec925a6b2f4bcdf3b1639ed5cfafb
+
+## Footer
+
+Two-policy precision update - GNN companion model for the Step-by-Step Active Inference tutorial.
