@@ -1,0 +1,99 @@
+# AII sidecar — InstituteOS metadata. Schema: aii_platform.aii_sidecar
+meta:
+  sidecar_version: 1.2.1
+  updated: '2026-12-11'
+repo:
+  name: Step_By_Step_Active_Inference
+  slug: step-by-step-active-inference
+  full_name: ActiveInferenceInstitute/Step_By_Step_Active_Inference
+  description: A runnable modular course companion to the 2022 active inference tutorial,
+    with GNN models, numerical parity evidence and an authored manuscript.
+institute:
+  category: education
+  maturity: released
+  steward: Active Inference Institute
+ecosystem:
+  relations:
+  - repo: ActiveInferenceInstitute/InstituteOS
+    relation: referenced-by
+    note: Federated via the InstituteOS .aii manifest.
+  - repo: ActiveInferenceInstitute/Generalized_Notation_Notation
+    relation: depends-on
+    note: Pins GNN v6.0.0 at 574a43ed through the uv git source recorded in uv.lock.
+  links:
+    github: https://github.com/ActiveInferenceInstitute/Step_By_Step_Active_Inference
+    doi: https://doi.org/10.5281/zenodo.24664985
+artifacts:
+- path: README.md
+  kind: doc
+  description: Course overview and first-model run instructions.
+- path: AGENTS.md
+  kind: doc
+  description: Agent guidance and the local gate contract.
+- path: CITATION.cff
+  kind: citation
+  description: Citation metadata.
+- path: LICENSE
+  kind: doc
+  description: GPL-2.0 license for the software.
+- path: LICENSE-CONTENT
+  kind: doc
+  description: CC BY 4.0 license for the course content.
+- path: pyproject.toml
+  kind: code
+  description: Python package configuration and the pinned GNN source.
+- path: src
+  kind: code
+  description: Software package behind the step-by-step command.
+- path: models
+  kind: data
+  description: Authored GNN models read by the lessons.
+- path: catalog
+  kind: data
+  description: Coverage, lesson and reference registries.
+- path: docs
+  kind: doc
+  description: Documentation tree.
+- path: docs/manuscript
+  kind: publication
+  description: Authored manuscript source.
+- path: tests
+  kind: test
+  description: Test suite.
+- path: scripts
+  kind: code
+  description: Local CI, build and lesson tooling.
+provenance:
+  license: GPL-2.0-or-later
+  citation:
+    doi: 10.5281/zenodo.24664985
+    text: Step-by-Step Active Inference - A modular course in Generalized Notation
+      Notation (1.0.0).
+  current_release: 1.0.0
+instituteos:
+  tags:
+  - active-inference
+  - education
+  - gnn
+  - course
+  - python
+capabilities:
+- python-package
+- tested
+- gnn
+- education
+- publication
+tasks:
+  validate:
+    cmd: uv run --locked step-by-step validate
+    description: Validate the course installation as documented in the README.
+  local-ci:
+    cmd: scripts/local_ci.sh
+    description: Run the repository local CI gate on a committed, clean checkout.
+docs:
+- README.md
+- AGENTS.md
+- docs/README.md
+- docs/AGENTS.md
+- docs/INTEGRATION.md
+schema: aii-sidecar/v1
