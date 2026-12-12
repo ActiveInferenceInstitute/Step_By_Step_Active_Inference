@@ -51,3 +51,35 @@ def test_closing_equation_label_and_citation_are_both_checked(tmp_path):
 
     chapter.write_text("$$\nx=y\n$$ {#eq:example}\n[@eq:example; @source]\n", encoding="utf-8")
     assert RENDERER["cross_reference_labels"]([chapter], bibliography) == {"eq:example"}
+
+
+@pytest.mark.parametrize("published_copy", [False, True], ids=["staged", "published"])
+def test_native_html_checks_relative_bundle_links(tmp_path, published_copy):
+    bundle = tmp_path / "bundle"
+    web = bundle / "web" if published_copy else tmp_path / "renderer"
+    web.mkdir(parents=True)
+    figures = bundle / "figures"
+    figures.mkdir(parents=True)
+    images = []
+    for name in sorted(RENDERER["FIGURES"] | RENDERER["ABSTRACTS"] | {RENDERER["COVER"]}):
+        (figures / name).touch()
+        images.append(f'<img src="../figures/{name}" alt="Example">')
+    for relative in ("models/perception.md", "traces/explore-averse.jsonl"):
+        artifact = bundle / relative
+        artifact.parent.mkdir(exist_ok=True)
+        artifact.touch()
+    (web / "index.html").write_text(
+        '<h1 id="license-and-reuse">License and reuse</h1>\n'
+        '<table id="tbl:notation"><caption>Notation</caption>'
+        '<colgroup><col style="width: 10%"><col style="width: 90%"></colgroup></table>\n'
+        '<a href="../models/perception.md">Model</a>\n'
+        '<a href="../traces/explore-averse.jsonl">Trace</a>\n' + "\n".join(images),
+        encoding="utf-8",
+    )
+
+    validate_web = RENDERER["validate_web"]
+    validate_web(web, bundle, {"tbl:notation"}, ())
+    (bundle / "traces/explore-averse.jsonl").unlink()
+
+    with pytest.raises(ValueError, match=r"Broken HTML link.*explore-averse\.jsonl"):
+        validate_web(web, bundle, {"tbl:notation"}, ())
