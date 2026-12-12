@@ -10,7 +10,7 @@ From the checkout:
 scripts/local_ci.sh
 ```
 
-This syncs the locked environment and runs lint, the format check, the test suite, `step-by-step validate`, strict validation of every native model, and two independent scientific builds compared as whole trees. Use this gate for routine changes. The build comparison measures repeatability on the runner executing the gate. With a warm package cache it took about 10 minutes on an Apple-silicon Mac, and it ends with `Local CI passed for <commit>. Receipt: <path>`.
+This syncs the locked environment and runs lint, the format check, the test suite, `step-by-step validate`, strict validation of every native model, and two independent scientific builds compared as whole trees. Use this gate for routine changes. The documentation tests check that public Markdown pages link to tracked files and directories. Manuscript chapters refer to files laid out by the renderer. The render checks both the staged and copied HTML against the bundle. The build comparison measures repeatability on the runner executing the gate. With a warm package cache it took about 10 minutes on an Apple-silicon Mac, and it ends with `Local CI passed for <commit>. Receipt: <path>`.
 
 ### Reproduce the archived reports
 
