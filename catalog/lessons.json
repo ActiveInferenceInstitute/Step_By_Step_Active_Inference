@@ -23,7 +23,7 @@
     "chapter": "30_policy_inference.md",
     "anchor": "explore-exploit",
     "objective": "Translate a task into tensors, then follow one decision from state beliefs to policy scores, action probabilities, and a precision update.",
-    "gnn": "Read ordered policies in V and V_controls. Change E on a model copy and compare results on the same observed path.",
+    "gnn": "Read ordered policies in V and V_controls. Change E on a model copy and compare results on the same observed path. For a separate two-policy exercise, use the Institute teaching rubric (https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/blob/v0.2.0/evidence/learning-v02/README.md#give-the-exercise-before-the-answers) to compare policy costs and explain how precision affects the policy probabilities.",
     "scenarios": ["explore-averse", "explore-seeking", "policy-precision-hint"]
   },
   "learning": {
