@@ -1,0 +1,67 @@
+{
+  "schema": "aii-host-skill-bundle/v1",
+  "host_repository": "ActiveInferenceInstitute/Step_By_Step_Active_Inference",
+  "host_baseline": "be280b1c536b73d1b9ad382aad251da7c865f1e4",
+  "skills_source": {
+    "repository": "ActiveInferenceInstitute/aii-active-inference-skills",
+    "commit": "a51b4323f4aab07011948cb223203b9410a256e5"
+  },
+  "selected_ids": [
+    "aii-choose-learning-path",
+    "aii-discrete-perception",
+    "aii-explain-policy-selection",
+    "aii-validate-gnn"
+  ],
+  "selection": {
+    "repository": "ActiveInferenceInstitute/Step_By_Step_Active_Inference",
+    "revision": "30c25a2a730e639c97858b286b447e9e711d46cd",
+    "url": "https://github.com/ActiveInferenceInstitute/Step_By_Step_Active_Inference/blob/30c25a2a730e639c97858b286b447e9e711d46cd/catalog/lessons.json",
+    "direct_skills": [
+      "aii-choose-learning-path",
+      "aii-discrete-perception",
+      "aii-explain-policy-selection",
+      "aii-validate-gnn"
+    ],
+    "prerequisite_skills": [],
+    "routes": [
+      {
+        "route_id": "repo-1477370021",
+        "revision": "30c25a2a730e639c97858b286b447e9e711d46cd",
+        "url": "https://github.com/ActiveInferenceInstitute/Step_By_Step_Active_Inference/blob/30c25a2a730e639c97858b286b447e9e711d46cd/catalog/lessons.json",
+        "runtime": null,
+        "skills": [
+          "aii-choose-learning-path",
+          "aii-validate-gnn"
+        ],
+        "qualification": "reference",
+        "run_ids": []
+      },
+      {
+        "route_id": "step-by-step-policy-precision",
+        "revision": "30c25a2a730e639c97858b286b447e9e711d46cd",
+        "url": "https://github.com/ActiveInferenceInstitute/Step_By_Step_Active_Inference/blob/30c25a2a730e639c97858b286b447e9e711d46cd/catalog/lessons.json",
+        "runtime": "local",
+        "skills": [
+          "aii-explain-policy-selection"
+        ],
+        "qualification": "pass",
+        "run_ids": [
+          "step-by-step-policy-trace"
+        ]
+      },
+      {
+        "route_id": "step-by-step-shaded-disc",
+        "revision": "30c25a2a730e639c97858b286b447e9e711d46cd",
+        "url": "https://github.com/ActiveInferenceInstitute/Step_By_Step_Active_Inference/blob/30c25a2a730e639c97858b286b447e9e711d46cd/catalog/lessons.json",
+        "runtime": "local",
+        "skills": [
+          "aii-discrete-perception"
+        ],
+        "qualification": "pass",
+        "run_ids": [
+          "step-by-step-shaded-disc"
+        ]
+      }
+    ]
+  }
+}
