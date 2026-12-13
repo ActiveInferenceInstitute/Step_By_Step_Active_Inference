@@ -16,7 +16,7 @@ $$ {#eq:bayes_update}
 
 The denominator in [@eq:bayes_update] is the evidence $p(o)$. It is the probability that the model assigned to the observation before seeing it. The update is defined when that probability is positive. In a categorical model, one outcome can support two explanations with different weights. The belief update shifts probability among the explanations and preserves total probability, as shown in [@fig:figure_01].
 
-![Bayesian inference from a shaded disc. A shows the cue. In B, outlined pale bars give the priors, hatched bars give the likelihoods, and teal bars give the posteriors. The concave hypothesis accounts for $0.45\times0.90=0.405$ of the total cue evidence $0.46$. Normalizing gives $P(\mathrm{concave}\mid o)\approx0.88$. Reconstructed from [@smith2022tutorial, fig. 1, p. 4].](../figures/figure-01.png){#fig:figure_01 width=90% alt="Shaded disc and bars showing how the cue raises the concave belief to 0.88."}
+![Bayesian inference from a shaded disc. A shows the cue. In B, outlined pale bars give the priors, hatched bars give the likelihoods, and red bars give the posteriors. The concave hypothesis accounts for $0.45\times0.90=0.405$ of the total cue evidence $0.46$. Normalizing gives $P(\mathrm{concave}\mid o)\approx0.88$. Reconstructed from [@smith2022tutorial, fig. 1, p. 4].](../figures/figure-01.png){#fig:figure_01 width=90% alt="Shaded disc and bars showing how the cue raises the concave belief to 0.88."}
 
 [Exact perception trace](../traces/perception.jsonl)
 
@@ -27,6 +27,8 @@ The **generative process** produces outcomes. The **generative model** specifies
 The process and model play different roles in [@fig:figure_02], as defined in [@def:process_model]. A direction to look may help distinguish otherwise plausible explanations.
 
 ![One iteration of the perception–action cycle. Follow $o_t$ from the world to the model and $a_t$ back. The generative process produces the observation and determines how action changes the world. The generative model assigns beliefs to its hidden causes and evaluates policies before action. Adapted from [@smith2022tutorial, fig. 2, p. 5].](../figures/figure-02.png){#fig:figure_02 width=90% alt="The world sends an observation to the model, and the model sends an action back."}
+
+Reconstruct the minimum in [@fig:opening_beliefs] with the [static inference trace](../summaries/perception-figure5.csv). Multiply each prior probability by the likelihood for that state. Their sum gives the probability of the observation. How far above the minimum is the free energy if the agent retains its prior? Compute the divergence in the direction from that prior to the posterior, then compare the result with panel B.
 
 ## Approximate inference and the two forms of $F$ {.unnumbered}
 
