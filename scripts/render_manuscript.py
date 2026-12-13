@@ -586,6 +586,11 @@ def verify_opening(pdf, web_index: Path, figures: Path) -> None:
                 raise ValueError(f"PDF page {page + 1} differs from {name}")
 
 
+def plain_examples(markdown: str) -> str:
+    """Typeset shell and CSV examples without Pandoc's colour-coded syntax."""
+    return re.sub(r"^```(?:sh|csv)$", "```text", markdown, flags=re.MULTILINE)
+
+
 def style_edition(path: Path) -> None:
     """Apply the print palette to the pinned web theme, leaving the content intact."""
 
@@ -635,8 +640,7 @@ def render_native(bundle: Path, work: Path) -> None:
         hydrated, keys = hydrate_text(
             path.read_text(encoding="utf-8"), variables, substitute_manuscript_text, path.name
         )
-        # Keep shell commands verbatim without applying multicolour syntax highlighting.
-        hydrated = hydrated.replace("```sh\n", "```text\n")
+        hydrated = plain_examples(hydrated)
         path.write_text(hydrated, encoding="utf-8")
         if keys:
             variable_keys[path.name] = keys
