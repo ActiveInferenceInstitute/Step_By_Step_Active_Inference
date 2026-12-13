@@ -132,3 +132,10 @@ def test_opening_check_rejects_swapped_or_missing_graphics(tmp_path):
     web.write_text("".join(tags[:-1]), encoding="utf-8")
     with pytest.raises(ValueError, match="Incomplete opening"):
         verify(document, web, tmp_path)
+
+
+@pytest.mark.parametrize("language", ["sh", "csv"])
+def test_plain_examples_preserve_input_and_latex(language):
+    fence = "`" * 3
+    body = f"\nleft,1,hint\n{fence}\n{fence}{{=latex}}\n"
+    assert RENDERER["plain_examples"](fence + language + body) == fence + "text" + body
