@@ -5,12 +5,12 @@ import itertools
 from matplotlib.figure import Figure
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 
+from .plots_style import ACCENT, DARK, INK, MUTED, ROSE
 from .plots_style import GRID as LINE
-from .plots_style import INK, MUTED, PURPLE, RUST, TEAL
 
-STATE = "#d9eef0"
-OUTCOME = "#ece3f7"
-POLICY = "#f8e8da"
+STATE = "#f9dfdf"
+OUTCOME = "#eeeeee"
+POLICY = "#cdcdcd"
 
 PANELS = (
     ("A", "Static perception", "Prior and likelihood explain one observation."),
@@ -103,12 +103,12 @@ def draw_network(ax, stage, *, scale=1):
         likelihood, outcome = (x, 14), (x, 1)
         _edge(ax, state, likelihood, scale)
         _edge(ax, likelihood, outcome, scale)
-        _glyph(ax, state, f"$s_{j}$", scale, fill=STATE, color=TEAL)
+        _glyph(ax, state, f"$s_{j}$", scale, fill=STATE, color=ACCENT)
         _glyph(ax, likelihood, "$A$", scale, square=True)
-        _glyph(ax, outcome, f"$o_{j}$", scale, fill=OUTCOME, color=PURPLE)
+        _glyph(ax, outcome, f"$o_{j}$", scale, fill=OUTCOME, color=DARK)
     for j, transition in enumerate(transitions, start=1):
         _glyph(ax, transition, "$B$", scale, square=True)
-        color = RUST if has_policy else MUTED
+        color = ROSE if has_policy else MUTED
         ax.text(
             transition[0],
             13,
@@ -122,22 +122,22 @@ def draw_network(ax, stage, *, scale=1):
         policy = (40, 40)
         controls = [(17, 40), (17, 55)] if stage == "B" else [(17, 47), (10, 59)]
         cost, preference = controls
-        _edge(ax, preference, cost, scale, color=RUST)
-        _edge(ax, cost, policy, scale, color=RUST)
-        _edge(ax, policy, transitions[0], scale, color=RUST)
+        _edge(ax, preference, cost, scale, color=ROSE)
+        _edge(ax, cost, policy, scale, color=ROSE)
+        _edge(ax, policy, transitions[0], scale, color=ROSE)
         join = (70, 40)
-        _edge(ax, policy, join, scale, color=RUST, cap=(True, False), arrow=False)
-        _edge(ax, join, transitions[1], scale, color=RUST, cap=(False, True))
-        _glyph(ax, preference, "$C$", scale, square=True, color=RUST)
-        _glyph(ax, cost, "$G$", scale, fill=POLICY, color=RUST)
-        _glyph(ax, policy, r"$\pi$", scale, fill=POLICY, color=RUST)
+        _edge(ax, policy, join, scale, color=ROSE, cap=(True, False), arrow=False)
+        _edge(ax, join, transitions[1], scale, color=ROSE, cap=(False, True))
+        _glyph(ax, preference, "$C$", scale, square=True, color=ROSE)
+        _glyph(ax, cost, "$G$", scale, fill=POLICY, color=ROSE)
+        _glyph(ax, policy, r"$\pi$", scale, fill=POLICY, color=ROSE)
         if stage == "D":
             habit, precision, rate = (40, 56), (63, 48), (77, 59)
             for start, end in ((habit, policy), (rate, precision), (precision, policy)):
-                _edge(ax, start, end, scale, color=RUST)
-            _glyph(ax, habit, "$E$", scale, square=True, color=RUST)
-            _glyph(ax, rate, r"$\beta$", scale, square=True, color=RUST)
-            _glyph(ax, precision, r"$\tilde\gamma$", scale, fill=POLICY, color=RUST)
+                _edge(ax, start, end, scale, color=ROSE)
+            _glyph(ax, habit, "$E$", scale, square=True, color=ROSE)
+            _glyph(ax, rate, r"$\beta$", scale, square=True, color=ROSE)
+            _glyph(ax, precision, r"$\tilde\gamma$", scale, fill=POLICY, color=ROSE)
 
 
 def panel(ax, stage):
@@ -153,12 +153,12 @@ def panel(ax, stage):
             0.990,
             0.990,
             boxstyle="round,pad=0,rounding_size=0.018",
-            facecolor="#f9fcfd",
+            facecolor="#fcfcfc",
             edgecolor=LINE,
             lw=0.84,
         )
     )
-    ax.text(0.035, 0.898, stage, color=TEAL, fontsize=11.6, fontweight="bold", va="center")
+    ax.text(0.035, 0.898, stage, color=ACCENT, fontsize=11.6, fontweight="bold", va="center")
     ax.text(0.099, 0.898, title, color=INK, fontsize=11.0, fontweight="bold", va="center")
     ax.text(0.035, 0.802, summary, color=MUTED, fontsize=8.5, va="center")
 
@@ -244,7 +244,7 @@ def render_networks(result):
             for j, (label, description) in enumerate(rows):
                 row_y = 0.424 - 0.108 * j
                 ax.text(0.070, row_y, label, color=MUTED, fontsize=8.9)
-                ax.text(0.418, row_y, description, color=TEAL if j == 3 else INK, fontsize=9.6)
+                ax.text(0.418, row_y, description, color=ACCENT if j == 3 else INK, fontsize=9.6)
         elif stage == "B":
             graph = fig.add_axes((x + 0.042, y + 0.124, 0.363, 0.151))
             draw_network(graph, stage, scale=0.91)

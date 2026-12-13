@@ -270,7 +270,7 @@ uv run --locked step-by-step fit --estimate-eta \
   --output output/refit-three
 ```
 
-For the source-matched individual fitting conventions add `--inference-mode spm-publication --optimizer spm-newton` to the fit command.
+For the source-matched individual fitting conventions add `--inference-mode spm-publication` and `--optimizer spm-newton` to the fit command.
 
 ### Reproduce Figure 17 {#software-figure17 .unnumbered}
 

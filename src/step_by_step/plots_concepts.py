@@ -8,10 +8,10 @@ from matplotlib.patches import Circle, FancyArrowPatch, FancyBboxPatch, Rectangl
 from scipy.special import xlogy
 
 from .plots_graphical_models import render_networks
-from .plots_style import INK, MUTED, PURPLE, TEAL, figure_title, line_axes
-from .plots_style import RUST as RED
+from .plots_style import ACCENT, DARK, INK, MUTED, figure_title, line_axes
+from .plots_style import ROSE as RED
 
-WASH = "#f1f7f8"
+WASH = "#f6f6f6"
 
 
 def _figure(heading: str, size: tuple[float, float] = (9.5, 3.9)) -> Figure:
@@ -26,7 +26,7 @@ def _diagram(ax):
     return ax
 
 
-def _box(ax, x, y, label, *, width=0.23, height=0.14, color=TEAL):
+def _box(ax, x, y, label, *, width=0.23, height=0.14, color=ACCENT):
     patch = FancyBboxPatch(
         (x - width / 2, y - height / 2),
         width,
@@ -69,7 +69,7 @@ def _column_bars(ax, arrays, labels):
             positions + (index - 1) * 0.24,
             values,
             width=0.21,
-            color=("#e6eff1", "#9bafcb", TEAL)[index],
+            color=("#eaeaea", "#afafaf", ACCENT)[index],
             edgecolor=INK,
             linewidth=0.6,
             hatch=("", "//", "")[index],
@@ -126,8 +126,8 @@ def _perception(result: dict) -> Figure:
 def _cycle() -> Figure:
     fig = _figure("The perception–action cycle")
     ax = _diagram(fig.subplots())
-    ax.add_patch(Rectangle((0.05, 0.16), 0.39, 0.69, color="#ecf2f7", zorder=0))
-    ax.add_patch(Rectangle((0.56, 0.16), 0.39, 0.69, color="#edf6f4", zorder=0))
+    ax.add_patch(Rectangle((0.05, 0.16), 0.39, 0.69, color="#eeeeee", zorder=0))
+    ax.add_patch(Rectangle((0.56, 0.16), 0.39, 0.69, color="#fff2f2", zorder=0))
     ax.text(
         0.245, 0.79, "Generative process", ha="center", color=INK, fontsize=13, fontweight="bold"
     )
@@ -136,8 +136,8 @@ def _cycle() -> Figure:
     _box(ax, 0.755, 0.54, r"Infer hidden causes of $o_t$", width=0.31)
     _box(ax, 0.755, 0.28, r"Evaluate policies and choose $a_t$", width=0.31)
     _box(ax, 0.245, 0.28, r"$a_t$ helps determine the next state", width=0.31)
-    _arrow(ax, (0.4, 0.54), (0.60, 0.54), label=r"Observation $o_t$", color=TEAL)
-    _arrow(ax, (0.60, 0.28), (0.4, 0.28), label=r"Action $a_t$", color=PURPLE)
+    _arrow(ax, (0.4, 0.54), (0.60, 0.54), label=r"Observation $o_t$", color=ACCENT)
+    _arrow(ax, (0.60, 0.28), (0.4, 0.28), label=r"Action $a_t$", color=DARK)
     _arrow(ax, (0.755, 0.46), (0.755, 0.36))
     _arrow(ax, (0.245, 0.36), (0.245, 0.46))
     return fig
@@ -181,13 +181,13 @@ def _variational(result: dict) -> Figure:
     dense = np.linspace(0.001, 0.999, 400)
     steps = np.array([0.5, 0.6, 0.7, 0.8, 0.9])
     opt.plot(dense, free_energy_curve(dense, joint), color=INK, linewidth=2)
-    opt.scatter(steps, free_energy_curve(steps, joint), c=[TEAL] * 4 + [RED], zorder=4)
-    opt.axvline(posterior[0], color=TEAL, linestyle="--", linewidth=1)
+    opt.scatter(steps, free_energy_curve(steps, joint), c=[ACCENT] * 4 + [RED], zorder=4)
+    opt.axvline(posterior[0], color=ACCENT, linestyle="--", linewidth=1)
     opt.annotate(
         rf"$q(s_1)={posterior[0]:.2f}$ minimizes $F$",
         (posterior[0], -np.log(evidence)),
         xytext=(0.42, 1.14),
-        arrowprops={"arrowstyle": "->", "color": TEAL},
+        arrowprops={"arrowstyle": "->", "color": ACCENT},
         fontsize=10,
     )
     opt.axhline(-np.log(evidence), color=MUTED, linestyle=":", linewidth=1)
@@ -204,7 +204,7 @@ def _variational(result: dict) -> Figure:
         xytext=(-19, 12),
         textcoords="offset points",
         fontsize=9,
-        color=TEAL,
+        color=ACCENT,
     )
     opt.annotate(
         "Past the minimum",
@@ -227,7 +227,7 @@ def _task(result: dict) -> Figure:
     for i, ((first, second), y) in enumerate(
         zip(policies, np.linspace(0.77, 0.16, len(policies)), strict=True), 1
     ):
-        hue = (INK, TEAL, PURPLE, PURPLE)[first]
+        hue = (INK, ACCENT, DARK, DARK)[first]
         first_label = "Stay at start" if first == 0 else names[first]
         second_label = (
             names[second] if second else "Stay at start" if first == 0 else "Return to start"
@@ -261,24 +261,24 @@ def _factors(policy: bool) -> Figure:
     ax = _diagram(fig.subplots())
     if policy:
         ax.text(
-            0.5, 0.89, r"$q(\pi)=\sigma(\ln E-F-\gamma G)$", ha="center", fontsize=15, color=PURPLE
+            0.5, 0.89, r"$q(\pi)=\sigma(\ln E-F-\gamma G)$", ha="center", fontsize=15, color=DARK
         )
     else:
-        ax.text(0.08, 0.91, "VMP", fontsize=11, fontweight="bold", color=PURPLE)
+        ax.text(0.08, 0.91, "VMP", fontsize=11, fontweight="bold", color=DARK)
         ax.text(
             0.15,
             0.91,
             r"$q(s_\tau\mid\pi)\propto\exp\left(\mathrm{E}_{q_{-\tau}}[\ln p(o_{1:T},s_{1:T}\mid\pi)]\right)$",
             fontsize=13,
-            color=PURPLE,
+            color=DARK,
         )
-        ax.text(0.08, 0.79, "MMP", fontsize=11, fontweight="bold", color=TEAL)
+        ax.text(0.08, 0.79, "MMP", fontsize=11, fontweight="bold", color=ACCENT)
         ax.text(
             0.15,
             0.79,
             r"$q(s_\tau\mid\pi)\propto\exp\left(\frac{1}{2}m_{\rm past}+m_{\rm obs}+\frac{1}{2}m_{\rm future}\right)$",
             fontsize=13,
-            color=TEAL,
+            color=ACCENT,
         )
     factors = ((0.095, "$D$"), (0.355, r"$B_{\pi,1}$"), (0.635, r"$B_{\pi,2}$"))
     states = (0.225, 0.495, 0.775)
@@ -300,16 +300,16 @@ def _factors(policy: bool) -> Figure:
     ):
         ax.plot([left, right], [0.43, 0.43], color=INK, lw=1.1, zorder=1)
     if policy:
-        _box(ax, 0.495, 0.65, r"Policy posterior $q(\pi)$", width=0.245, height=0.088, color=PURPLE)
-        ax.text(0.495, 0.798, r"Habit $\ln E$", color=PURPLE, ha="center", fontsize=10.4)
-        _arrow(ax, (0.495, 0.77), (0.495, 0.705), color=PURPLE, pad=1)
+        _box(ax, 0.495, 0.65, r"Policy posterior $q(\pi)$", width=0.245, height=0.088, color=DARK)
+        ax.text(0.495, 0.798, r"Habit $\ln E$", color=DARK, ha="center", fontsize=10.4)
+        _arrow(ax, (0.495, 0.77), (0.495, 0.705), color=DARK, pad=1)
         ax.axvline(0.560, ymin=0.08, ymax=0.56, color=RED, linestyle="--", linewidth=1.15, zorder=0)
-        ax.text(0.19, 0.70, r"Observation score $-F$", color=TEAL, ha="center", fontsize=10.8)
+        ax.text(0.19, 0.70, r"Observation score $-F$", color=ACCENT, ha="center", fontsize=10.8)
         ax.text(
-            0.80, 0.70, r"Prospective score $-\gamma G$", color=PURPLE, ha="center", fontsize=10.8
+            0.80, 0.70, r"Prospective score $-\gamma G$", color=DARK, ha="center", fontsize=10.8
         )
-        _arrow(ax, (0.25, 0.645), (0.365, 0.645), color=TEAL, pad=1)
-        _arrow(ax, (0.75, 0.645), (0.625, 0.645), color=PURPLE, pad=1)
+        _arrow(ax, (0.25, 0.645), (0.365, 0.645), color=ACCENT, pad=1)
+        _arrow(ax, (0.75, 0.645), (0.625, 0.645), color=DARK, pad=1)
     else:
         ax.text(
             0.50,
@@ -321,13 +321,13 @@ def _factors(policy: bool) -> Figure:
             fontweight="bold",
         )
         for start, end, color in (
-            ((0.417, 0.46), (0.478, 0.46), TEAL),
-            ((0.575, 0.46), (0.515, 0.46), PURPLE),
+            ((0.417, 0.46), (0.478, 0.46), ACCENT),
+            ((0.575, 0.46), (0.515, 0.46), DARK),
             ((0.495, 0.275), (0.495, 0.415), RED),
         ):
             _arrow(ax, start, end, color=color, pad=1)
-        ax.text(0.398, 0.56, "Past transition", color=TEAL, ha="center", fontsize=10)
-        ax.text(0.589, 0.56, "Future transition", color=PURPLE, ha="center", fontsize=10)
+        ax.text(0.398, 0.56, "Past transition", color=ACCENT, ha="center", fontsize=10)
+        ax.text(0.589, 0.56, "Future transition", color=DARK, ha="center", fontsize=10)
         ax.text(0.528, 0.30, "Observation", color=RED, ha="left", fontsize=10)
     return fig
 
@@ -337,10 +337,10 @@ def _venn() -> Figure:
     for index, ax in enumerate(fig.subplots(1, 2)):
         _diagram(ax)
         ax.set_aspect("equal")
-        ax.add_patch(Rectangle((0.02, 0.15), 0.96, 0.70, fill=False, edgecolor="#9aabb5"))
+        ax.add_patch(Rectangle((0.02, 0.15), 0.96, 0.70, fill=False, edgecolor="#999999"))
         a = Circle((0.42, 0.50), 0.27, facecolor=WASH, edgecolor=INK, linewidth=1.5)
         b = Circle((0.63, 0.50), 0.24, fill=False, edgecolor=INK, linewidth=1.3, linestyle="--")
-        overlap = Circle((0.63, 0.50), 0.24, color=TEAL, alpha=0.75)
+        overlap = Circle((0.63, 0.50), 0.24, color=ACCENT, alpha=0.75)
         ax.add_patch(a)
         ax.add_patch(overlap)
         overlap.set_clip_path(a)

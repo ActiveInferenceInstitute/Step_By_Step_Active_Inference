@@ -2,8 +2,7 @@
 
 Forward simulation asks what actions a model predicts when its parameters are supplied. Model inversion asks which parameters make observed actions probable. A behavioral record in this resource has columns for participant, trial, decision, action and outcome. The example data are simulated so the generating parameter values are available for a recovery comparison.
 
-![Accepted fit iterations, action-precision recovery, and protected exceedance from the Figure 17 workflow](../figures/abstract-fitting.png){width=98%} \
-*A follows accepted variational Newton iterations for one participant. Compare the fitted and generating action precision in B. The dotted diagonal marks exact recovery. In C, protected exceedance is near one-half for each model. The comparison aligns the two simulated cohorts by generating-grid position [@smith2022tutorial, fig. 17, pp. 48–52].*
+Return to the opening comparison in [@fig:opening_fitting]. A follows accepted variational Newton iterations for one participant. Compare the fitted and generating action precision in B. The dotted diagonal marks exact recovery. In C, protected exceedance is near one-half for each model. The comparison aligns the two simulated cohorts by generating-grid position [@smith2022tutorial, fig. 17, pp. 48–52].
 
 ## Transcribe an observed trial {.unnumbered}
 

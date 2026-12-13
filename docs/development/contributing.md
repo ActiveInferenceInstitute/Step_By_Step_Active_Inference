@@ -9,7 +9,7 @@ This guide is for someone changing the course, its models, or its software. Read
 | `models/` | The authored GNN files. Every calculation reads its arrays from one of them. |
 | `src/step_by_step/` | The package. `cli.py` is the command line, `simulations.py` and `hierarchy.py` run the tasks, `inference.py` holds the message passing, `fitting.py` and the `spm_*` modules fit behavior, `plots_*.py` draw the figures, and `compare.py` reports what an edited run changed. |
 | `catalog/` | `scenarios.json` names each runnable scenario and its seed. `coverage.json` ties every figure, table, equation and exercise of the source tutorial to scenarios and built files. `lessons.json` groups scenarios into the course modules. The `spm-*.json` files are the archived reference comparisons. |
-| `docs/manuscript/` | The chapters, in the order of their numeric prefixes, with `config.yaml`, `notation.json` and `references.bib`. |
+| `docs/manuscript/` | Four opening pages in the declared order, followed by numbered chapters, with `config.yaml`, `notation.json` and `references.bib`. |
 | `scripts/` | `local_ci.sh`, the manuscript renderer, the reference comparators (`compare_spm_*.py`) and the Octave runners that produced the archived witnesses (`run_spm_*.m`). |
 | `tests/` | The test suite. Tests run real scenarios and real files. |
 | [`docs/`](../README.md) | This guide, the [local CI guide](local-ci.md) and the [numerical parity notes](../reproducibility/numerical-parity.md). |
@@ -51,7 +51,7 @@ A scenario returns trace records and summary rows. `step-by-step run` writes the
 
 ## Change the course text
 
-Chapters stay light on code. Commands belong in [Appendix G](../manuscript/87_software_reproducibility.md), and a test checks every `step-by-step` command in the README and in Appendix G against the command line and the catalogs. Values that a build computes reach the text through `{{NAME}}` variables filled by `scripts/render_manuscript.py`. Check a rendered page before trusting a figure change: the renderer caps figure height at `rendering.figure_height_fraction` in `config.yaml`.
+Chapters stay light on code. Commands belong in [Appendix G](../manuscript/87_software_reproducibility.md), and a test checks every `step-by-step` command in the README and in Appendix G against the command line and the catalogs. Values that a build computes reach the text through `{{NAME}}` variables filled by `scripts/render_manuscript.py`. Check the [opening pages](../manuscript/README.md#how-to-read-the-opening-pages) in both editions. The order in `paper.frontmatter` must agree with the plot sequence and the renderer’s `OPENING` list. The renderer checks every opening image in PDF and HTML. Use `rendering.front_matter_figure_height_fraction` for those pages, `rendering.cover_height_fraction` for the cover and `rendering.figure_height_fraction` for the body.
 
 ## Refresh the reference comparisons
 

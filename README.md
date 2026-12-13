@@ -8,7 +8,7 @@ When a verified course archive is available, download and extract `step-by-step-
 
 The reading guide follows the source tutorial in order. Each of the six GNN labs asks you to predict what a model change will do, edit one assumption, then compare the trace with the baseline. Appendix G collects the commands. The [lesson registry](catalog/lessons.json) maps each module to its source pages and runnable scenarios.
 
-The [authored manuscript](docs/manuscript/README.md) lives in `docs/manuscript/`. A build copies the chapters into the bundle’s `manuscript/` directory. Links from the chapters to figures, traces, and other generated files resolve in the built or extracted bundle. In the checkout, `catalog/` holds the coverage, lesson, and reference registries, and the [numerical parity notes](docs/reproducibility/numerical-parity.md) describe their evidence.
+The [authored manuscript](docs/manuscript/README.md) lives in `docs/manuscript/`. In a source build, begin with the [five opening pages](docs/manuscript/README.md#how-to-read-the-opening-pages) to compare exact inference, prospective choice, auditory prediction and model recovery. A build copies the chapters into the bundle’s `manuscript/` directory. Links from the chapters to figures, traces, and other generated files resolve in the built or extracted bundle. In the checkout, `catalog/` holds the coverage, lesson, and reference registries, and the [numerical parity notes](docs/reproducibility/numerical-parity.md) describe their evidence.
 
 ## Run your first model
 
