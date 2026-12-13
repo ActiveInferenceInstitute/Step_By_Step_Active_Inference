@@ -148,6 +148,8 @@ def test_license_files_and_metadata_agree():
     assert publication["code_license"] == project["license"]
     assert publication["content_license"].replace(" ", "-") == "CC-BY-4.0"
     guide = (ROOT / "docs/manuscript/00_reading_guide.md").read_text(encoding="utf-8")
-    for token in ("{{CONTENT_LICENSE}}", "{{CODE_LICENSE}}", "{{CITE_AS}}", "CC BY-NC-ND 4.0"):
+    title = content.splitlines()[0]
+    assert f"[{title}](../LICENSE-CONTENT)" + " ({{CONTENT_LICENSE}})" in guide
+    for token in ("{{CODE_LICENSE}}", "{{CITE_AS}}", "CC BY-NC-ND 4.0"):
         assert token in guide
     assert "{{LICENSE_LINE}}" in (ROOT / "docs/manuscript/preamble.md").read_text(encoding="utf-8")
