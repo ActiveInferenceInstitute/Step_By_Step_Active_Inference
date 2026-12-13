@@ -3,13 +3,16 @@
 from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.figure import Figure
 
-INK = "#132a3e"
-MUTED = "#43596b"
-GRID = "#cbd9df"
-TEAL = "#007380"
-PURPLE = "#604c92"
-RUST = "#a74b30"
-PROBABILITY = LinearSegmentedColormap.from_list("gnn_probability", ("#f6fafb", "#adc5d2", INK))
+INK = "#111111"
+MUTED = "#494949"
+GRID = "#d5d5d5"
+ACCENT = "#ac1212"
+DARK = "#282828"
+ROSE = "#ba5c5c"
+PROBABILITY = LinearSegmentedColormap.from_list("gnn_probability", ("#fafafa", "#bbbbbb", INK))
+
+
+SIGNED = LinearSegmentedColormap.from_list("gnn_signed", (INK, "white", ACCENT))
 
 
 def figure_title(figure: Figure, heading: str, *, size: float = 17.5) -> None:

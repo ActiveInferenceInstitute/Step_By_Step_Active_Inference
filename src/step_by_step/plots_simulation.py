@@ -8,10 +8,10 @@ from matplotlib.patches import FancyArrowPatch, Patch, Rectangle
 from matplotlib.ticker import MaxNLocator
 
 from .neural import FREQUENCIES, SAMPLE_HZ, flat_firing_blocks, flat_neural_readouts
-from .plots_style import GRID, INK, MUTED, PROBABILITY, PURPLE, RUST, TEAL, figure_title, line_axes
+from .plots_style import ACCENT, DARK, GRID, INK, MUTED, PROBABILITY, ROSE, figure_title, line_axes
 
-CYAN = "#007f95"
-GREEN = "#3d755a"
+CRIMSON = "#9a0303"
+MIDTONE = "#737373"
 REPORTS = ["Null", "Same", "Different"]
 CONTEXTS = ["Left better", "Right better"]
 ACTIONS = ["Start", "Hint", "Left", "Right"]
@@ -46,7 +46,7 @@ def _lines(
     ax,
     series,
     title,
-    colors=(TEAL, PURPLE, GREEN, RUST),
+    colors=(ACCENT, DARK, MIDTONE, ROSE),
     ylabel=None,
     x=None,
     *,
@@ -72,7 +72,7 @@ def _lines(
 
 def _observed(ax, x, y):
     ax.scatter(
-        x, y, marker="o", facecolors="#fff", edgecolors=RUST, s=27, linewidths=1.35, zorder=4
+        x, y, marker="o", facecolors="#fff", edgecolors=ROSE, s=27, linewidths=1.35, zorder=4
     )
 
 
@@ -82,7 +82,7 @@ def _observed_key(label="Observed or chosen"):
         [],
         marker="o",
         markerfacecolor="white",
-        markeredgecolor=RUST,
+        markeredgecolor=ROSE,
         lw=0,
         label=label,
     )
@@ -276,7 +276,7 @@ def _explore_figure(results):
             gamma_ax,
             np.column_stack((gamma, dopamine)),
             "Precision and proxy",
-            colors=(CYAN, INK),
+            colors=(CRIMSON, INK),
         )
         gamma_ax.set_xlabel("Variational iteration", fontsize=9, color=MUTED)
 
@@ -288,7 +288,7 @@ def _explore_figure(results):
     times = np.arange(1, len(timeline) + 1) / SAMPLE_HZ
     names = [f"{side}{k}" for k in range(1, 4) for side in ("L", "R")]
     block_ticks = _observation_ticks([len(row["precision"]) - 1 for row in frames])
-    context_colors = (TEAL, PURPLE)
+    context_colors = (ACCENT, DARK)
     epoch_patterns = ("-", "-", "--", "--", ":", ":")
     # Each column pairs one image of the population with its line readout below.
     neural_axes = np.array([[figure.add_subplot(neural[r, c]) for r in range(2)] for c in range(3)])
@@ -309,7 +309,9 @@ def _explore_figure(results):
     )
     neural_axes[0, 1].set_xlabel("Model time (s)", fontsize=8.5, color=MUTED)
     spectrum_ax = neural_axes[1, 0]
-    spectrum_ax.pcolormesh(times, FREQUENCIES, spectrum, cmap="magma", shading="auto")
+    spectrum_ax.pcolormesh(
+        times, FREQUENCIES, spectrum, cmap=PROBABILITY.reversed(), shading="auto"
+    )
     spectrum_ax.set_title("Spectral magnitude", fontsize=10.5, loc="left", color=INK, weight="bold")
     spectrum_ax.set_ylabel("Hz", fontsize=9)
     spectrum_ax.set_xlabel("Model time (s)", fontsize=8.5, color=MUTED)
@@ -333,8 +335,8 @@ def _explore_figure(results):
     neural_axes[2, 1].set_xlabel("Inference sample", fontsize=9, color=MUTED)
     figure.legend(
         handles=[
-            Line2D([], [], color=TEAL, label="Left better"),
-            Line2D([], [], color=PURPLE, label="Right better"),
+            Line2D([], [], color=ACCENT, label="Left better"),
+            Line2D([], [], color=DARK, label="Right better"),
             Line2D([], [], color=MUTED, label="τ=1"),
             Line2D([], [], color=MUTED, ls="--", label="τ=2"),
             Line2D([], [], color=MUTED, ls=":", label="τ=3"),
@@ -354,7 +356,7 @@ def _explore_figure(results):
         "Probability, preference or normalized activity",
         [
             _observed_key("Realized value"),
-            Line2D([], [], color=CYAN, label="γ (precision)"),
+            Line2D([], [], color=CRIMSON, label="γ (precision)"),
             Line2D([], [], color=INK, ls="--", label="Dopamine proxy"),
         ],
     )
@@ -373,7 +375,7 @@ def _precision_figure(result):
         change = (trace["policy_posterior"] - trace["policy_prior"])[0]
         reference = -result["efe"][name]
         ax = axes[0, col]
-        for vec, label, color in [(change, "π − π₀", PURPLE), (reference, "−G", TEAL)]:
+        for vec, label, color in [(change, "π − π₀", DARK), (reference, "−G", ACCENT)]:
             direction = vec / np.linalg.norm(vec)
             ax.annotate(
                 "",
@@ -442,8 +444,8 @@ def _learning_figure(results, prefix):
         _observed(axes[0, col], trials - 1, [row["action_index"] for row in first])
         outcome = [None if row["choice_index"] < 2 else bool(row["win"]) for row in summary]
         for value, color, marker, label in (
-            (True, GREEN, "o", "Win"),
-            (False, RUST, "x", "Loss"),
+            (True, MIDTONE, "o", "Win"),
+            (False, ROSE, "x", "Loss"),
             (None, MUTED, "|", "No play"),
         ):
             where = [t for t, observed in zip(trials, outcome, strict=True) if observed is value]
@@ -508,7 +510,7 @@ def _learning_figure(results, prefix):
                 row["trial"] for row in summary if row["true_context"] != summary[0]["true_context"]
             )
             for index, ax in enumerate(axes[:, col]):
-                ax.axvline(switch - (1.5 if index in (0, 5) else 0.5), color=RUST, ls="--", lw=1)
+                ax.axvline(switch - (1.5 if index in (0, 5) else 0.5), color=ROSE, ls="--", lw=1)
     for i in (2, 3, 4):
         bounds = [ax.get_ylim() for ax in axes[i]]
         for ax in axes[i]:
@@ -516,14 +518,14 @@ def _learning_figure(results, prefix):
     _colorbar(fig, image, axes[5, :])
     events = [_observed_key()]
     if is_reversal:
-        events.append(Line2D([], [], color=RUST, ls="--", label="Context switch"))
+        events.append(Line2D([], [], color=ROSE, ls="--", label="Context switch"))
     fig.legend(
         handles=events, frameon=False, loc="outside lower right", fontsize=9, ncols=len(events)
     )
     return fig
 
 
-def _box(ax, x, y, label, *, color=TEAL, size=10):
+def _box(ax, x, y, label, *, color=ACCENT, size=10):
     ax.text(
         x,
         y,
@@ -556,26 +558,26 @@ def _arrow(ax, xy, toward, *, color=MUTED, both=False, curve=0):
 def _neural_model():
     fig, axes = _figure("Illustrative neural routing for active inference", 1, 2, height=5.85)
     equations = [
-        ("Policy beliefs", r"$\pi=\sigma(\ln E-F-\gamma G)$", PURPLE),
-        ("State depolarization", r"$v\leftarrow v+\epsilon$", TEAL),
-        ("State firing", r"$q(s)=\sigma(v)$", TEAL),
+        ("Policy beliefs", r"$\pi=\sigma(\ln E-F-\gamma G)$", DARK),
+        ("State depolarization", r"$v\leftarrow v+\epsilon$", ACCENT),
+        ("State firing", r"$q(s)=\sigma(v)$", ACCENT),
         (
             "State prediction error",
             r"$\epsilon=\ln A^\top o+\frac{1}{2}(\ln Bq_-+\ln B^\dagger q_+)-\ln q$",
-            GREEN,
+            MIDTONE,
         ),
-        ("Outcome prediction", r"$q(o)=Aq(s)$", GREEN),
+        ("Outcome prediction", r"$q(o)=Aq(s)$", MIDTONE),
         (
             "Expected free-energy components",
             r"$G=\mathrm{risk}+\mathrm{ambiguity}-\mathrm{novelty}$",
-            RUST,
+            ROSE,
         ),
         (
             "Precision learning",
             r"$G_{\rm err}=(\pi-\pi_0)\cdot(-G)$"
             + "\n"
             + r"$\beta\leftarrow\beta+(\beta_0-\beta-G_{\rm err})/\psi$",
-            PURPLE,
+            DARK,
         ),
     ]
     left, right = axes[0]
@@ -591,15 +593,15 @@ def _neural_model():
         left.text(0.02, y + 0.035, label, color=color, fontsize=10, va="center", weight="bold")
         left.text(0.02, y - 0.02, math, color=INK, fontsize=10, va="center")
     coords = {
-        "Policy posterior": (0.5, 0.89, PURPLE),
-        "State belief": (0.24, 0.71, TEAL),
-        "Neighboring state": (0.74, 0.71, TEAL),
-        "State error": (0.24, 0.50, GREEN),
-        "Expected outcome": (0.74, 0.50, GREEN),
-        "Outcome error": (0.66, 0.28, RUST),
-        "Observations": (0.22, 0.28, TEAL),
-        "Precision γ": (0.22, 0.10, PURPLE),
-        "Policy prediction error": (0.72, 0.10, PURPLE),
+        "Policy posterior": (0.5, 0.89, DARK),
+        "State belief": (0.24, 0.71, ACCENT),
+        "Neighboring state": (0.74, 0.71, ACCENT),
+        "State error": (0.24, 0.50, MIDTONE),
+        "Expected outcome": (0.74, 0.50, MIDTONE),
+        "Outcome error": (0.66, 0.28, ROSE),
+        "Observations": (0.22, 0.28, ACCENT),
+        "Precision γ": (0.22, 0.10, DARK),
+        "Policy prediction error": (0.72, 0.10, DARK),
     }
     connections = [
         ("State belief", "Policy posterior"),
@@ -628,14 +630,14 @@ def _auditory_schema(results):
         ax.set(xlim=(0, 1), ylim=(0, 1))
         ax.axis("off")
     for x in (0.17, 0.5, 0.83):
-        _box(left, x, 0.82, "Sequence", color=PURPLE)
-        _box(left, x, 0.47, "Tone", color=TEAL)
-        _box(left, x, 0.13, "Sound", color=GREEN)
-        _arrow(left, (x, 0.82), (x, 0.47), color=PURPLE, curve=-0.16)
-        _arrow(left, (x, 0.47), (x, 0.82), color=TEAL, curve=-0.16)
+        _box(left, x, 0.82, "Sequence", color=DARK)
+        _box(left, x, 0.47, "Tone", color=ACCENT)
+        _box(left, x, 0.13, "Sound", color=MIDTONE)
+        _arrow(left, (x, 0.82), (x, 0.47), color=DARK, curve=-0.16)
+        _arrow(left, (x, 0.47), (x, 0.82), color=ACCENT, curve=-0.16)
         _arrow(left, (x, 0.47), (x, 0.13))
     for a, b in ((0.17, 0.5), (0.5, 0.83)):
-        _arrow(left, (a, 0.82), (b, 0.82), color=PURPLE)
+        _arrow(left, (a, 0.82), (b, 0.82), color=DARK)
     left.set_title(
         "A · Sequence priors and tone evidence",
         color=INK,
@@ -644,17 +646,17 @@ def _auditory_schema(results):
         weight="bold",
     )
     for label, x, y, color in (
-        ("Sequence populations", 0.50, 0.83, PURPLE),
-        ("Expected tone", 0.20, 0.50, PURPLE),
-        ("Tone error", 0.81, 0.50, TEAL),
-        ("Tone populations", 0.50, 0.20, GREEN),
+        ("Sequence populations", 0.50, 0.83, DARK),
+        ("Expected tone", 0.20, 0.50, DARK),
+        ("Tone error", 0.81, 0.50, ACCENT),
+        ("Tone populations", 0.50, 0.20, MIDTONE),
     ):
         _box(right, x, y, label, color=color)
     for start, end, color in (
-        ((0.5, 0.83), (0.2, 0.50), PURPLE),
-        ((0.2, 0.50), (0.5, 0.20), PURPLE),
-        ((0.5, 0.20), (0.81, 0.50), TEAL),
-        ((0.81, 0.50), (0.5, 0.83), TEAL),
+        ((0.5, 0.83), (0.2, 0.50), DARK),
+        ((0.2, 0.50), (0.5, 0.20), DARK),
+        ((0.5, 0.20), (0.81, 0.50), ACCENT),
+        ((0.81, 0.50), (0.5, 0.83), ACCENT),
     ):
         _arrow(right, start, end, color=color, curve=0.08)
     right.set_title(
@@ -666,8 +668,8 @@ def _auditory_schema(results):
     )
     right.legend(
         handles=[
-            Line2D([], [], color=PURPLE, label="Top-down prior"),
-            Line2D([], [], color=TEAL, label="Bottom-up evidence"),
+            Line2D([], [], color=DARK, label="Top-down prior"),
+            Line2D([], [], color=ACCENT, label="Bottom-up evidence"),
         ],
         frameon=False,
         fontsize=9,
@@ -683,12 +685,12 @@ def _auditory_schema(results):
         ax = axes[1, i]
         trials = results[condition]["trials"]
         tones = [[row["tone_index"] for row in trial["trace"][:4]] for trial in trials]
-        colors = ["#dfebef", PURPLE]
+        colors = ["#e7e7e7", DARK]
         _image(ax, tones, title, color=ListedColormap(colors), ticks=_numbered(range(4)))
         ax.set_yticks([0, 8, 9], ["1", "9", "10"])
         ax.set(xlabel="Tone position", ylabel="Trial")
-        ax.axhline(8.5, color=RUST, ls="--", linewidth=1)
-        ax.add_patch(Rectangle((2.52, 8.52), 0.96, 0.96, fill=False, edgecolor=RUST, lw=2))
+        ax.axhline(8.5, color=ROSE, ls="--", linewidth=1)
+        ax.add_patch(Rectangle((2.52, 8.52), 0.96, 0.96, fill=False, edgecolor=ROSE, lw=2))
         if i == 0:
             ax.legend(
                 handles=[
@@ -792,7 +794,7 @@ def _auditory_behavior(results):
             paths,
             "Policy controls",
             ["Same", "Different"],
-            color=ListedColormap(("#eef4f6", "#bad5d9", "#cbbcdf")),
+            color=ListedColormap(("#f8f8f8", "#bbbbbb", "#e99c9c")),
             limits=(0, 2),
         )
         for row, column in np.ndindex(paths.shape):
@@ -835,7 +837,7 @@ def _auditory_behavior(results):
             ax,
             np.column_stack((gamma, trial["dopamine"])),
             "Precision and proxy",
-            colors=(CYAN, INK),
+            colors=(CRIMSON, INK),
         )
         ax.set_xlabel("Belief update", fontsize=9, color=MUTED)
     _probability_key(
@@ -844,7 +846,7 @@ def _auditory_behavior(results):
         "Probability or preference",
         [
             _observed_key("Realized value"),
-            Line2D([], [], color=CYAN, label="γ (precision)"),
+            Line2D([], [], color=CRIMSON, label="γ (precision)"),
             Line2D([], [], color=INK, ls="--", label="Dopamine proxy"),
         ],
     )
@@ -891,7 +893,7 @@ def _auditory_responses(results):
             axes[1],
             trial["upper_erp"].sum(axis=1),
             "Sequence projection",
-            colors=(PURPLE,),
+            colors=(DARK,),
         )
         _image(
             axes[2],
@@ -904,13 +906,13 @@ def _auditory_responses(results):
             axes[3],
             trial["lower_erp"].sum(axis=1),
             "Tone projection",
-            colors=(TEAL,),
+            colors=(ACCENT,),
         )
         length = len(trial["lower_firing"])
         event = length // len(trial["trace"]) * 3
         for index, ax in enumerate(axes):
             ax.set_xlim(-0.5, length - 0.5)
-            ax.axvline(event, color=RUST, lw=1.1, ls="--")
+            ax.axvline(event, color=ROSE, lw=1.1, ls="--")
             if index < 3:
                 ax.set_xticks([])
         axes[3].set(
@@ -927,7 +929,7 @@ def _auditory_responses(results):
         fig,
         image,
         "Normalized firing activity",
-        [Line2D([], [], color=RUST, ls="--", label="Fourth-tone onset")],
+        [Line2D([], [], color=ROSE, ls="--", label="Fourth-tone onset")],
     )
     return fig
 
@@ -970,20 +972,20 @@ def _auditory_contrasts(results):
             sample = int(x[index])
             unit = "sample" if abs(sample) == 1 else "samples"
             when = "onset" if sample == 0 else f"{sample:+d} {unit}"
-            axes[row, 1].scatter([sample], [difference[index]], color=RUST, s=24, zorder=4)
+            axes[row, 1].scatter([sample], [difference[index]], color=ROSE, s=24, zorder=4)
             axes[row, 1].annotate(
                 f"{label} at {when}",
                 (sample, difference[index]),
                 xytext=((7 if sample < 20 else -7), 9 if difference[index] < 0 else -14),
                 ha="left" if sample < 20 else "right",
                 textcoords="offset points",
-                color=RUST,
+                color=ROSE,
                 fontsize=9.2,
                 bbox={"facecolor": "white", "edgecolor": "none", "pad": 1.2},
             )
         for ax in axes[row]:
             ax.axhline(0, color=GRID, lw=0.85)
-            ax.axvline(0, color=RUST, lw=0.9, ls=":")
+            ax.axvline(0, color=ROSE, lw=0.9, ls=":")
             ax.set_xlabel("Samples from fourth-tone onset", fontsize=9.5)
             ax.set_xlim(min(x), max(x))
     return fig

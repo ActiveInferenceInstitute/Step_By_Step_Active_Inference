@@ -3,6 +3,11 @@ paper:
   subtitle: "A modular course in Generalized Notation Notation"
   version: "1.0.0"
   reference_tutorial_doi: "10.1016/j.jmp.2021.102632"
+  frontmatter:
+    - front_beliefs.md
+    - front_behavior.md
+    - front_auditory.md
+    - front_fitting.md
   cover:
     image: "figures/graphical-abstract.png"
     alt: "Four graphical models build from static perception to policy selection. Native GNN examples show the evidence update, state smoothing, a policy prior, and the effect of a hint on policy belief and precision."
@@ -32,3 +37,4 @@ rendering:
   section_breaks: false
   figure_height_fraction: 0.80
   cover_height_fraction: 0.61
+  front_matter_figure_height_fraction: 0.71

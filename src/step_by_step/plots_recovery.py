@@ -5,7 +5,18 @@ from matplotlib.figure import Figure
 from matplotlib.ticker import MaxNLocator
 
 from .fitting import Z_95, inversion_prior
-from .plots_style import GRID, INK, MUTED, PURPLE, RUST, TEAL, figure_title, line_axes
+from .plots_style import (
+    ACCENT,
+    DARK,
+    GRID,
+    INK,
+    MUTED,
+    PROBABILITY,
+    ROSE,
+    SIGNED,
+    figure_title,
+    line_axes,
+)
 
 PARAMETERS = ("α", "RS", "η")
 COORDINATES = ("log α", "log RS", "logit η")
@@ -37,22 +48,22 @@ def _individual(figure, axes, result):
     path.scatter(
         *trajectory[accepted].T,
         c=iterations[accepted],
-        cmap="Blues",
+        cmap=PROBABILITY,
         vmin=-len(steps) / 2,
         s=22,
         zorder=2,
     )
-    path.scatter(0, 0, color="white", edgecolor=TEAL, s=30, zorder=3, label="Prior")
-    path.scatter(*center, color=TEAL, marker="D", s=30, zorder=3, label="Fit")
+    path.scatter(0, 0, color="white", edgecolor=ACCENT, s=30, zorder=3, label="Prior")
+    path.scatter(*center, color=ACCENT, marker="D", s=30, zorder=3, label="Fit")
     _style(path, "A   Newton path", xlabel="Δ log α", ylabel="Δ log RS")
     path.legend(frameon=False, fontsize=8, loc="best")
 
     scores = np.array([step["log_evidence"] for step in steps])
-    evidence.plot(iterations[accepted], scores[accepted], ".-", color=TEAL, lw=1.6)
+    evidence.plot(iterations[accepted], scores[accepted], ".-", color=ACCENT, lw=1.6)
     if np.any(~accepted):
         rejected = ~accepted
-        path.scatter(*trajectory[rejected].T, marker="x", color=RUST, s=24)
-        evidence.scatter(iterations[rejected], scores[rejected], marker="x", color=RUST)
+        path.scatter(*trajectory[rejected].T, marker="x", color=ROSE, s=24)
+        evidence.scatter(iterations[rejected], scores[rejected], marker="x", color=ROSE)
     evidence.xaxis.set_major_locator(MaxNLocator(nbins=4, integer=True))
     _style(evidence, "B   Fit objective", xlabel="Iteration", ylabel="Variational log evidence")
 
@@ -63,24 +74,24 @@ def _individual(figure, axes, result):
         xy - shift,
         center,
         yerr=INTERVAL * np.sqrt(np.diag(fit.covariance)),
-        color=TEAL,
+        color=ACCENT,
         fmt="o",
         capsize=3,
         lw=1.5,
     )
-    deviation.scatter(xy + shift, np.log(truth) - prior, marker="x", color=RUST, s=30)
+    deviation.scatter(xy + shift, np.log(truth) - prior, marker="x", color=ROSE, s=30)
     deviation.set_xticks(xy, COORDINATES[:2])
     _style(deviation, "C   Prior-centered fit", ylabel="Δ transformed estimate")
 
-    natural.bar(xy - shift, np.exp(prior), width=0.23, color="#a9c0c8", label="Prior")
-    natural.bar(xy + shift, np.exp(fit.position), width=0.23, color=TEAL, label="Fitted center")
-    natural.scatter(xy + shift, truth, marker="x", color=RUST, s=30, label="Truth", zorder=3)
+    natural.bar(xy - shift, np.exp(prior), width=0.23, color="#bbbbbb", label="Prior")
+    natural.bar(xy + shift, np.exp(fit.position), width=0.23, color=ACCENT, label="Fitted center")
+    natural.scatter(xy + shift, truth, marker="x", color=ROSE, s=30, label="Truth", zorder=3)
     natural.set_xticks(xy, PARAMETERS[:2])
     _style(natural, "D   Natural scale")
     natural.legend(frameon=False, fontsize=8, loc="best")
 
     limit = np.abs(fit.covariance).max()
-    color = covariance.imshow(fit.covariance, cmap="RdBu_r", vmin=-limit, vmax=limit)
+    color = covariance.imshow(fit.covariance, cmap=SIGNED, vmin=-limit, vmax=limit)
     for row, col in np.ndindex(fit.covariance.shape):
         value = fit.covariance[row, col]
         covariance.text(
@@ -103,7 +114,7 @@ def _recovery(axis, rows, parameter, symbol, letter):
     points = [row for row in rows if row["parameter"] == parameter]
     upper = max(max(row["true"], row["estimate"]) for row in points) * 1.08
     axis.plot([0, upper], [0, upper], color=MUTED, ls=":", lw=1.05, label="Exact recovery")
-    for count, marker, color in ((2, "o", TEAL), (3, "^", PURPLE)):
+    for count, marker, color in ((2, "o", ACCENT), (3, "^", DARK)):
         selected = [row for row in points if row["model"] == count]
         axis.scatter(
             [row["true"] for row in selected],
@@ -137,8 +148,8 @@ def _draw_group(axes, group):
     ):
         axis.axhline(0, ls=":", lw=0.9, color=INK)
         for item, sd, shift, marker, color, name in (
-            (full, full_sd, -0.12, "o", TEAL, "Full PEB"),
-            (averaged, averaged_sd, 0.12, "D", PURPLE, "Model average"),
+            (full, full_sd, -0.12, "o", ACCENT, "Full PEB"),
+            (averaged, averaged_sd, 0.12, "D", DARK, "Model average"),
         ):
             axis.errorbar(
                 np.arange(3) + shift,
@@ -194,7 +205,7 @@ def render_figure17(result):
         0.98,
         0.4,
         f"{mode_label} · {draws:,} draws",
-        color=PURPLE,
+        color=DARK,
         fontsize=9.2,
         va="center",
         ha="right",

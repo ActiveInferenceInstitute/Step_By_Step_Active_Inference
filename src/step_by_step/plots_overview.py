@@ -6,15 +6,21 @@ import numpy as np
 from matplotlib.figure import Figure
 from matplotlib.ticker import MaxNLocator
 
-from .plots_graphical_models import INK, LINE, MUTED, PURPLE, RUST, TEAL, draw_network, panel
+from .plots_concepts import free_energy_curve
+from .plots_graphical_models import ACCENT, DARK, INK, LINE, MUTED, ROSE, draw_network, panel
 from .plots_style import line_axes
 
-CHAPTER_ABSTRACTS = ("abstract-behavior", "abstract-auditory", "abstract-fitting")
+CHAPTER_ABSTRACTS = (
+    "abstract-beliefs",
+    "abstract-behavior",
+    "abstract-auditory",
+    "abstract-fitting",
+)
 
 
 def render(results: dict[str, dict]) -> Figure:
     """Use the four source Figure 5 models as the spine of the cover graphic."""
-    fig = Figure(figsize=(9.4, 5.1), facecolor="white")
+    fig = Figure(figsize=(9.4, 6.1), facecolor="white")
     fig.text(
         0.043,
         0.943,
@@ -67,8 +73,8 @@ def render(results: dict[str, dict]) -> Figure:
         y = 0.465 - 0.362 * (i // 2)
         card = fig.add_axes((x, y, 0.448, 0.340))
         panel(card, stage)
-        card.text(0.048, 0.185, equation, color=INK, fontsize=9.5)
-        card.text(0.048, 0.070, evidence, color=TEAL, fontsize=9.0, fontweight="bold")
+        card.text(0.048, 0.185, equation, color=INK, fontsize=10)
+        card.text(0.048, 0.070, evidence, color=ACCENT, fontsize=9.0, fontweight="bold")
         graph_y = y + 0.104
         graph_height = 0.160 if stage == "C" else 0.131
         graph = fig.add_axes((x + 0.051, graph_y, 0.355, graph_height))
@@ -100,18 +106,105 @@ def _style(ax, title, *, xlabel, ylabel):
 
 
 def _chapter(title, subtitle, source):
-    fig = Figure(figsize=(9.4, 3.55), facecolor="white")
-    fig.text(0.046, 0.923, title, fontsize=18, weight="bold", color=INK)
-    fig.text(0.046, 0.843, subtitle, fontsize=10.0, color=MUTED)
+    fig = Figure(figsize=(9.4, 9.2), facecolor="white")
+    fig.text(0.046, 0.949, title, fontsize=18, weight="bold", color=INK)
+    fig.text(0.046, 0.910, subtitle, fontsize=10.0, color=MUTED)
     fig.text(
         0.046,
-        0.036,
+        0.011,
         f"Smith, Friston & Whyte (2022), {source} · GNN computations",
         fontsize=8.6,
         color=MUTED,
     )
-    axes = [fig.add_axes((x, 0.230, 0.232, 0.434)) for x in (0.090, 0.409, 0.731)]
+    axes = [fig.add_axes((0.112, y, 0.388, 0.153)) for y in (0.675, 0.39, 0.105)]
     return fig, axes
+
+
+def _readout(fig, row, key, detail):
+    """Put a trace-derived statistic beside the quantity it describes."""
+    y = (0.790, 0.505, 0.220)[row]
+    fig.text(0.565, y, key, color=ACCENT, fontsize=13.5, weight="bold")
+    fig.text(0.565, y - 0.026, detail, va="top", linespacing=1.55, color=INK, fontsize=10.6)
+
+
+def _beliefs(results):
+    fig, (update, cost, history) = _chapter(
+        "What does the observation change?",
+        "A and B use a single cue. C uses a separate two-epoch model and compares two conditioning sets.",
+        "Figure 5",
+    )
+    static = results["perception-figure5"]
+    prior = np.asarray(static["prior"])
+    posterior = np.asarray(static["posterior"])
+    joint = prior * static["likelihood"]
+    evidence = joint.sum()
+    x = np.arange(2)
+    for values, label, shift, color in (
+        (prior, "Prior", -0.18, DARK),
+        (posterior, "Posterior", 0.18, ACCENT),
+    ):
+        update.bar(x + shift, values, width=0.34, color=color, label=label)
+    update.set(xticks=x, xticklabels=["State 1", "State 2"], ylim=(0, 1.05))
+    update.legend(frameon=False, fontsize=9, loc="upper right")
+    _style(update, "A · Condition on the cue", xlabel="Hypothesis", ylabel="Probability")
+    _readout(
+        fig,
+        0,
+        f"Evidence  {evidence:.3f}",
+        f"The two joint masses are {joint[0]:.3f} and {joint[1]:.3f}.\n"
+        "Divide the first by their sum to update\n"
+        f"the probability of state 1 from {prior[0]:.3f}\n"
+        f"to {posterior[0]:.3f}.",
+    )
+    grid = np.unique(np.r_[np.linspace(0, 1, 201), prior[0], posterior[0]])
+    values = free_energy_curve(grid, joint)
+    minimum = -np.log(evidence)
+    prior_cost, optimum = free_energy_curve([prior[0], posterior[0]], joint)
+    cost.plot(grid, values, lw=1.8, color=DARK)
+    cost.axhline(minimum, ls=":", color=MUTED)
+    cost.scatter([prior[0], posterior[0]], [prior_cost, optimum], color=[DARK, ACCENT], zorder=3)
+    _style(cost, "B · Hold the observation fixed", xlabel="Belief q(state 1)", ylabel="F (nats)")
+    _readout(
+        fig,
+        1,
+        f"Minimum  {minimum:.3f} nats",
+        "The red point is the exact posterior.\n"
+        "Keeping the prior instead costs an extra\n"
+        f"{prior_cost - minimum:.3f} nats, the KL divergence from\n"
+        "the prior to this posterior.",
+    )
+    rows = results["hmm"]["summary"]
+    initial = rows[0]
+    filtered = initial["exact_filter_state_1"]
+    smoothed = initial["exact_smoother_state_1"]
+    epochs = [row["epoch"] for row in rows]
+    for key, label, linestyle, marker, color in (
+        ("exact_filter_state_1", "Filter", "-", "o", ACCENT),
+        ("exact_smoother_state_1", "Smoother", "--", "+", DARK),
+    ):
+        history.plot(
+            epochs,
+            [row[key] for row in rows],
+            label=label,
+            color=color,
+            ls=linestyle,
+            marker=marker,
+            ms=8,
+            lw=1.7,
+        )
+    history.set(xticks=epochs, ylim=(0.86, 1.01))
+    history.legend(frameon=False, fontsize=9, loc="lower right")
+    _style(history, "C · Use later evidence", xlabel="Represented epoch", ylabel="P(state 1)")
+    _readout(
+        fig,
+        2,
+        f"Epoch 1   {filtered:.3f} → {smoothed:.3f}",
+        "Filtering uses evidence through the\n"
+        "represented epoch. Smoothing also uses\n"
+        "later observations. At the final epoch\n"
+        "both use the same evidence.",
+    )
+    return fig
 
 
 def _behavior(results):
@@ -120,11 +213,13 @@ def _behavior(results):
         "Compare the first decision, a change in expected-free-energy precision, and adaptation after a reversal.",
         "Figures 8, 9 and 11",
     )
+    hint = {}
     for key, label, shift, color in (
-        ("explore-averse", "RS = 4", -0.17, TEAL),
-        ("explore-seeking", "RS = 8", 0.17, PURPLE),
+        ("explore-averse", "RS = 4", -0.17, ACCENT),
+        ("explore-seeking", "RS = 8", 0.17, DARK),
     ):
         first = results[key]["trace"][0]["action_probabilities"]
+        hint[key] = first[1]
         choice.bar(np.arange(len(first)) + shift, first, width=0.32, label=label, color=color)
     choice.set(
         ylim=(0, 1.03),
@@ -136,7 +231,7 @@ def _behavior(results):
     choice.legend(frameon=False, fontsize=8.6, loc="upper right", handlelength=1.3)
 
     for row, color, linestyle in zip(
-        results["precision"]["cases"].values(), (TEAL, PURPLE), ("-", "--"), strict=True
+        results["precision"]["cases"].values(), (ACCENT, DARK), ("-", "--"), strict=True
     ):
         gamma = row["gamma"]
         label = "Aligns" if gamma[-1] > gamma[0] else "Opposes"
@@ -150,11 +245,32 @@ def _behavior(results):
     switch = next(
         row["trial"] for row in reversal if row["true_context"] != reversal[0]["true_context"]
     )
-    learning.axvline(switch - 0.5, color=RUST, lw=1, ls="--", label="Switch")
-    learning.plot(trials, [row["p_left_prior"] for row in reversal], color=TEAL, lw=1.5)
+    learning.axvline(switch - 0.5, color=ROSE, lw=1, ls="--", label="Switch")
+    learning.plot(trials, [row["p_left_prior"] for row in reversal], color=ACCENT, lw=1.5)
     learning.set(ylim=(0, 1.04), yticks=(0, 0.5, 1), xticks=(1, 10, 20, trials[-1]))
     learning.legend(frameon=False, fontsize=8.6, loc="upper right", handlelength=1.5)
     _style(learning, "C · Belief after reversal", xlabel="Trial", ylabel="Prior P(left is better)")
+    _readout(
+        fig,
+        0,
+        f"Hint   {hint['explore-averse']:.6f} → {hint['explore-seeking']:.3g}",
+        "Raising reward sensitivity (RS) from\n4 to 8 changes the choice distribution.\nThe bars describe prospective actions,\nnot a count of realized choices.",
+    )
+    cases = results["precision"]["cases"]
+    aligned = cases["agreement"]["gamma"][-1]
+    opposed = cases["disagreement"]["gamma"][-1]
+    _readout(
+        fig,
+        1,
+        f"Final γ   {aligned:.3f}  /  {opposed:.3f}",
+        "Agreement with the policy forecast\nraises precision in this example.\nDisagreement lowers it. Compare the\nlast update for the two cases.",
+    )
+    _readout(
+        fig,
+        2,
+        f"Switch at trial {switch}",
+        "The dashed line separates contexts.\nThe agent carries its learned prior into\nthe next trial, so the red curve need\nnot jump at the switch.",
+    )
     return fig
 
 
@@ -167,8 +283,8 @@ def _auditory(results):
     standard = results["auditory-standard"]["trials"][-1]
     deviant = results["auditory-deviant"]["trials"][-1]
     for trial, label, color, linestyle in (
-        (standard, "Global standard", TEAL, "-"),
-        (deviant, "Global deviation", PURPLE, "--"),
+        (standard, "Global standard", ACCENT, "-"),
+        (deviant, "Global deviation", DARK, "--"),
     ):
         frame_probabilities = [frame["policy_posterior"][1] for frame in trial["trace"]]
         report.plot(
@@ -180,24 +296,39 @@ def _auditory(results):
             marker=".",
             lw=1.5,
         )
-    report.axvline(4, color=RUST, lw=0.96, ls="--", zorder=0)
+    report.axvline(4, color=ROSE, lw=0.96, ls="--", zorder=0)
     report.set(ylim=(-0.025, 1.045), yticks=(0, 0.5, 1), xticks=range(1, 7))
     _style(report, "A · Report policy", xlabel="Observation epoch", ylabel="P(report ‘different’)")
     report.legend(frameon=False, fontsize=8.4, loc="lower left", handlelength=1.6)
-    fig.text(
-        0.954, 0.036, "Dashed line marks fourth-tone onset", color=RUST, fontsize=8.2, ha="right"
+    _readout(
+        fig,
+        0,
+        "Fourth-tone onset",
+        "The vertical line marks the fourth tone.\nThe two schedules share the first nine\ntrials. Compare the probability of\nreporting a change on trial ten.",
     )
     for axis, level, left, right, title, color in (
-        (tone, 0, deviant, standard, "B · Local tone contrast", TEAL),
-        (sequence, 1, standard, deviant, "C · Global sequence contrast", PURPLE),
+        (tone, 0, deviant, standard, "B · Local tone contrast", ACCENT),
+        (sequence, 1, standard, deviant, "C · Global sequence contrast", DARK),
     ):
         samples = left["phase_samples"][level]
         difference = np.asarray(left["phase_erp"][level]) - right["phase_erp"][level]
         axis.axhline(0, color=LINE, lw=0.85)
-        axis.axvline(0, color=RUST, lw=0.96, ls="--")
+        axis.axvline(0, color=ROSE, lw=0.96, ls="--")
         axis.plot(samples, difference, color=color, lw=1.6)
         axis.set(xlim=(-4, 38), xticks=(0, 16, 32))
         _style(axis, title, xlabel="Samples from tone onset", ylabel="Standard − deviant (a.u.)")
+    _readout(
+        fig,
+        1,
+        "Local   high − low",
+        "A high fourth tone repeats the previous\ntone. The low fourth tone breaks that\nlocal regularity. Zero on the horizontal\naxis marks tone onset.",
+    )
+    _readout(
+        fig,
+        2,
+        "Global   HHHL − HHHH",
+        "The learned sequence ends in a low\ntone. At this level it supplies the\nstandard. The all-high sequence now\nsupplies the deviation.",
+    )
     return fig
 
 
@@ -213,7 +344,7 @@ def _fitting(results):
     objective.plot(
         [step["iteration"] + 1 for step in accepted],
         [step["log_evidence"] for step in accepted],
-        color=TEAL,
+        color=ACCENT,
         lw=1.5,
         marker=".",
     )
@@ -227,14 +358,14 @@ def _fitting(results):
     fitted = [row["estimate"] for row in curves]
     high = 1.1 * max(*truth, *fitted)
     recovery.plot([0, high], [0, high], color=MUTED, lw=1.0, ls=":")
-    recovery.scatter(truth, fitted, s=24, color=TEAL, edgecolor="white", linewidth=0.4, zorder=3)
+    recovery.scatter(truth, fitted, s=24, color=ACCENT, edgecolor="white", linewidth=0.4, zorder=3)
     recovery.set(xlim=(0, high), ylim=(0, high), aspect="equal")
     recovery.xaxis.set_major_locator(MaxNLocator(nbins=4))
     recovery.yaxis.set_major_locator(MaxNLocator(nbins=4))
     _style(recovery, "B · Recover action precision", xlabel="Generating α", ylabel="Fitted α")
 
     bars = models.bar(
-        [0, 1], fitting["comparison"]["protected_exceedance"], color=[TEAL, PURPLE], width=0.55
+        [0, 1], fitting["comparison"]["protected_exceedance"], color=[ACCENT, DARK], width=0.55
     )
     models.bar_label(
         bars,
@@ -258,9 +389,30 @@ def _fitting(results):
         xlabel="Parameters fitted",
         ylabel="Protected exceedance",
     )
+    _readout(
+        fig,
+        0,
+        f"{len(accepted)} accepted steps",
+        "Each point is an accepted update for\none simulated participant. The curve\nmeasures fit and complexity together,\nnot accuracy on held-out choices.",
+    )
+    error = np.sqrt(np.mean(np.square(np.subtract(truth, fitted))))
+    _readout(
+        fig,
+        1,
+        f"RMSE   {error:.3f}",
+        "The diagonal marks perfect recovery.\nRoot mean square error measures the\ntypical size of a miss in action precision\nfor the two-parameter simulations.",
+    )
+    _readout(
+        fig,
+        2,
+        "Separate cohorts",
+        "The source replay compares evidence\ncolumns from two generating cohorts.\nFor a paired test, fit both models to\nthe same participant histories.",
+    )
     return fig
 
 
 def render_chapter(chapter: str, results: dict[str, dict]) -> Figure:
-    """Summarize the reconstructed results at one of three evidence chapters."""
-    return {"behavior": _behavior, "auditory": _auditory, "fitting": _fitting}[chapter](results)
+    """Summarize the reconstructed results at one of four evidence chapters."""
+    return {"beliefs": _beliefs, "behavior": _behavior, "auditory": _auditory, "fitting": _fitting}[
+        chapter
+    ](results)
