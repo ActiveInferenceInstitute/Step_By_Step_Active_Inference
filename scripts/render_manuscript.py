@@ -19,7 +19,14 @@ PROJECT = "step-by-step-active-inference"
 MANUSCRIPT = Path(__file__).resolve().parents[1] / "docs" / "manuscript"
 FIGURES = {f"figure-{number:02d}.png" for number in range(1, 18)} | {"figure-a1.png"}
 COVER = "graphical-abstract.png"
-ABSTRACTS = {"abstract-behavior.png", "abstract-auditory.png", "abstract-fitting.png"}
+OPENING = (
+    COVER,
+    "abstract-beliefs.png",
+    "abstract-behavior.png",
+    "abstract-auditory.png",
+    "abstract-fitting.png",
+)
+ABSTRACTS = set(OPENING[1:])
 CROSSREF = r"(?:eq|fig|tbl|def|prop|thm|lem|cor|rem|axiom|claim|ex):[a-z][a-z0-9_]*"
 TOKEN = re.compile(r"\{\{([A-Z][A-Z0-9_]*)\}\}")
 DISPLAY_END = re.compile(r"\$\$\s+\{#(eq:[a-z][a-z0-9_]*)\}")
@@ -48,6 +55,7 @@ class ManuscriptPage(HTMLParser):
         self.identifiers: set[str] = set()
         self.links: list[str] = []
         self.images: set[str] = set()
+        self.sources: list[str] = []
         self.feed(source.read_text(encoding="utf-8"))
         self.close()
 
@@ -62,7 +70,9 @@ class ManuscriptPage(HTMLParser):
             source = attrs.get("src", "")
             if not source or not (attrs.get("alt") or "").strip():
                 raise ValueError("An HTML manuscript image lacks a source or text alternative")
-            self.images.add(Path(urlsplit(source).path).name)
+            self.sources.append(source)
+            name = Path(urlsplit(source).path).name
+            self.images.add(COVER if source == "assets/paper-cover.png" else name)
 
 
 def validate_web(web_dir: Path, bundle: Path, labels: set[str], notices: tuple[str, ...]) -> None:
@@ -164,10 +174,11 @@ def artifact_index(bundle: Path) -> str:
         lines.append("")
     vector_figures = {
         COVER: "Cover",
+        "abstract-beliefs.png": "Beliefs abstract",
         "abstract-behavior.png": "Behavior abstract",
         "abstract-auditory.png": "Auditory abstract",
         "abstract-fitting.png": "Fitting abstract",
-        **{name: f"Figure {number}" for number, name in enumerate(sorted(FIGURES), 1)},
+        **{name: f"Source figure {name[7:-4].lstrip('0').upper()}" for name in sorted(FIGURES)},
     }
     links = [
         f"[{label}](../figures/{Path(name).with_suffix('.svg').name})"
@@ -286,7 +297,7 @@ def manuscript_variables(source: Path, bundle: Path, settings: dict) -> dict[str
         "LICENSE_LINE": license_line(settings),
         "CITE_AS": cite_as(settings),
         "REPOSITORY_URL": settings["publication"]["repository"],
-        "NUMBERED_FIGURES": str(len(FIGURES)),
+        "NUMBERED_FIGURES": str(len(FIGURES | ABSTRACTS)),
         "TRACE_DOWNLOADS": str(len(list((bundle / "traces").glob("*.jsonl")))),
         "TABLE_DOWNLOADS": str(len(list((bundle / "tables").glob("*.csv")))),
     }
@@ -382,7 +393,7 @@ def cover_markdown(settings: dict) -> str:
     orcid = author["orcid"]
     return "\n".join(
         (
-            "# Graphical abstract {#graphical-abstract .unnumbered}",
+            "# About the cover {#graphical-abstract .unnumbered}",
             "",
             f"{author['affiliation']} · [ORCID {orcid}](https://orcid.org/{orcid})",
             "",
@@ -391,10 +402,7 @@ def cover_markdown(settings: dict) -> str:
             "",
             f"[{license_line(settings)}](#license-and-reuse)",
             "",
-            (
-                f"![{cover['caption']}](../figures/{COVER})"
-                f'{{.unnumbered width=100% alt="{cover["alt"]}"}}'
-            ),
+            cover["caption"],
             "",
         )
     )
@@ -553,6 +561,52 @@ def hydrate_text(text, variables, substitute, name):
     return hydrated, sorted(keys)
 
 
+def verify_opening(pdf, web_index: Path, figures: Path) -> None:
+    """Bind the first five PDF and HTML images to the same ordered native plots."""
+    from PIL import Image
+
+    sources = ManuscriptPage(web_index).sources
+    if len(sources) < len(OPENING) or len(pdf.pages) <= len(OPENING):
+        raise ValueError("Incomplete opening pages")
+    for page, name in enumerate(OPENING):
+        original = figures / name
+        image_path = unquote(urlsplit(sources[page]).path)
+        html_image = web_index.parent / image_path
+        if html_image.read_bytes() != original.read_bytes():
+            raise ValueError(f"Unexpected HTML image at position {page + 1}, expected {name}")
+        images = pdf.pages[page].images
+        if len(images) != 1:
+            raise ValueError(f"Expected exactly one graphic on PDF page {page + 1}")
+        with Image.open(original) as png:
+            embedded = images[0].image
+            if (
+                embedded.size != png.size
+                or embedded.convert("RGB").tobytes() != png.convert("RGB").tobytes()
+            ):
+                raise ValueError(f"PDF page {page + 1} differs from {name}")
+
+
+def style_edition(path: Path) -> None:
+    """Apply the print palette to the pinned web theme, leaving the content intact."""
+
+    def tint(match):
+        token = match.group().lower()
+        if token in {"#5b6ee0", "#3498db", "#1f6f8b"}:
+            return "#a50f0f"
+        if token == "#7e8ce8":
+            return "#ff9999"
+        red, green, blue = bytes.fromhex(token[1:])
+        tone = round((299 * red + 587 * green + 114 * blue) / 1000)
+        return "#" + f"{tone:02x}" * 3
+
+    def palette(style):
+        return re.sub(r"#[0-9a-fA-F]{6}\b", tint, style.group())
+
+    html = path.read_text(encoding="utf-8")
+    result = re.sub(r"<style>.*?</style>", palette, html, flags=re.DOTALL)
+    path.write_text(result, encoding="utf-8")
+
+
 def render_native(bundle: Path, work: Path) -> None:
     import yaml
     from infrastructure.rendering import RenderingConfig, RenderManager, substitute_manuscript_text
@@ -568,6 +622,7 @@ def render_native(bundle: Path, work: Path) -> None:
     shutil.copytree(bundle / "figures", figures)
     inputs = sorted(source.glob("[0-9][0-9]_*.md"))
     settings = yaml.safe_load((source / "config.yaml").read_text(encoding="utf-8"))
+    inputs = [*(source / name for name in settings["paper"]["frontmatter"]), *inputs]
     variables = manuscript_variables(source, bundle, settings)
     variable_keys = {}
     cover = settings["paper"]["cover"]
@@ -580,9 +635,15 @@ def render_native(bundle: Path, work: Path) -> None:
         hydrated, keys = hydrate_text(
             path.read_text(encoding="utf-8"), variables, substitute_manuscript_text, path.name
         )
+        # Keep shell commands verbatim without applying multicolour syntax highlighting.
+        hydrated = hydrated.replace("```sh\n", "```text\n")
         path.write_text(hydrated, encoding="utf-8")
         if keys:
             variable_keys[path.name] = keys
+    # Both title-page and web layout resolve the configuration on disk.
+    (source / "config.yaml").write_text(
+        yaml.safe_dump(settings, allow_unicode=True, sort_keys=False), encoding="utf-8"
+    )
     labels = cross_reference_labels(inputs, source / "references.bib")
     web_cover = source / "00_graphical_abstract.md"
     web_cover.write_text(cover_markdown(settings), encoding="utf-8")
@@ -597,6 +658,8 @@ def render_native(bundle: Path, work: Path) -> None:
     manager = RenderManager(config, manuscript_dir=source, figures_dir=figures)
     pdf_path = manager.render_combined_pdf(inputs, source, project_name=PROJECT)
     web_path = manager.render_combined_web([web_cover, *inputs], source, project_name=PROJECT)
+    for page in web_path.parent.glob("*.html"):
+        style_edition(page)
     pdf = PdfReader(pdf_path, strict=True)
     cover_text = pdf.pages[0].extract_text()
     author = settings["authors"][0]
@@ -642,6 +705,7 @@ def render_native(bundle: Path, work: Path) -> None:
     outputs = [final_pdf, *(Path("web") / page for page in output_pages)]
     # Check the published copy as well: a file left behind by the copy breaks only the bundle.
     validate_web(web_dir, bundle, labels, notices)
+    verify_opening(pdf, web_dir / "index.html", bundle / "figures")
     variable_bytes = (
         json.dumps(variables, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
     ).encode()
@@ -665,6 +729,7 @@ def render_native(bundle: Path, work: Path) -> None:
         "native_reference_numbers": numbers,
         "graphical_abstract": f"figures/{COVER}",
         "figures": len(FIGURES),
+        "opening_images": list(OPENING),
         "pdf_pages": len(pdf.pages),
         "files": {
             path.as_posix(): sha256((bundle / path).read_bytes()).hexdigest() for path in outputs
@@ -685,7 +750,9 @@ def main() -> int:
     if not args.bundle.is_absolute():
         parser.error("--bundle must be an absolute path")
     bundle = args.bundle.resolve(strict=True)
-    if missing := (FIGURES | {COVER}) - {path.name for path in (bundle / "figures").glob("*.png")}:
+    if missing := (FIGURES | set(OPENING)) - {
+        path.name for path in (bundle / "figures").glob("*.png")
+    }:
         parser.error(f"missing bundle figures: {', '.join(sorted(missing))}")
     if not (bundle / "coverage.json").is_file():
         parser.error("missing bundle coverage.json")

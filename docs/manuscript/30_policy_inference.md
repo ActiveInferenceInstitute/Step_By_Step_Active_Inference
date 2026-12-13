@@ -6,8 +6,7 @@
 
 Translate the choices and observations into a generative model, then use a complete trial to trace the inference from available evidence to action.
 
-![First-action probabilities, the precision response to new evidence, and learned context after a reversal](../figures/abstract-behavior.png){width=98%} \
-*Compare the first controls in A. At RS $=4$, the agent is almost certain to ask for a hint. At RS $=8$, it divides its belief between playing left and right. B shows how agreement between new evidence and the prospective score raises precision. C follows the before-trial belief that left is better after the marked switch [@smith2022tutorial, figs. 8, 9, and 11].*
+Return to the opening comparison in [@fig:opening_behavior]. Compare the first controls in A. At RS $=4$, the agent is almost certain to ask for a hint. At RS $=8$, it divides its belief between playing left and right. B shows how agreement between new evidence and the prospective score raises precision. C follows the before-trial belief that left is better after the marked switch [@smith2022tutorial, figs. 8, 9, and 11].
 
 ## Build a trial as a model {.unnumbered}
 
@@ -24,6 +23,10 @@ Work through three checks in the [task GNN](../models/explore_exploit.md) and it
 Inspect the compiled parameters and a trace from either reported path alongside the manuscript before changing the baseline in the lab. The [module commands](#software-setup) also reproduce the isolated five-policy precision calculation.
 
 ## From predicted outcomes to a sampled action {.unnumbered}
+
+**Which free energy?** Variational free energy evaluates a proposed state belief against observations already available. With an exact posterior its excess over surprisal vanishes. Expected free energy ranks policies under predictions of outcomes still to come. A perfect fit to the past does not fix the ranking of future choices. Two policies can give the same probability to every observation so far and still predict different outcomes under the same preferences.
+
+Generalised free energy treats future outcomes as latent variables. In the discrete factorisation of Parr and Friston [@parr2019, eqs. 19–20], a future contribution contains a divergence from a candidate state belief to its policy prediction, plus outcome risk and expected likelihood entropy under that candidate. Setting the candidate equal to the prediction removes the state divergence. The full objective also includes observed terms and a divergence over policies. The update below uses separate observed and prospective costs. Adding them does not in general evaluate that joint functional.
 
 For each policy obtain $F_\pi$ from observations so far and $G_\pi$ from forecasted consequences. With {{NOTATION_POLICY_PRECISION}} positive, the first distribution scores policies using habit and prospective cost. The second includes the observed-data score at the current update.
 
@@ -77,7 +80,7 @@ If new evidence favors policies that $G$ had scored well, the difference vector 
 
 The angle is most informative when both vectors are nonzero. A plot can rescale them for readability. The dot product that drives inference uses the unscaled values. Source Figure 9 prints two equal habit weights $E=(0.5,0.5)$, $F=(20,1)$, and $G=(10,9)$ on the left or $G=(1,9)$ on the right. With $\beta_0=1$ and $\psi=2$, the first precision values are about $1.1554$ and $0.2001$, respectively [@smith2022tutorial]. The [two-policy inputs](../models/policy_precision.md) preserve these cases.
 
-Source Section 3.2, pp. 29 and 31, separately computes a five-policy precision update for the hint trial [@smith2022tutorial]. In its first iteration the prior over the five policies is approximately $(0.0417,0.8332,0.0418,0.0417,0.0417)$, so most of the mass already sits on policy 2, hint then left. The policy posterior puts about $0.9523$ on policy 2. Applying [@eq:precision_update] gives $G_{\mathrm{error}}\approx0.3567$, $\beta\approx0.8216$, and $\gamma\approx1.2171$. The pinned precision script starts with this five-policy vector. Compare the [fixed numerical input trace](../traces/policy-precision-hint.jsonl) with the full hint history. [Publication-era precision script inputs and recurrence](https://github.com/rssmith33/Active-Inference-Tutorial-Scripts/blob/20a3c06456dec925a6b2f4bcdf3b1639ed5cfafb/EFE_Precision_Updating.m#L18-L58)
+Source Section 3.2, pp. 29 and 31, separately computes a five-policy precision update for the hint trial [@smith2022tutorial]. The initial policy probabilities are approximately $(0.0417,0.8332,0.0418,0.0417,0.0417)$, so most of the mass already sits on policy 2, hint then left. The policy posterior puts about $0.9523$ on policy 2. Applying [@eq:precision_update] gives $G_{\mathrm{error}}\approx0.3567$, $\beta\approx0.8216$, and $\gamma\approx1.2171$. The pinned precision script starts with this five-policy vector. Compare the [fixed numerical input trace](../traces/policy-precision-hint.jsonl) with the full hint history. [Publication-era precision script inputs and recurrence](https://github.com/rssmith33/Active-Inference-Tutorial-Scripts/blob/20a3c06456dec925a6b2f4bcdf3b1639ed5cfafb/EFE_Precision_Updating.m#L18-L58)
 
 ## GNN lab 3. Follow a policy from model to action {#gnn-lab-policies .unnumbered}
 
