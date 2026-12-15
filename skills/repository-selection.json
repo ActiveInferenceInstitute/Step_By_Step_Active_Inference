@@ -1,5 +1,5 @@
 {
-  "host_baseline": "08039717dd934a2324d7739ee9ef978b8b83d704",
+  "host_baseline": "93a1e1b94df57c1cb5391cabffb1df2a4d362195",
   "host_repository": "ActiveInferenceInstitute/Step_By_Step_Active_Inference",
   "schema": "aii-host-skill-bundle/v1",
   "selected_ids": [
@@ -61,7 +61,7 @@
     "url": "https://github.com/ActiveInferenceInstitute/Step_By_Step_Active_Inference/blob/30c25a2a730e639c97858b286b447e9e711d46cd/catalog/lessons.json"
   },
   "skills_source": {
-    "commit": "bf2042e70430b9ec5787559c7fca26b87d3c15aa",
+    "commit": "472c77a40b751349e09583bae328e5879249ee55",
     "repository": "ActiveInferenceInstitute/aii-active-inference-skills"
   }
 }
