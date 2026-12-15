@@ -11,20 +11,20 @@ Use this portable bundle to choose a procedure and record what its result suppor
 
 ## Choose a workflow
 
-- [repo-1477370021](https://github.com/ActiveInferenceInstitute/Step_By_Step_Active_Inference/blob/30c25a2a730e639c97858b286b447e9e711d46cd/catalog/lessons.json) uses `unspecified runtime`. Catalogue status `reference`. Documentary route.
-- [step-by-step-policy-precision](https://github.com/ActiveInferenceInstitute/Step_By_Step_Active_Inference/blob/30c25a2a730e639c97858b286b447e9e711d46cd/catalog/lessons.json) uses `local`. Catalogue status `pass`. Recorded run IDs `step-by-step-policy-trace`.
-- [step-by-step-shaded-disc](https://github.com/ActiveInferenceInstitute/Step_By_Step_Active_Inference/blob/30c25a2a730e639c97858b286b447e9e711d46cd/catalog/lessons.json) uses `local`. Catalogue status `pass`. Recorded run IDs `step-by-step-shaded-disc`.
+- [repo-1477370021](https://github.com/ActiveInferenceInstitute/Step_By_Step_Active_Inference/blob/30c25a2a730e639c97858b286b447e9e711d46cd/catalog/lessons.json) uses `unspecified runtime`. Catalog status `reference`. Documentary route.
+- [step-by-step-policy-precision](https://github.com/ActiveInferenceInstitute/Step_By_Step_Active_Inference/blob/30c25a2a730e639c97858b286b447e9e711d46cd/catalog/lessons.json) uses `local`. Catalog status `pass`. Recorded run IDs `step-by-step-policy-trace`.
+- [step-by-step-shaded-disc](https://github.com/ActiveInferenceInstitute/Step_By_Step_Active_Inference/blob/30c25a2a730e639c97858b286b447e9e711d46cd/catalog/lessons.json) uses `local`. Catalog status `pass`. Recorded run IDs `step-by-step-shaded-disc`.
 
 The source links identify reviewed procedures. Check the runtime, input and revision listed by the route before using a retained check as evidence. Record a new observation separately.
 
 ## Install or refresh
 
-Use the [pinned Active Inference Skills source](https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/tree/bf2042e70430b9ec5787559c7fca26b87d3c15aa) with Python 3.14 or 3.15. Set the source and destination to your checkouts. Review the dry run before installing in a project.
+Use the [pinned Active Inference Skills source](https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/tree/472c77a40b751349e09583bae328e5879249ee55) with Python 3.14 or 3.15. Set the source and destination to your checkouts. Review the dry run before installing in a project.
 
 ```sh
 skills_source=/path/to/aii-active-inference-skills
 project=/path/to/agent-project
-test "$(git -C "$skills_source" rev-parse HEAD)" = "bf2042e70430b9ec5787559c7fca26b87d3c15aa" && \
+test "$(git -C "$skills_source" rev-parse HEAD)" = "472c77a40b751349e09583bae328e5879249ee55" && \
 PYTHONPATH="$skills_source/src" python3.14 -m aii_skills export \
   --target codex --out "$project" --repository ActiveInferenceInstitute/Step_By_Step_Active_Inference --dry-run
 ```
