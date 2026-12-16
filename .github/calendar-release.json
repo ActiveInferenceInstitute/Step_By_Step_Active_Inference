@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "repository": "ActiveInferenceInstitute/Step_By_Step_Active_Inference",
+  "tag": "v2026.12.16",
+  "mode": "snapshot",
+  "anchors": [
+    "README.md",
+    "pyproject.toml",
+    "uv.lock",
+    "CITATION.cff",
+    "docs/development/local-ci.md"
+  ],
+  "rationale": "The tutorial companion archive records the package and numerical output identities admitted with its DOI."
+}
