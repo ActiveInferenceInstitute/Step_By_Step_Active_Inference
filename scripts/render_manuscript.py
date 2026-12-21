@@ -54,6 +54,7 @@ class ManuscriptPage(HTMLParser):
         super().__init__()
         self.identifiers: set[str] = set()
         self.links: list[str] = []
+        self.anchors: list[str] = []
         self.images: set[str] = set()
         self.sources: list[str] = []
         self.feed(source.read_text(encoding="utf-8"))
@@ -63,6 +64,8 @@ class ManuscriptPage(HTMLParser):
         attrs = dict(attributes)
         if identifier := attrs.get("id"):
             self.identifiers.add(identifier)
+        if tag == "a" and attrs.get("href"):
+            self.anchors.append(attrs["href"])
         for name in ("href", "src"):
             if reference := attrs.get(name):
                 self.links.append(reference)
