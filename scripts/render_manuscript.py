@@ -54,6 +54,7 @@ class ManuscriptPage(HTMLParser):
         super().__init__()
         self.identifiers: set[str] = set()
         self.links: list[str] = []
+        self.reading_order: list[tuple[str, str]] = []
         self.images: set[str] = set()
         self.sources: list[str] = []
         self.feed(source.read_text(encoding="utf-8"))
@@ -63,6 +64,10 @@ class ManuscriptPage(HTMLParser):
         attrs = dict(attributes)
         if identifier := attrs.get("id"):
             self.identifiers.add(identifier)
+            if tag == "h1":
+                self.reading_order.append(("h1", identifier))
+        if tag == "a" and attrs.get("href"):
+            self.reading_order.append(("href", attrs["href"]))
         for name in ("href", "src"):
             if reference := attrs.get(name):
                 self.links.append(reference)
@@ -71,6 +76,7 @@ class ManuscriptPage(HTMLParser):
             if not source or not (attrs.get("alt") or "").strip():
                 raise ValueError("An HTML manuscript image lacks a source or text alternative")
             self.sources.append(source)
+            self.reading_order.append(("src", source))
             name = Path(urlsplit(source).path).name
             self.images.add(COVER if source == "assets/paper-cover.png" else name)
 
