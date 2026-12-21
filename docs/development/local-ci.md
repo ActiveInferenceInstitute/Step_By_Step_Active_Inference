@@ -10,7 +10,14 @@ From the checkout:
 scripts/local_ci.sh
 ```
 
-This syncs the locked environment and runs lint, the format check, the test suite, `step-by-step validate`, strict validation of every native model, and two independent scientific builds compared as whole trees. Use this gate for routine changes. The documentation tests check that public Markdown pages link to tracked files and directories. Manuscript chapters refer to files laid out by the renderer. The render checks both the staged and copied HTML against the bundle. The build comparison measures repeatability on the runner executing the gate. With a warm package cache it took about 10 minutes on an Apple-silicon Mac, and it ends with `Local CI passed for <commit>. Receipt: <path>`.
+This syncs the locked environment and runs lint, the format check, the test suite, `step-by-step validate`, strict validation of every native model, and two independent scientific builds compared as whole trees. Use this gate for routine changes. The build comparison measures repeatability on the runner executing the gate. With a warm package cache it took about 10 minutes on an Apple-silicon Mac, and it ends with `Local CI passed for <commit>. Receipt: <path>`.
+
+The [public link tests](../../tests/test_documentation_links.py) check relative
+links and images in checkout guides, including the manuscript README, the
+Institute sidecar, the GNN guide and the skills bundle. A local file only
+counts if Git tracks it. For example, a public guide can link to the script
+that generates a report and give the output path in code formatting.
+The chapters themselves use paths relative to the built manuscript.
 
 ### Reproduce the archived reports
 
@@ -37,7 +44,14 @@ stopped the release gate before a qualifying receipt could be written.
 [Published v1.0.0 bundle](https://github.com/ActiveInferenceInstitute/Step_By_Step_Active_Inference/releases/tag/v1.0.0)
 
 `--render` needs the witness checks to pass before building the stable and
-literal editions. It verifies each manifest against the commit and packages
+literal editions. The renderer checks both the staged HTML and the copy in
+each bundle. After verifying each manifest against the commit, the gate runs
+the [edition link tests](../../tests/rendered_edition.py). Each authored file
+link and image must appear in its chapter and in the combined HTML. The
+reading guide must link to the repository specified in the publication
+metadata. On a temporary copy the tests remove the hint-first trace, the
+Figure 5 CSV and the beliefs plate one at a time. The native validator must
+name each missing target and pass again after restoration. The gate packages
 the stable edition. [Release reproduction issue #2](https://github.com/ActiveInferenceInstitute/Step_By_Step_Active_Inference/issues/2)
 
 ## Receipts

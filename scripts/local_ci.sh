@@ -151,6 +151,7 @@ assert variables["FIGURE17_BMA_LABEL"] == label, variables["FIGURE17_BMA_LABEL"]
 render = json.loads((bundle / "render.json").read_text())
 print(f"{label}: {render['pdf_pages']} PDF pages, {len(manifest['files'])} files verified")
 PY
+    STEP_BY_STEP_EDITION="$work/$name" run pytest -q -s tests/rendered_edition.py
 }
 
 package() {
