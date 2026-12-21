@@ -3,7 +3,6 @@
 import json
 import os
 import re
-from collections import Counter
 from hashlib import sha256
 from pathlib import Path
 from runpy import run_path
@@ -22,27 +21,35 @@ SUMMARY = "../summaries/perception-figure5.csv"
 PLATE = "../figures/abstract-beliefs.png"
 
 
-def authored_links(text: str, repository: str) -> Counter:
-    links = Counter()
+def authored_links(text: str, repository: str) -> list[tuple[str, str]]:
+    links = []
     for attribute, address in markdown_links(text):
         uri = urlsplit(address)
         if unquote(address) == "{{REPOSITORY_URL}}":
-            links[attribute, repository] += 1
+            links.append((attribute, repository))
         elif not uri.scheme and not uri.netloc and uri.path:
-            links[attribute, address] += 1
+            links.append((attribute, address))
     return links
 
 
-def check_page(path: Path, expected: Counter) -> None:
+def check_page(path: Path, expected: list[tuple[str, str]]) -> None:
     page = RENDERER["ManuscriptPage"](path)
-    emitted = Counter(("href", href) for href in page.anchors)
-    emitted.update(("src", src) for src in page.sources)
-    missing = expected - emitted
-    assert not missing, f"{path.name} lost authored links: {missing}"
+    # Ignore the web theme and section navigation. Keep the sequence, including
+    # the full-size link Template adds immediately before each figure image.
+    targets = {address for _, address in expected}
+    emitted = [
+        item for item in page.destinations if item[1].startswith("../") or item[1] in targets
+    ]
+    ordered = []
+    for attribute, address in expected:
+        if attribute == "src":
+            ordered.append(("href", address))
+        ordered.append((attribute, address))
+    assert emitted == ordered, f"{path.name} changed authored links or their order"
 
 
-def check_chapters(bundle: Path, manifest: dict, repository: str) -> None:
-    web = bundle / "web"
+def expected_pages(bundle: Path, manifest: dict, settings: dict) -> dict:
+    repository = settings["publication"]["repository"]
     # Derive the roster from Git, never from the surviving files in a partial build.
     chapters = {}
     for path in sorted(tracked_paths(ROOT)):
@@ -59,16 +66,24 @@ def check_chapters(bundle: Path, manifest: dict, repository: str) -> None:
     assert ("href", SUMMARY) in chapters["10_beliefs_and_free_energy.md"]
     assert ("src", PLATE) in chapters["front_beliefs.md"]
 
-    # Count the generated downloads too. A repeated download must not mask a
-    # missing link in the combined text or in the chapter where it was written.
-    authored = sum(links.total() for links in chapters.values())
+    # Match the renderer's reading order. Repeated links in the downloads
+    # section must not stand in for links in earlier chapters.
+    authored = sum(map(len, chapters.values()))
     chapters["90_downloads.md"] = authored_links(RENDERER["artifact_index"](bundle), repository)
-    combined = Counter()
-    for name, links in chapters.items():
-        check_page(web / f"manuscript__{Path(name).stem}.html", links)
-        combined.update(links)
-    check_page(web / "index.html", combined)
-    print(f"{manifest['revision']}: verified {authored} authored links in chapters and index")
+    order = [*settings["paper"]["frontmatter"], *sorted(n for n in chapters if n[0].isdigit())]
+    assert sorted(order) == sorted(chapters)
+    pages = {f"manuscript__{Path(name).stem}.html": chapters[name] for name in order}
+    pages["index.html"] = [item for links in pages.values() for item in links]
+    print(f"{manifest['revision']}: checking {authored} authored links in chapters and index")
+    return pages
+
+
+def swap_hrefs(html: bytes, first: str, second: str) -> bytes:
+    """Swap only the first matching pair, leaving link text and files intact."""
+    before, left, rest = html.partition(f'href="{first}"'.encode())
+    between, right, after = rest.partition(f'href="{second}"'.encode())
+    assert left and right
+    return before + right + between + left + after
 
 
 def copy_linked_files(bundle: Path, probe: Path, files: dict) -> None:
@@ -115,7 +130,9 @@ def test_rendered_edition_links():
     assert render["manuscript_variables_sha256"] == files["manuscript-variables.json"]["sha256"]
     assert render["opening_images"] == list(RENDERER["OPENING"])
     assert render["opening_images"][1] == Path(PLATE).name
-    check_chapters(bundle, manifest, repository)
+    pages = expected_pages(bundle, manifest, settings)
+    for name, links in pages.items():
+        check_page(bundle / "web" / name, links)
 
     labels = set(render["numbered_elements"])
     notices = (RENDERER["license_line"](settings), f"DOI: {publication['doi']}")
@@ -128,18 +145,25 @@ def test_rendered_edition_links():
         probe = Path(temporary)
         copy_linked_files(bundle, probe, files)
         validate(probe)
-        # Native file checks skip external links. Keep the visible text and
-        # remove only the repository href, independently in each HTML page.
-        for name in ("manuscript__00_reading_guide.html", "index.html"):
+        # All the files still exist when a link vanishes or two trials trade places.
+        for name, first, second in (
+            ("manuscript__00_reading_guide.html", repository, None),
+            ("index.html", repository, None),
+            ("index.html", TRACE, SUMMARY),
+            ("manuscript__30_policy_inference.html", TRACE, "../traces/explore-seeking.jsonl"),
+        ):
             page = probe / "web" / name
             original = page.read_bytes()
-            page.write_bytes(original.replace(f'href="{repository}"'.encode(), b""))
-            expected = Counter([("href", repository)])
-            with pytest.raises(AssertionError, match="lost authored links"):
-                check_page(page, expected)
+            if second is None:
+                page.write_bytes(original.replace(f'href="{first}"'.encode(), b"", 1))
+            else:
+                page.write_bytes(swap_hrefs(original, first, second))
+            with pytest.raises(AssertionError, match="changed authored links"):
+                check_page(page, pages[name])
             page.write_bytes(original)
-            check_page(page, expected)
-            print(f"Rejected missing repository link in {name} and verified restoration")
+            check_page(page, pages[name])
+            change = "missing repository link" if second is None else "swapped destinations"
+            print(f"Rejected {change} in {name} and verified restoration")
         for link in (TRACE, SUMMARY, PLATE):
             target = (probe / "web" / link).resolve()
             target.unlink()

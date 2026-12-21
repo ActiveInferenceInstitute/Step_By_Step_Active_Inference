@@ -47,11 +47,14 @@ stopped the release gate before a qualifying receipt could be written.
 literal editions. The renderer checks both the staged HTML and the copy in
 each bundle. After verifying each manifest against the commit, the gate runs
 the [edition link tests](../../tests/rendered_edition.py). Each authored file
-link and image must appear in its chapter and in the combined HTML. The
-reading guide must link to the repository specified in the publication
-metadata. On a temporary copy the tests remove the hint-first trace, the
-Figure 5 CSV and the beliefs plate one at a time. The native validator must
-name each missing target and pass again after restoration. The gate packages
+link and image must appear in order in its chapter and in the combined
+HTML. The reading guide must link to the repository specified in the
+publication metadata. The tests swap pairs of links on temporary copies
+to catch a reader being sent to the wrong trial or table even when both
+files exist. They also check for a missing repository link in each view.
+For the hint-first trace, the Figure 5 CSV and the beliefs plate, the native
+validator must name each missing file and pass again after restoration.
+The gate packages
 the stable edition. [Release reproduction issue #2](https://github.com/ActiveInferenceInstitute/Step_By_Step_Active_Inference/issues/2)
 
 ## Receipts
