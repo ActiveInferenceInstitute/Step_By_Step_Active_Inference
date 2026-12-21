@@ -19,6 +19,7 @@ GUIDE = "00_reading_guide.md"
 TRACE = "../traces/explore-averse.jsonl"
 SUMMARY = "../summaries/perception-figure5.csv"
 PLATE = "../figures/abstract-beliefs.png"
+NOTES = "../numerical-parity.md"
 
 
 def authored_links(text: str, repository: str) -> list[tuple[str, str]]:
@@ -36,16 +37,18 @@ def check_page(path: Path, expected: list[tuple[str, str]]) -> None:
     page = RENDERER["ManuscriptPage"](path)
     # Ignore the web theme and section navigation. Keep the sequence, including
     # the full-size link Template adds immediately before each figure image.
-    targets = {address for _, address in expected}
+    targets = set(expected)
     emitted = [
-        item for item in page.destinations if item[1].startswith("../") or item[1] in targets
+        item
+        for item in page.reading_order
+        if item[0] == "h1" or item[1].startswith("../") or item in targets
     ]
     ordered = []
     for attribute, address in expected:
         if attribute == "src":
             ordered.append(("href", address))
         ordered.append((attribute, address))
-    assert emitted == ordered, f"{path.name} changed authored links or their order"
+    assert emitted == ordered, f"{path.name} changed authored links or their chapter placement"
 
 
 def expected_pages(bundle: Path, manifest: dict, settings: dict) -> dict:
@@ -65,16 +68,32 @@ def expected_pages(bundle: Path, manifest: dict, settings: dict) -> dict:
     assert ("href", TRACE) in chapters[GUIDE]
     assert ("href", SUMMARY) in chapters["10_beliefs_and_free_energy.md"]
     assert ("src", PLATE) in chapters["front_beliefs.md"]
+    assert ("href", NOTES) in chapters["87_software_reproducibility.md"]
 
-    # Match the renderer's reading order. Repeated links in the downloads
-    # section must not stand in for links in earlier chapters.
     authored = sum(map(len, chapters.values()))
+    print(f"{manifest['revision']}: checking {authored} authored links in chapters and index")
+    return book_pages(bundle, chapters, settings)
+
+
+def book_pages(bundle: Path, chapters: dict, settings: dict) -> dict:
+    # Keep chapter boundaries even when a chapter has no links. Otherwise a
+    # link moved into Downloads can leave the combined link order unchanged.
+    repository = settings["publication"]["repository"]
+    chapters = chapters.copy()
+    chapters["00_graphical_abstract.md"] = authored_links(
+        RENDERER["cover_markdown"](settings), repository
+    )
     chapters["90_downloads.md"] = authored_links(RENDERER["artifact_index"](bundle), repository)
     order = [*settings["paper"]["frontmatter"], *sorted(n for n in chapters if n[0].isdigit())]
     assert sorted(order) == sorted(chapters)
-    pages = {f"manuscript__{Path(name).stem}.html": chapters[name] for name in order}
+    pages = {}
+    for name in order:
+        path = bundle / "web" / f"manuscript__{Path(name).stem}.html"
+        page = RENDERER["ManuscriptPage"](path)
+        (heading,) = [item for item in page.reading_order if item[0] == "h1"]
+        pages[path.name] = [heading, *chapters[name]]
+    assert len({items[0] for items in pages.values()}) == len(pages)
     pages["index.html"] = [item for links in pages.values() for item in links]
-    print(f"{manifest['revision']}: checking {authored} authored links in chapters and index")
     return pages
 
 
@@ -84,6 +103,15 @@ def swap_hrefs(html: bytes, first: str, second: str) -> bytes:
     between, right, after = rest.partition(f'href="{second}"'.encode())
     assert left and right
     return before + right + between + left + after
+
+
+def move_notes_to_downloads(html: bytes) -> bytes:
+    """Move the last appendix link across the heading without changing link order."""
+    body, marker, downloads = html.partition(b'id="downloads"')
+    before, href, after = body.rpartition(f'href="{NOTES}"'.encode())
+    title, end, rest = downloads.partition(b"</h1>")
+    assert marker and href and end
+    return before + after + marker + title + end + b"<a " + href + b">Notes</a>" + rest
 
 
 def copy_linked_files(bundle: Path, probe: Path, files: dict) -> None:
@@ -145,25 +173,31 @@ def test_rendered_edition_links():
         probe = Path(temporary)
         copy_linked_files(bundle, probe, files)
         validate(probe)
-        # All the files still exist when a link vanishes or two trials trade places.
-        for name, first, second in (
-            ("manuscript__00_reading_guide.html", repository, None),
-            ("index.html", repository, None),
-            ("index.html", TRACE, SUMMARY),
-            ("manuscript__30_policy_inference.html", TRACE, "../traces/explore-seeking.jsonl"),
-        ):
+
+        def reject_change(name, change, mutate):
             page = probe / "web" / name
             original = page.read_bytes()
-            if second is None:
-                page.write_bytes(original.replace(f'href="{first}"'.encode(), b"", 1))
-            else:
-                page.write_bytes(swap_hrefs(original, first, second))
+            page.write_bytes(mutate(original))
             with pytest.raises(AssertionError, match="changed authored links"):
                 check_page(page, pages[name])
             page.write_bytes(original)
             check_page(page, pages[name])
-            change = "missing repository link" if second is None else "swapped destinations"
             print(f"Rejected {change} in {name} and verified restoration")
+
+        def without_repository(html):
+            return html.replace(f'href="{repository}"'.encode(), b"", 1)
+
+        for name in ("manuscript__00_reading_guide.html", "index.html"):
+            reject_change(name, "missing repository link", without_repository)
+        reject_change(
+            "index.html", "swapped trace and CSV", lambda html: swap_hrefs(html, TRACE, SUMMARY)
+        )
+        reject_change(
+            "manuscript__30_policy_inference.html",
+            "swapped trials",
+            lambda html: swap_hrefs(html, TRACE, "../traces/explore-seeking.jsonl"),
+        )
+        reject_change("index.html", "misplaced appendix link", move_notes_to_downloads)
         for link in (TRACE, SUMMARY, PLATE):
             target = (probe / "web" / link).resolve()
             target.unlink()
