@@ -12,7 +12,7 @@
 | Steward | Active Inference Institute |
 | Default branch | `main` |
 | Current release | 1.0.0 |
-| License | `GPL-2.0` |
+| License | `GPL-2.0-or-later` |
 | Citation | Step-by-Step Active Inference - A modular course in Generalized Notation Notation (1.0.0). |
 
 ## Federation
