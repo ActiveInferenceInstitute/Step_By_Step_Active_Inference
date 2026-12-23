@@ -6,7 +6,9 @@ from hashlib import file_digest
 from pathlib import Path
 from shutil import copyfile
 
-ROOT = Path(__file__).resolve().parents[2]
+from ._root import repository_root
+
+ROOT = repository_root()
 REPORT = "spm-parity.json"
 TAPES = "spm-uniforms.json"
 FIGURE17_REPORT = "spm-figure17.json"

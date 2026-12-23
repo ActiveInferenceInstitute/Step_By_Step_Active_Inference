@@ -22,6 +22,7 @@ from tempfile import TemporaryDirectory
 import matplotlib
 import numpy as np
 
+from ._root import repository_root
 from .appendix import DYNAMIC, STATIC, run_appendix
 from .curriculum import MANUSCRIPT_SOURCE, load_curriculum
 from .gnn_models import MODELS, load_model
@@ -31,7 +32,7 @@ from .reference import COMPANION_REVISION, bundle_spm_evidence, figure17_inputs
 from .supplement import SUPPLEMENT
 from .tables import table_rows
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = repository_root()
 FIGURES = tuple(f"{i:02}" for i in range(1, 18)) + ("a1",)
 TABLES = ("01", "02", "03", "a1", "a2", "a3")
 LOG = logging.getLogger(__name__)
