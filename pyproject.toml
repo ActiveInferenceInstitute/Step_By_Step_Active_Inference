@@ -11,7 +11,9 @@ license = "GPL-2.0-or-later"
 license-files = ["LICENSE", "LICENSE-CONTENT"]
 requires-python = ">=3.14,<3.15"
 dependencies = [
-    "generalized-notation-notation",
+    # Direct reference so the wheel metadata carries the pin; tool.uv.sources keeps
+    # the same revision for the locked source checkout.
+    "generalized-notation-notation @ git+https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation.git@574a43ed25670d52e1e6c0a8418ab25cb2f47041",
     "matplotlib>=3.10",
     "numpy>=2.2",
     "scipy>=1.16",
@@ -55,6 +57,16 @@ spec_files = [
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/step_by_step"]
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+# The CLI reads these trees relative to the package root; ship them in the wheel so
+# validate, list, lesson and run work from an installed distribution.
+[tool.hatch.build.targets.wheel.force-include]
+"catalog" = "step_by_step/_data/catalog"
+"models" = "step_by_step/_data/models"
+"docs/manuscript" = "step_by_step/_data/docs/manuscript"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -23,7 +23,7 @@ Institute repositories without touching this project's own content. The schema i
 | Category | `education` |
 | Status | `active` |
 | Maturity | `released` |
-| License | `GPL-2.0` |
+| License | `GPL-2.0-or-later` |
 | Default branch | `main` |
 | Homepage | — |
 | Tags | `active-inference`, `education`, `gnn`, `course`, `python` |
