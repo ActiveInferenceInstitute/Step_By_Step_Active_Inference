@@ -12,7 +12,9 @@ from gnn.extract.pomdp_extractor import extract_pomdp_from_file
 from gnn.extract.pomdp_state import GNNExtractionError
 from scipy.special import softmax
 
-MODELS = Path(__file__).resolve().parents[2] / "models"
+from ._root import repository_root
+
+MODELS = repository_root() / "models"
 
 
 @cache
