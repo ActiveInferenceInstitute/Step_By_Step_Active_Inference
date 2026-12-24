@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from step_by_step.cli import _parser
+from step_by_step.cli import _parser, main
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = (
@@ -121,11 +121,49 @@ def test_every_gnn_citation_names_the_locked_revision():
 
 
 def test_the_readme_shows_the_line_validate_prints(capsys):
-    from step_by_step.cli import main
-
     assert main(["validate"]) == 0
     printed = capsys.readouterr().out.strip()
     assert f"```text\n{printed}\n```" in (ROOT / "README.md").read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize(
+    "baseline_command",
+    [("lesson", "foundations"), ("run", "--scenario", "perception")],
+    ids=["readme", "appendix-g"],
+)
+def test_shaded_disc_recovers_prior_from_documented_runs(baseline_command, tmp_path):
+    source = ROOT / "models/perception.md"
+    original = source.read_bytes()
+    edited = tmp_path / "disc.md"
+    edited.write_bytes(original.replace(b"ObservedOutcomes={(0)}", b"ObservedOutcomes={(1)}"))
+    baseline, alternate = (str(tmp_path / name) for name in ("baseline", "alternate"))
+
+    assert main([*baseline_command, "--output", baseline]) == 0
+    assert (
+        main(["run", "--scenario", "perception", "--model", str(edited), "--output", alternate])
+        == 0
+    )
+    assert main(["compare", baseline, alternate]) == 0
+    assert source.read_bytes() == original
+
+    def trace(directory):
+        records = (Path(directory) / "traces/perception.jsonl").read_text(encoding="utf-8")
+        return {row["state"]: row for row in map(json.loads, records.splitlines())}
+
+    first, second = trace(baseline), trace(alternate)
+    for state, prior, joint in (
+        ("concave", 0.45, (0.405, 0.045)),
+        ("convex", 0.55, (0.055, 0.495)),
+    ):
+        left, right = first[state], second[state]
+        evidence = (left["evidence"], right["evidence"])
+        assert evidence == pytest.approx((0.46, 0.54), rel=0, abs=1e-14)
+        assert (left["prior"], right["prior"]) == pytest.approx((prior, prior), rel=0, abs=1e-14)
+        weighted = (evidence[0] * left["posterior"], evidence[1] * right["posterior"])
+        assert weighted == pytest.approx(joint, rel=0, abs=1e-14)
+        assert sum(weighted) == pytest.approx(prior, rel=0, abs=1e-14)
+        unweighted = (left["posterior"] + right["posterior"]) / 2
+        assert abs(unweighted - prior) > 0.03
 
 
 def test_license_files_and_metadata_agree():
