@@ -31,7 +31,7 @@
 | Repository | Relation | Note |
 | --- | --- | --- |
 | `ActiveInferenceInstitute/InstituteOS` | `referenced-by` | Federated via the InstituteOS .aii manifest. |
-| `ActiveInferenceInstitute/Generalized_Notation_Notation` | `depends-on` | Pins GNN v6.0.0 at 574a43ed through the uv git source recorded in uv.lock. |
+| `ActiveInferenceInstitute/Generalized_Notation_Notation` | `depends-on` | Pins GNN v6.0.0 at fe5f9cc0 through the uv git source recorded in uv.lock. |
 
 ## Key artifacts
 
