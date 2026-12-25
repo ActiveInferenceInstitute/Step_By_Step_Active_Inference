@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 
 from step_by_step.cli import main
-from step_by_step.compare import compare_runs
+from step_by_step.compare import _recorded_model, _same, compare_runs
 
 MODELS = Path(__file__).resolve().parents[1] / "models"
 
@@ -35,6 +35,171 @@ def disc_runs(tmp_path_factory):
         == 0
     )
     return root / "baseline", root / "run"
+
+
+def test_recorded_model_paths_must_stay_in_the_run(tmp_path):
+    run = tmp_path / "run"
+    (run / "models").mkdir(parents=True)
+    model = run / "models" / "perception.md"
+    model.write_text("model\n", encoding="utf-8")
+    assert _recorded_model(run, "models/perception.md").read_text(encoding="utf-8") == "model\n"
+
+    outside = tmp_path / "outside.md"
+    outside.write_text("outside secret\n", encoding="utf-8")
+    (run / "models" / "escape.md").symlink_to(outside)
+    for escaped in ("../../etc/passwd", "/etc/passwd", "..\\..\\x", "models/../../x"):
+        with pytest.raises(ValueError, match="Invalid recorded model path"):
+            _recorded_model(run, escaped)
+    with pytest.raises(ValueError, match="Invalid recorded model path"):
+        _recorded_model(run, "models/escape.md")
+
+
+def test_same_handles_oversized_integers_and_nonfinite_values():
+    huge = 10**400
+    assert _same(huge, huge)
+    assert not _same(huge, huge + 1)
+    assert _same(str(huge), str(huge))
+    assert not _same(str(huge), str(huge + 1))
+    assert not _same(huge, float("inf"))
+    assert _same(float("inf"), float("inf"))
+    assert not _same(float("inf"), float("-inf"))
+    assert not _same(float("inf"), 1.0)
+    assert _same(float("nan"), float("nan"))
+    assert not _same(float("nan"), 0.0)
+    assert not _same(float("nan"), float("inf"))
+
+
+def test_compare_rejects_symlinked_scenario_records_and_models(tmp_path):
+    outside_record = tmp_path / "outside.json"
+    outside_record.write_text(json.dumps({"title": "outside", "models": {}}), encoding="utf-8")
+    linked = tmp_path / "linked"
+    (linked / "scenarios").mkdir(parents=True)
+    (linked / "scenarios" / "perception.json").symlink_to(outside_record)
+    with pytest.raises(ValueError, match="Invalid scenario record path"):
+        compare_runs(linked, linked)
+
+    secret = tmp_path / "secret.md"
+    secret.write_text("outside secret\n", encoding="utf-8")
+    baseline, edited = tmp_path / "baseline", tmp_path / "edited"
+    for run, digest in ((baseline, "before"), (edited, "after")):
+        (run / "scenarios").mkdir(parents=True)
+        (run / "models").mkdir()
+        (run / "scenarios" / "perception.json").write_text(
+            json.dumps({"title": "perception", "models": {"models/perception.md": digest}}),
+            encoding="utf-8",
+        )
+        (run / "models" / "perception.md").write_text("model\n", encoding="utf-8")
+    (edited / "models" / "perception.md").unlink()
+    (edited / "models" / "perception.md").symlink_to(secret)
+    with pytest.raises(ValueError, match="Invalid recorded model path"):
+        compare_runs(baseline, edited)
+
+
+def test_compare_rejects_symlinked_fit_summaries(tmp_path):
+    secret = tmp_path / "outside-fits.json"
+    secret.write_text(
+        json.dumps({"example": {"fitted_parameters": ["outside secret"], "estimates": {}}}),
+        encoding="utf-8",
+    )
+    baseline, edited = tmp_path / "baseline", tmp_path / "edited"
+    for run in (baseline, edited):
+        run.mkdir()
+        (run / "fits.json").symlink_to(secret)
+    with pytest.raises(ValueError, match="Invalid fit summary path") as error:
+        compare_runs(baseline, edited)
+    assert "outside secret" not in str(error.value)
+
+
+@pytest.mark.parametrize(
+    ("relative", "kind"),
+    [("summaries/perception.csv", "summary"), ("traces/perception.jsonl", "trace")],
+)
+def test_compare_rejects_symlinked_summary_and_trace_files(tmp_path, relative, kind):
+    secret = tmp_path / "outside-secret"
+    secret.write_text("outside secret\n", encoding="utf-8")
+    baseline, edited = tmp_path / "baseline", tmp_path / "edited"
+    for run, digest in ((baseline, "before"), (edited, "after")):
+        (run / "scenarios").mkdir(parents=True)
+        (run / "models").mkdir()
+        (run / "scenarios" / "perception.json").write_text(
+            json.dumps({"title": "perception", "models": {"models/perception.md": digest}}),
+            encoding="utf-8",
+        )
+        (run / "models" / "perception.md").write_text("model\n", encoding="utf-8")
+    link = edited / relative
+    link.parent.mkdir()
+    link.symlink_to(secret)
+    with pytest.raises(ValueError, match=f"Invalid {kind} path") as error:
+        compare_runs(baseline, edited)
+    assert "outside secret" not in str(error.value)
+
+
+@pytest.mark.parametrize(
+    "edited_record",
+    [
+        pytest.param({"title": "perception"}, id="models-missing"),
+        pytest.param(
+            {"title": "perception", "models": ["models/perception.md"]},
+            id="models-not-mapping",
+        ),
+        pytest.param([], id="record-not-object"),
+    ],
+)
+def test_compare_reports_malformed_scenario_models_cleanly(tmp_path, caplog, edited_record):
+    baseline, edited = tmp_path / "baseline", tmp_path / "edited"
+    baseline_record = {
+        "title": "perception",
+        "models": {"models/perception.md": "before"},
+    }
+    for run, record in ((baseline, baseline_record), (edited, edited_record)):
+        (run / "scenarios").mkdir(parents=True)
+        (run / "scenarios" / "perception.json").write_text(json.dumps(record), encoding="utf-8")
+    caplog.clear()
+    assert main(["compare", str(baseline), str(edited)]) == 1
+    assert "does not record a models mapping" in caplog.text
+
+
+def test_compare_preserves_changed_model_lines_starting_with_diff_markers(tmp_path):
+    baseline, edited = tmp_path / "baseline", tmp_path / "edited"
+    for run, digest, text in (
+        (baseline, "before", "keep\n-- removed model note\nshared\n"),
+        (edited, "after", "keep\nshared\n++ added model note\n"),
+    ):
+        (run / "scenarios").mkdir(parents=True)
+        (run / "models").mkdir()
+        (run / "scenarios" / "perception.json").write_text(
+            json.dumps({"title": "perception", "models": {"models/perception.md": digest}}),
+            encoding="utf-8",
+        )
+        (run / "models" / "perception.md").write_text(text, encoding="utf-8")
+    report = compare_runs(baseline, edited)
+    assert "    --- removed model note" in report
+    assert "    +++ added model note" in report
+
+
+def test_compare_handles_oversized_integers_and_nonfinite_summary_values(tmp_path):
+    huge = 10**400
+    baseline, edited = tmp_path / "baseline", tmp_path / "edited"
+    for run, posterior, score, other in (
+        (baseline, huge, "Infinity", "NaN"),
+        (edited, huge + 1, "-Infinity", "0.5"),
+    ):
+        (run / "scenarios").mkdir(parents=True)
+        (run / "scenarios" / "perception.json").write_text(
+            json.dumps({"title": "perception", "models": {}}),
+            encoding="utf-8",
+        )
+        (run / "summaries").mkdir()
+        (run / "summaries" / "perception.csv").write_text(
+            "state,posterior,same_huge,score,other\n"
+            f"concave,{posterior},{huge},{score},{other}\n",
+            encoding="utf-8",
+        )
+    report = "\n".join(compare_runs(baseline, edited))
+    assert f"posterior {huge} -> {huge + 1}" in report
+    assert "same_huge" not in report
+    assert "score inf -> -inf" in report
+    assert "other nan -> 0.5" in report
 
 
 def test_compare_names_the_edited_line_and_the_cells_it_moved(disc_runs, capsys):

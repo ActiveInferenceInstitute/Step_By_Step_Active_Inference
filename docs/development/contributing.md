@@ -24,7 +24,7 @@ uv run --locked pytest -q
 uv run --locked step-by-step validate
 ```
 
-Commit, then run `scripts/local_ci.sh` before you share the change. It checks the committed revision, so it refuses a checkout with uncommitted changes. The [local CI guide](local-ci.md) covers the release options.
+Hosted GitHub Actions runs the default gate on pushes and pull requests to `main`. Commit, then run `scripts/local_ci.sh` before you share the change; it checks the committed revision, so it refuses a checkout with uncommitted changes. The [local CI guide](local-ci.md) covers the hosted boundary and release options.
 
 A change to prose, figures or packaging must leave the numerical outputs alone. The reference comparisons in `catalog/` are compared byte for byte, and two scientific builds of one commit must be identical. If a change is meant to alter a number, say so in the commit message and explain which comparison moved.
 

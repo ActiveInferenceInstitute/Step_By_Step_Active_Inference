@@ -22,7 +22,7 @@ from tempfile import TemporaryDirectory
 import matplotlib
 import numpy as np
 
-from ._root import repository_root
+from ._root import repository_root, source_checkout
 from .appendix import DYNAMIC, STATIC, run_appendix
 from .curriculum import MANUSCRIPT_SOURCE, load_curriculum
 from .gnn_models import MODELS, load_model
@@ -131,35 +131,79 @@ def _hash(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def _source_files():
-    files = [
-        ROOT / name
-        for name in (
-            "pyproject.toml",
-            "uv.lock",
-            ".python-version",
-            "README.md",
-            "CITATION.cff",
-            *LICENSES,
+_SOURCE_TOP_LEVEL = (
+    "pyproject.toml",
+    "uv.lock",
+    ".python-version",
+    "README.md",
+    "CITATION.cff",
+    ".gitignore",
+    "AGENTS.md",
+    *LICENSES,
+)
+_SOURCE_TREES = (
+    "catalog",
+    "docs",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    ".github",
+    "skills",
+    ".aii",
+)
+
+
+def _tracked_files():
+    """List the checkout's Git-tracked files, or None when Git is unavailable."""
+    try:
+        result = subprocess.run(
+            ["git", "ls-files", "-z"],
+            cwd=ROOT,
+            stdin=subprocess.DEVNULL,
+            capture_output=True,
+            text=True,
+            check=True,
+            timeout=30,
         )
+    except OSError, subprocess.SubprocessError:
+        return None
+    return [
+        ROOT / name for name in result.stdout.split("\0") if name and (ROOT / name).is_file()
     ]
-    for folder in (
-        "catalog",
-        "docs",
-        "models",
-        "scripts",
-        "src",
-        "tests",
-    ):
-        files.extend(
+
+
+def _checkout_roots():
+    files = [ROOT / name for name in _SOURCE_TOP_LEVEL if (ROOT / name).is_file()]
+    for folder in _SOURCE_TREES:
+        directory = ROOT / folder
+        if directory.is_dir():
+            files.extend(
+                path
+                for path in directory.rglob("*")
+                if path.is_file() and "__pycache__" not in path.parts and path.name != ".DS_Store"
+            )
+    return files
+
+
+def _source_files():
+    """Bind the source tree, or the packaged data tree when running from a wheel."""
+    if source_checkout():
+        files = _tracked_files()
+        if files is None:
+            files = _checkout_roots()
+    else:
+        files = [
             path
-            for path in (ROOT / folder).rglob("*")
+            for path in ROOT.rglob("*")
             if path.is_file() and "__pycache__" not in path.parts and path.name != ".DS_Store"
-        )
+        ]
     return {path.relative_to(ROOT).as_posix(): _hash(path) for path in sorted(files)}
 
 
 def _revision():
+    if not source_checkout():
+        return None
     try:
         result = subprocess.run(
             ["git", "rev-parse", "--verify", "HEAD"],
@@ -181,6 +225,8 @@ def _source_clean(output=None):
     A bundle staged inside the checkout is the result being described, so its own
     scratch directory does not count as an uncommitted change.
     """
+    if not source_checkout():
+        return None
     command = ["git", "status", "--porcelain", "--untracked-files=all"]
     if output is not None:
         scratch = output.resolve().parent
@@ -671,7 +717,9 @@ def _parser():
     lesson.add_argument(
         "--output", type=Path, help="write the lesson's scenario outputs into a new directory"
     )
-    full = subparsers.add_parser("build", help="build the complete companion bundle")
+    full = subparsers.add_parser(
+        "build", help="build the complete companion bundle from a source checkout"
+    )
     full.add_argument("--output", type=Path, required=True, help="new directory for the bundle")
     full.add_argument("--scientific-only", action="store_true", help="skip manuscript rendering")
     full.add_argument(
@@ -931,6 +979,12 @@ def _cmd_fit(options):
 
 
 def _cmd_build(options):
+    if not source_checkout():
+        raise ValueError(
+            "`step-by-step build` requires a source checkout: the installed wheel ships the "
+            "catalogs, models and manuscript text for validate, list, lesson and run, but not "
+            "the renderer, reproducibility notes or license files. Run the build from a clone."
+        )
     scenarios, coverage = _definitions()
     with _output_directory(options.output) as output:
         _build(

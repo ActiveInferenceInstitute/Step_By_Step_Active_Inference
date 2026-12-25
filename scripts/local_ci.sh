@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Run every check for one exact, clean commit on this machine and write a receipt.
-# The project has no hosted CI; this script is the continuous-integration gate.
+# Hosted CI invokes the default form of this script; this is the continuous-integration gate.
 set -euo pipefail
 
 usage() {

@@ -5,11 +5,14 @@ Guidance for agents and contributors. Start with the [README](README.md) and the
 
 ## Gate
 
-There is no hosted CI. The merge and release gate is
-[`scripts/local_ci.sh`](scripts/local_ci.sh), run on a committed, clean
-checkout; it refuses uncommitted changes and writes a receipt naming the commit.
-See the [local CI guide](docs/development/local-ci.md) for `--witnesses` and
-`--render`. For a quick loop before committing, use the commands under
+The merge and release gate is [`scripts/local_ci.sh`](scripts/local_ci.sh), run
+on a committed, clean checkout; it refuses uncommitted changes and writes a
+receipt naming the commit. Hosted GitHub Actions
+(`.github/workflows/ci.yml`) invokes the same script on pushes and pull requests
+to `main` for the default arms; the release-only `--witnesses` and `--render`
+arms remain local because they need the archived witness directory and pinned
+renderer tools. See the [local CI guide](docs/development/local-ci.md) for those
+options. For a quick loop before committing, use the commands under
 "Check a change" in the contributing guide.
 
 ## Invariants

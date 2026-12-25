@@ -1,6 +1,8 @@
 # Local continuous integration
 
-The project has no hosted CI. `scripts/local_ci.sh` is the gate for every change and every release. It checks the committed `HEAD` of a clean checkout and refuses to run with uncommitted changes, so a result always names one exact commit.
+`scripts/local_ci.sh` is the gate for every change and every release. It checks the committed `HEAD` of a clean checkout and refuses to run with uncommitted changes, so a result always names one exact commit. Hosted GitHub Actions (`.github/workflows/ci.yml`) invokes the same script on pushes and pull requests to `main` on Python 3.14 and uv 0.13.6.
+
+The hosted job runs the default arms only. `--witnesses` needs the archived Octave/SPM witness directory and `--render` needs `TEMPLATE_ROOT` plus XeLaTeX and Pandoc, so those release arms remain explicit local prerequisites. No Julia, Octave, SPM or TeX toolchain is required for the hosted default gate or the scientific checks. The hosted suite still validates the bounded parts of the parity evidence on every push and pull request: the schemas, revisions, seeds, witness names, and hashes of the four `catalog/spm-*.json` reports, including the recorded hash of `spm-figure17-inputs.json`, without needing the private witness archive.
 
 ## Run the checks
 

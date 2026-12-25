@@ -77,7 +77,7 @@ The checks come in two layers. `gnn validate --strict` checks that the required 
 | Seed, model override, or inference profile | `scenarios/<id>.json` records the seed, model hashes, and applicable replay or inference settings. Its `random_source` is `archived-reference-draws` when the run replays draws captured from the reference run, `seeded-generator` when the seed drives a fresh history, and `none` for a calculation that ignores the seed. |
 | A belief update or an observed action | `traces/<id>.jsonl` is the detailed record. Begin in `summaries/<id>.csv` to choose a trial or participant. |
 | Figure image or auditory projection | The manuscript’s download index links every SVG. A full build writes `figures/` with PNG copies and `tables/`. An auditory run writes `auditory-projections/` with synchronized samples for the waveform displays. |
-| Build and verification evidence | `artifacts.json` records the source revision, runtime, and file hashes. `render.json` records the PDF and HTML cross-reference checks. See the [numerical parity notes](docs/reproducibility/numerical-parity.md) for the SPM evidence. |
+| Build and verification evidence | `artifacts.json` records the source revision, runtime, and file hashes. In a checkout `source_sha256` binds the full Git-tracked source tree; an installed wheel instead binds its packaged data tree. `render.json` records the PDF and HTML cross-reference checks. See the [numerical parity notes](docs/reproducibility/numerical-parity.md) for the SPM evidence. |
 
 ## Fit choices from a task history
 
@@ -117,7 +117,7 @@ The default `stable` mode uses a factorized log-determinant calculation for mode
 
 ## Build the manuscript
 
-A scientific build runs the scenarios and regenerates the figures, tables, and traces. For the PDF and HTML, install XeLaTeX, TeX Gyre OpenType and math fonts, BibTeX, Poppler, and compatible Pandoc and pandoc-crossref binaries. The tested versions are Pandoc 3.14 and pandoc-crossref 0.3.26. The [local CI guide](docs/development/local-ci.md#install-the-rendering-tools) gives installation commands for macOS and Linux.
+A scientific build runs the scenarios and regenerates the figures, tables, and traces. `build` requires a source checkout: the wheel ships the catalogs, models, and manuscript chapters for `validate`, `list`, `lesson`, and `run`, but not the renderer, reproducibility notes, or license files, and it refuses to build. For the PDF and HTML, install XeLaTeX, TeX Gyre OpenType and math fonts, BibTeX, Poppler, and compatible Pandoc and pandoc-crossref binaries. The tested versions are Pandoc 3.14 and pandoc-crossref 0.3.26. The [local CI guide](docs/development/local-ci.md#install-the-rendering-tools) gives installation commands for macOS and Linux.
 
 ```sh
 uv run --locked step-by-step build --scientific-only --output output/science
@@ -139,7 +139,7 @@ Add `--bma-mode literal` and choose a fresh output directory to render the liter
 
 ## Verify and share a release
 
-The project uses local CI only; there is no hosted workflow. Commit your changes, then run the [local CI script](docs/development/local-ci.md) from the checkout. Without options it runs lint, the format check, the tests, validation, strict model checks, and two independent scientific builds compared as whole trees.
+Hosted GitHub Actions runs the same [local CI script](docs/development/local-ci.md) on pushes and pull requests to `main` for the default checks; the release-only witness and render arms remain local. Commit your changes, then run the local CI script from the checkout. Without options it runs lint, the format check, the tests, validation, strict model checks, and two independent scientific builds compared as whole trees.
 
 ```sh
 scripts/local_ci.sh
