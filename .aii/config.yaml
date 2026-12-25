@@ -19,7 +19,7 @@ ecosystem:
     note: Federated via the InstituteOS .aii manifest.
   - repo: ActiveInferenceInstitute/Generalized_Notation_Notation
     relation: depends-on
-    note: Pins GNN v6.0.0 at 574a43ed through the uv git source recorded in uv.lock.
+    note: Pins GNN v6.0.0 at fe5f9cc0 through the uv git source recorded in uv.lock.
   links:
     github: https://github.com/ActiveInferenceInstitute/Step_By_Step_Active_Inference
     doi: https://doi.org/10.5281/zenodo.24664985

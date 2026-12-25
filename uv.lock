@@ -571,7 +571,7 @@ wheels = [
 [[package]]
 name = "generalized-notation-notation"
 version = "6.0.0"
-source = { git = "https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation.git?rev=574a43ed25670d52e1e6c0a8418ab25cb2f47041#574a43ed25670d52e1e6c0a8418ab25cb2f47041" }
+source = { git = "https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation.git?rev=fe5f9cc0d717e71e3855e0029843da4cc98ef3d4#fe5f9cc0d717e71e3855e0029843da4cc98ef3d4" }
 dependencies = [
     { name = "aiohttp" },
     { name = "defusedxml" },
@@ -2045,7 +2045,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "generalized-notation-notation", git = "https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation.git?rev=574a43ed25670d52e1e6c0a8418ab25cb2f47041" },
+    { name = "generalized-notation-notation", git = "https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation.git?rev=fe5f9cc0d717e71e3855e0029843da4cc98ef3d4" },
     { name = "matplotlib", specifier = ">=3.10" },
     { name = "numpy", specifier = ">=2.2" },
     { name = "scipy", specifier = ">=1.16" },

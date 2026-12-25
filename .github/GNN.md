@@ -2,7 +2,7 @@
 
 [Step by Step Active Inference](../docs/README.md) uses the GNN parser and extractor to check the course models and supply their state-space arrays to the runnable scenarios.
 
-The dependency source in [`pyproject.toml`](../pyproject.toml) pins [GNN v6.0.0](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/releases/tag/v6.0.0) at [`574a43ed25670d52e1e6c0a8418ab25cb2f47041`](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/tree/574a43ed25670d52e1e6c0a8418ab25cb2f47041). [`uv.lock`](../uv.lock) records that revision. The 17 authored model files live under [`models/`](../models/).
+The dependency source in [`pyproject.toml`](../pyproject.toml) pins [GNN v6.0.0](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/releases/tag/v6.0.0) at [`fe5f9cc0d717e71e3855e0029843da4cc98ef3d4`](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/tree/fe5f9cc0d717e71e3855e0029843da4cc98ef3d4). [`uv.lock`](../uv.lock) records that revision. The 17 authored model files live under [`models/`](../models/).
 
 From a clean, committed checkout, run the repository's [local CI gate](../docs/development/local-ci.md#run-the-checks).
 

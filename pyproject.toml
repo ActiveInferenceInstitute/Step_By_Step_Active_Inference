@@ -13,7 +13,7 @@ requires-python = ">=3.14,<3.15"
 dependencies = [
     # Direct reference so the wheel metadata carries the pin; tool.uv.sources keeps
     # the same revision for the locked source checkout.
-    "generalized-notation-notation @ git+https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation.git@574a43ed25670d52e1e6c0a8418ab25cb2f47041",
+    "generalized-notation-notation @ git+https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation.git@fe5f9cc0d717e71e3855e0029843da4cc98ef3d4",
     "matplotlib>=3.10",
     "numpy>=2.2",
     "scipy>=1.16",
@@ -26,7 +26,7 @@ step-by-step = "step_by_step.cli:main"
 dev = ["markdown-it-py>=4.3", "pytest>=8.4", "ruff>=0.13"]
 
 [tool.uv.sources]
-generalized-notation-notation = { git = "https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation.git", rev = "574a43ed25670d52e1e6c0a8418ab25cb2f47041" }
+generalized-notation-notation = { git = "https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation.git", rev = "fe5f9cc0d717e71e3855e0029843da4cc98ef3d4" }
 
 [tool.uv]
 required-environments = [
