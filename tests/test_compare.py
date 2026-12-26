@@ -191,8 +191,7 @@ def test_compare_handles_oversized_integers_and_nonfinite_summary_values(tmp_pat
         )
         (run / "summaries").mkdir()
         (run / "summaries" / "perception.csv").write_text(
-            "state,posterior,same_huge,score,other\n"
-            f"concave,{posterior},{huge},{score},{other}\n",
+            f"state,posterior,same_huge,score,other\nconcave,{posterior},{huge},{score},{other}\n",
             encoding="utf-8",
         )
     report = "\n".join(compare_runs(baseline, edited))

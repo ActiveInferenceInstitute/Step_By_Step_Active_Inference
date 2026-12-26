@@ -168,9 +168,7 @@ def _tracked_files():
         )
     except OSError, subprocess.SubprocessError:
         return None
-    return [
-        ROOT / name for name in result.stdout.split("\0") if name and (ROOT / name).is_file()
-    ]
+    return [ROOT / name for name in result.stdout.split("\0") if name and (ROOT / name).is_file()]
 
 
 def _checkout_roots():
