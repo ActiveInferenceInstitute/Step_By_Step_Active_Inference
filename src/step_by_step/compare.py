@@ -133,8 +133,11 @@ def _recorded_model(run, relative):
 
 def _model_changes(baseline, edited, before, after):
     for run, record in ((baseline, before), (edited, after)):
-        if not isinstance(record, dict) or not isinstance(record.get("models"), dict):
-            raise ValueError(f"The run at {run} does not record a models mapping")
+        match record:
+            case {"models": dict()}:
+                continue
+            case _:
+                raise ValueError(f"The run at {run} does not record a models mapping")
     lines = []
     for relative in sorted(set(before["models"]) | set(after["models"])):
         if before["models"].get(relative) == after["models"].get(relative):

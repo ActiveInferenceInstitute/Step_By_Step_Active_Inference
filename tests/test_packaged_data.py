@@ -69,6 +69,7 @@ def test_built_wheel_runs_validate_list_lesson_and_run_outside_the_checkout(tmp_
     def cli(*arguments):
         return subprocess.run(
             [str(executable), *arguments],
+            check=False,
             cwd=outside,
             capture_output=True,
             text=True,
