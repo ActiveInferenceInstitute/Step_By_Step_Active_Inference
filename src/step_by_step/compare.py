@@ -4,18 +4,70 @@ import csv
 import json
 import math
 from difflib import unified_diff
-from pathlib import Path
+from pathlib import Path, PurePosixPath
+
+
+def _not_a_run(run, role):
+    return (
+        f"The {role} is not a run directory: {run}. Give two directories written by "
+        "`step-by-step run` or `step-by-step lesson`, or two written by `step-by-step fit`."
+    )
+
+
+def _run_root(run, role):
+    try:
+        root = Path(run).resolve(strict=True)
+    except (OSError, RuntimeError) as error:
+        raise ValueError(_not_a_run(run, role)) from error
+    if not root.is_dir():
+        raise ValueError(_not_a_run(run, role))
+    return root
+
+
+def _contained_file(root, relative, kind):
+    """Return a regular file inside root, rejecting lexical escapes and symlinks."""
+    name = PurePosixPath(relative)
+    if (
+        not name.parts
+        or name.is_absolute()
+        or ".." in name.parts
+        or "\\" in relative
+        or name.as_posix() != relative
+    ):
+        raise ValueError(f"Invalid {kind} path {relative!r}")
+    path = root.joinpath(*name.parts)
+    try:
+        resolved = path.resolve(strict=True)
+    except (OSError, RuntimeError) as error:
+        raise ValueError(f"Invalid {kind} path {relative!r}: not a file") from error
+    if resolved != path or not resolved.is_relative_to(root) or not path.is_file():
+        raise ValueError(f"Invalid {kind} path {relative!r}: leaves the run directory")
+    return path
+
+
+def _optional_file(root, relative, kind):
+    path = root / relative
+    if not path.exists() and not path.is_symlink():
+        return None
+    return _contained_file(root, relative, kind)
 
 
 def _scenarios(run, role):
-    directory = run / "scenarios"
-    if not directory.is_dir():
-        raise ValueError(
-            f"The {role} is not a run directory: {run}. Give two directories written by "
-            "`step-by-step run` or `step-by-step lesson`, or two written by `step-by-step fit`."
-        )
+    root = _run_root(run, role)
+    directory = root / "scenarios"
+    try:
+        contained = directory.resolve(strict=True)
+    except (OSError, RuntimeError) as error:
+        raise ValueError(_not_a_run(run, role)) from error
+    if contained != directory or not contained.is_dir():
+        raise ValueError(_not_a_run(run, role))
     return {
-        path.stem: json.loads(path.read_text(encoding="utf-8")) for path in directory.glob("*.json")
+        path.stem: json.loads(
+            _contained_file(root, path.relative_to(root).as_posix(), "scenario record").read_text(
+                encoding="utf-8"
+            )
+        )
+        for path in directory.glob("*.json")
     }
 
 
@@ -44,8 +96,14 @@ def _same(old, new):
     if isinstance(old, bool) or isinstance(new, bool):
         return old == new
     if isinstance(old, (int, float)) and isinstance(new, (int, float)):
-        if math.isnan(old) and math.isnan(new):
-            return True
+        try:
+            old, new = float(old), float(new)
+        except OverflowError:
+            return old == new
+        if math.isnan(old) or math.isnan(new):
+            return math.isnan(old) and math.isnan(new)
+        if math.isinf(old) or math.isinf(new):
+            return old == new
         return math.isclose(old, new, rel_tol=1e-9, abs_tol=1e-12)
     if isinstance(old, list) and isinstance(new, list):
         return len(old) == len(new) and all(map(_same, old, new))
@@ -64,7 +122,22 @@ def _pair(old, new):
     return shown
 
 
+def _recorded_model(run, relative):
+    """Resolve a recorded model path without letting it leave the run directory."""
+    try:
+        root = Path(run).resolve(strict=True)
+    except (OSError, RuntimeError) as error:
+        raise ValueError(f"Invalid recorded model path {relative!r}") from error
+    return _contained_file(root, relative, "recorded model")
+
+
 def _model_changes(baseline, edited, before, after):
+    for run, record in ((baseline, before), (edited, after)):
+        match record:
+            case {"models": dict()}:
+                continue
+            case _:
+                raise ValueError(f"The run at {run} does not record a models mapping")
     lines = []
     for relative in sorted(set(before["models"]) | set(after["models"])):
         if before["models"].get(relative) == after["models"].get(relative):
@@ -72,12 +145,15 @@ def _model_changes(baseline, edited, before, after):
         if relative not in before["models"] or relative not in after["models"]:
             lines.append(f"  {relative} is recorded by one run only")
             continue
-        old = (baseline / relative).read_text(encoding="utf-8").splitlines()
-        new = (edited / relative).read_text(encoding="utf-8").splitlines()
+        old = _recorded_model(baseline, relative).read_text(encoding="utf-8").splitlines()
+        new = _recorded_model(edited, relative).read_text(encoding="utf-8").splitlines()
         lines.append(f"  {relative}")
+        in_hunk = False
         for line in unified_diff(old, new, lineterm="", n=0):
-            if line.startswith(("---", "+++")):
-                continue
+            if not in_hunk:
+                if not line.startswith("@@"):
+                    continue
+                in_hunk = True
             lines.append(f"    {line}")
     return lines
 
@@ -189,8 +265,10 @@ def _trace_changes(old_path, new_path, fields, limit):
 
 def _fit_changes(baseline, edited):
     """Set two fits of the same choices side by side, as a model comparison reads them."""
-    old = json.loads((baseline / "fits.json").read_text(encoding="utf-8"))
-    new = json.loads((edited / "fits.json").read_text(encoding="utf-8"))
+    old_path = _contained_file(_run_root(baseline, "baseline"), "fits.json", "fit summary")
+    new_path = _contained_file(_run_root(edited, "edited run"), "fits.json", "fit summary")
+    old = json.loads(old_path.read_text(encoding="utf-8"))
+    new = json.loads(new_path.read_text(encoding="utf-8"))
     shared = [name for name in old if name in new]
     if not shared:
         raise ValueError(
@@ -241,6 +319,8 @@ def compare_runs(baseline, edited, *, scenario=None, fields=(), limit=12):
             raise ValueError("--scenario and --field apply to scenario runs, not to fits.")
         return _fit_changes(baseline, edited)
     before, after = _scenarios(baseline, "baseline"), _scenarios(edited, "edited run")
+    baseline_root = _run_root(baseline, "baseline")
+    edited_root = _run_root(edited, "edited run")
     shared = sorted(set(before) & set(after))
     if scenario is not None:
         if scenario not in shared:
@@ -260,6 +340,7 @@ def compare_runs(baseline, edited, *, scenario=None, fields=(), limit=12):
     lines = []
     for identifier in shared:
         old, new = before[identifier], after[identifier]
+        model_lines = _model_changes(baseline, edited, old, new)
         title = new.get("title", "")
         lines.append(f"{identifier}: {title}" if title else identifier)
         if old.get("seed") != new.get("seed"):
@@ -268,9 +349,7 @@ def compare_runs(baseline, edited, *, scenario=None, fields=(), limit=12):
                 "below can come from the random history as well as from the model."
             )
         lines.append("Model")
-        lines.extend(
-            _model_changes(baseline, edited, old, new) or ["  Both runs used identical models."]
-        )
+        lines.extend(model_lines or ["  Both runs used identical models."])
         for title, relative, changes in (
             ("Summary", f"summaries/{identifier}.csv", lambda a, b: _summary_changes(a, b, limit)),
             (
@@ -280,8 +359,11 @@ def compare_runs(baseline, edited, *, scenario=None, fields=(), limit=12):
             ),
         ):
             lines.append(f"{title} ({relative})")
-            if (baseline / relative).is_file() and (edited / relative).is_file():
-                lines.extend(changes(baseline / relative, edited / relative))
+            kind = title.lower()
+            old_path = _optional_file(baseline_root, relative, kind)
+            new_path = _optional_file(edited_root, relative, kind)
+            if old_path is not None and new_path is not None:
+                lines.extend(changes(old_path, new_path))
             else:
                 lines.append("  At least one run did not write this file.")
     return lines

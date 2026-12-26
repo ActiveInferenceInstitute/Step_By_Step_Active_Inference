@@ -1,0 +1,42 @@
+name: ci
+
+# Hosted CI runs the repository's committed-checkout local gate unchanged.
+# The default gate runs lint, format, tests, `step-by-step validate`, strict
+# native model validation, and two independent scientific builds compared as
+# whole trees. The release-only `--witnesses` archived Octave/SPM comparator
+# arm and `--render` template/TeX/Pandoc arm remain explicit local release
+# prerequisites documented in docs/development/local-ci.md; hosted runners do
+# not carry the released witness archive or rendering tools. No Julia, Octave,
+# SPM or TeX toolchain is required for this default job.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  local-ci:
+    name: local gate (default arms; witness/render excluded)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+      - name: Install uv
+        run: python -m pip install uv==0.13.6
+      - name: Run the committed-checkout gate
+        env:
+          STEP_BY_STEP_CI_RECEIPTS: ${{ runner.temp }}/step-by-step-ci
+        run: scripts/local_ci.sh
